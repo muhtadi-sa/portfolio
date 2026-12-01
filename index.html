@@ -361,7 +361,6 @@
       50% { transform: translateY(-5px); }
     }
 
-    /* Split Hero: Left Bio + Role Bars + Actions + App Icons + Hashtags | Right Unique Verified Pass */
     .hero-split {
       display: grid;
       grid-template-columns: 1.2fr 0.9fr;
@@ -511,14 +510,6 @@
       box-shadow: 0 0 16px rgba(176, 38, 255, 0.32);
     }
 
-    .app-icon-btn.phone:hover {
-      border-color: var(--neon-green);
-      background: rgba(0, 255, 136, 0.16);
-      color: var(--neon-green);
-      box-shadow: 0 0 16px rgba(0, 255, 136, 0.3);
-    }
-
-    /* WhatsApp App Icon on Left Side of the Phone Number */
     .wa-number-pill {
       display: inline-flex;
       align-items: center;
@@ -557,7 +548,6 @@
       height: 17px;
     }
 
-    /* Hashtags beneath Main Bio */
     .hashtag-strip {
       display: flex;
       flex-wrap: wrap;
@@ -598,7 +588,6 @@
       overflow: hidden;
     }
 
-    /* Subtle holographic diagonal grid overlay */
     .verified-pass-window::after {
       content: '';
       position: absolute;
@@ -700,7 +689,6 @@
       margin-top: 3px;
     }
 
-    /* Credential Fact Grid */
     .pass-spec-grid {
       position: relative;
       z-index: 1;
@@ -731,7 +719,6 @@
       color: #ffffff;
     }
 
-    /* App Icon Dock inside Verified Pass + WhatsApp Icon Left of Number */
     .pass-app-dock {
       position: relative;
       z-index: 1;
@@ -812,7 +799,6 @@
       height: 13px;
     }
 
-    /* Interactive Credential Stamp Footer */
     .pass-barcode-footer {
       position: relative;
       z-index: 1;
@@ -845,7 +831,7 @@
     }
 
     /* ==========================================================================
-       6. HOMEPAGE 4x2 CLEAN CLICK-ONLY BENTO GRID (NO FLUFF / NO STICKERS)
+       6. HOMEPAGE 4x2 BENTO GRID + RESTORED HOVER ICONS (CLICK TO OPEN)
        ========================================================================== */
     main {
       position: relative;
@@ -879,8 +865,8 @@
     .grid-4x2 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 28px 26px;
-      padding: 10px 6px;
+      gap: 34px 30px;
+      padding: 12px 6px;
     }
 
     .card-wrapper {
@@ -908,8 +894,9 @@
 
     .bio-card {
       position: relative;
-      height: 215px;
-      border-radius: 24px;
+      z-index: 2;
+      height: 220px;
+      border-radius: 26px;
       background: var(--card-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -981,6 +968,29 @@
       color: #d6d6e6;
     }
 
+    /* Restored Hover-Reveal Corner Icons (No Fluffing Bounce) */
+    .sticker {
+      position: absolute;
+      z-index: 4;
+      width: 50px;
+      height: 50px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+    }
+
+    .card-wrapper:hover .sticker {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .sticker-tl { top: -18px; left: -16px; }
+    .sticker-tr { top: -18px; right: -16px; }
+    .sticker-br { bottom: -16px; right: -16px; }
+    .sticker-bl { bottom: -16px; left: -16px; }
+
     /* ==========================================================================
        7. FLOWCHARTS, COMMUNITIES & CURSOR-REACTIVE LIFESTYLE SECTIONS
        ========================================================================== */
@@ -1025,7 +1035,6 @@
       line-height: 1.55;
     }
 
-    /* 5-Stage RAJCPSC Flowchart Track */
     .flowchart-track {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -1111,7 +1120,6 @@
       color: #9ea3b8;
     }
 
-    /* Projects & Communities Grid */
     .community-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1143,7 +1151,6 @@
       color: #dcdce8;
     }
 
-    /* Cursor-Reactive Interest & Lifestyle Cards */
     .reactive-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1196,7 +1203,6 @@
       z-index: 1;
     }
 
-    /* Connect With Me Band */
     .connect-banner {
       display: flex;
       justify-content: space-between;
@@ -1223,7 +1229,7 @@
     }
 
     /* ==========================================================================
-       8. MULTI-PAGE SUBPAGE VIEW SYSTEM & SEQUENTIAL NAV BUTTONS
+       8. MULTI-PAGE SUBPAGE VIEW SYSTEM + TOP-RIGHT PHOTO IN "WHO AM I?"
        ========================================================================== */
     .page-view {
       display: none;
@@ -1330,10 +1336,42 @@
       justify-content: flex-end;
     }
 
-    .subpage-header {
+    /* Header Row with Top-Right Portrait Slot for "Who Am I?" */
+    .subpage-header-split {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 28px;
       margin-bottom: 32px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 22px;
+      padding-bottom: 24px;
+    }
+
+    .subpage-header {
+      flex: 1;
+      margin-bottom: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .portrait-frame {
+      width: 176px;
+      height: 204px;
+      border-radius: 22px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-green));
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 22px rgba(176, 38, 255, 0.28);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 19px;
+      display: block;
+      background: #12121a;
     }
 
     .subpage-kicker {
@@ -1501,7 +1539,7 @@
       }
       .grid-4x2 {
         grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
+        gap: 28px 24px;
       }
       .reactive-grid {
         grid-template-columns: 1fr;
@@ -1522,6 +1560,14 @@
       .flowchart-track,
       .pass-spec-grid {
         grid-template-columns: 1fr;
+      }
+      .subpage-header-split {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+      .portrait-frame {
+        width: 148px;
+        height: 172px;
       }
       .subpage-container,
       .showcase-panel {
@@ -1747,6 +1793,18 @@
 
         <!-- CARD 1: Who Am I? -->
         <div class="card-wrapper" onclick="navigateTo('who-am-i')">
+          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="12" width="48" height="40" rx="10" fill="#181226" stroke="#b026ff" stroke-width="3"/>
+            <circle cx="24" cy="30" r="6" fill="#00ff88"/>
+            <path d="M15 44C15 39 33 39 33 44" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+            <line x1="38" y1="26" x2="48" y2="26" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="38" y1="34" x2="46" y2="34" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
+            <path d="M32 8C21.5 8 13 16.5 13 27C13 41.2 32 56 32 56C32 56 51 41.2 51 27C51 16.5 42.5 8 32 8Z" fill="#0e1f18" stroke="#00ff88" stroke-width="3"/>
+            <circle cx="32" cy="27" r="7" fill="#b026ff"/>
+          </svg>
+
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">01</span>
@@ -1761,6 +1819,18 @@
 
         <!-- CARD 2: What Do I Study? -->
         <div class="card-wrapper" onclick="navigateTo('what-do-i-study')">
+          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
+            <rect x="12" y="10" width="40" height="44" rx="8" fill="#171326" stroke="#00ff88" stroke-width="3"/>
+            <line x1="20" y1="22" x2="44" y2="22" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="20" y1="31" x2="40" y2="31" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="20" y1="40" x2="34" y2="40" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
+            <path d="M44 10L54 20L24 50L10 54L14 40L44 10Z" fill="#1f142b" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="38" y1="16" x2="48" y2="26" stroke="#00ff88" stroke-width="3"/>
+            <path d="M10 54L16 52L12 48L10 54Z" fill="#00ff88"/>
+          </svg>
+
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">02</span>
@@ -1775,6 +1845,19 @@
 
         <!-- CARD 3: What Have I Achieved? -->
         <div class="card-wrapper" onclick="navigateTo('what-have-i-achieved')">
+          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
+            <path d="M20 12H44V26C44 33.7 38.6 40 32 40C25.4 40 20 33.7 20 26V12Z" fill="#1c1429" stroke="#00ff88" stroke-width="3"/>
+            <path d="M20 16H12C12 24 16 28 20 28" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 16H52C52 24 48 28 44 28" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="32" y1="40" x2="32" y2="50" stroke="#00ff88" stroke-width="3"/>
+            <line x1="22" y1="50" x2="42" y2="50" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="38" r="14" fill="#12211b" stroke="#b026ff" stroke-width="3"/>
+            <path d="M24 10L32 24L40 10" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="32,30 34.5,35.5 40.5,36 36,40 37.5,46 32,43 26.5,46 28,40 23.5,36 29.5,35.5" fill="#00ff88"/>
+          </svg>
+
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">03</span>
@@ -1789,6 +1872,17 @@
 
         <!-- CARD 4: What Have I Done? -->
         <div class="card-wrapper" onclick="navigateTo('what-have-i-done')">
+          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="12" width="44" height="30" rx="6" fill="#161426" stroke="#b026ff" stroke-width="3"/>
+            <path d="M22 30L29 23L35 28L43 19" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="32" y1="42" x2="22" y2="54" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="32" y1="42" x2="42" y2="54" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="20" fill="#102119" stroke="#00ff88" stroke-width="3"/>
+            <path d="M23 32L29 38L42 25" stroke="#b026ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">04</span>
@@ -1803,6 +1897,18 @@
 
         <!-- CARD 5: What Can I Do? -->
         <div class="card-wrapper" onclick="navigateTo('what-can-i-do')">
+          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="12" width="44" height="40" rx="10" fill="#171326" stroke="#b026ff" stroke-width="3"/>
+            <path d="M25 25L18 32L25 39" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M39 25L46 32L39 39" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="34" y1="22" x2="30" y2="42" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10L48 36L38 52H26L16 36L32 10Z" fill="#11211b" stroke="#00ff88" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="32" cy="33" r="4" fill="#b026ff"/>
+            <line x1="32" y1="10" x2="32" y2="29" stroke="#b026ff" stroke-width="3"/>
+          </svg>
+
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">05</span>
@@ -1817,6 +1923,19 @@
 
         <!-- CARD 6: What Have I Created? -->
         <div class="card-wrapper" onclick="navigateTo('what-have-i-created')">
+          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10C19.8 10 10 19.8 10 32C10 44.2 19.8 54 32 54C35.3 54 38 51.3 38 48C38 46.5 37.4 45.1 36.5 44C35.6 42.9 35 41.5 35 40C35 36.7 37.7 34 41 34H45C50 34 54 30 54 25C54 16.7 44.2 10 32 10Z" fill="#191326" stroke="#00ff88" stroke-width="3"/>
+            <circle cx="22" cy="26" r="3.5" fill="#b026ff"/>
+            <circle cx="32" cy="20" r="3.5" fill="#00ff88"/>
+            <circle cx="42" cy="24" r="3.5" fill="#ffffff"/>
+          </svg>
+          <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="14" width="44" height="36" rx="8" fill="#101f19" stroke="#b026ff" stroke-width="3"/>
+            <line x1="10" y1="24" x2="54" y2="24" stroke="#b026ff" stroke-width="3"/>
+            <circle cx="17" cy="19" r="2" fill="#00ff88"/>
+            <circle cx="23" cy="19" r="2" fill="#ffffff"/>
+          </svg>
+
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">06</span>
@@ -1831,6 +1950,19 @@
 
         <!-- CARD 7: What Do I Enjoy? -->
         <div class="card-wrapper" onclick="navigateTo('what-do-i-enjoy')">
+          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
+            <circle cx="20" cy="46" r="7" fill="#1a1329" stroke="#00ff88" stroke-width="3"/>
+            <circle cx="44" cy="40" r="7" fill="#1a1329" stroke="#00ff88" stroke-width="3"/>
+            <path d="M27 46V16L51 10V40" stroke="#b026ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="20" width="44" height="26" rx="13" fill="#11211b" stroke="#b026ff" stroke-width="3"/>
+            <line x1="21" y1="29" x2="21" y2="37" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+            <line x1="17" y1="33" x2="25" y2="33" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="42" cy="30" r="2.5" fill="#00ff88"/>
+            <circle cx="46" cy="35" r="2.5" fill="#ffffff"/>
+          </svg>
+
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">07</span>
@@ -1845,6 +1977,21 @@
 
         <!-- CARD 8: Where Am I Headed? -->
         <div class="card-wrapper" onclick="navigateTo('where-am-i-headed')">
+          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
+            <path d="M20 10C20 26 44 26 44 42C44 48 40 52 36 54" stroke="#b026ff" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M44 10C44 26 20 26 20 42C20 48 24 52 28 54" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="23" y1="18" x2="41" y2="18" stroke="#ffffff" stroke-width="2.5"/>
+            <line x1="23" y1="34" x2="41" y2="34" stroke="#ffffff" stroke-width="2.5"/>
+            <line x1="22" y1="46" x2="42" y2="46" stroke="#ffffff" stroke-width="2.5"/>
+          </svg>
+          <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10C32 10 44 20 44 36H20C20 20 32 10 32 10Z" fill="#171326" stroke="#00ff88" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="32" cy="25" r="4" fill="#b026ff"/>
+            <path d="M20 36L14 44H24" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M44 36L50 44H40" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M28 42L32 54L36 42" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">08</span>
@@ -1962,18 +2109,28 @@
   </div>
 
   <!-- ========================================================================
-       SUBPAGE 01: WHO AM I?
+       SUBPAGE 01: WHO AM I? (WITH TOP-RIGHT PHOTO SLOT)
        ======================================================================== -->
   <div id="page-who-am-i" class="page-view">
     <div class="subpage-container">
       <div class="subpage-top-nav">
         <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
       </div>
-      <div class="subpage-header">
-        <span class="subpage-kicker">01 • Personal Biography</span>
-        <h2 class="subpage-title">Who Am I?</h2>
-        <p class="subpage-lead">A curious, reflective mind from Rajshahi with a creative edge and an eye for detail.</p>
+
+      <!-- Top-Right Photo Slot Directly Below Reach Me -->
+      <div class="subpage-header-split">
+        <div class="subpage-header">
+          <span class="subpage-kicker">01 • Personal Biography</span>
+          <h2 class="subpage-title">Who Am I?</h2>
+          <p class="subpage-lead">A curious, reflective mind from Rajshahi with a creative edge and an eye for detail.</p>
+        </div>
+
+        <div class="portrait-frame" id="who-am-i-photo" title="M. Muhtadi Haque Sarker (MHS)">
+          <!-- REPLACE src WITH YOUR PHOTO PATH OR URL -->
+          <img src="muhtadi.jpg" alt="M. Muhtadi Haque Sarker portrait" />
+        </div>
       </div>
+
       <div class="detail-grid">
         <div class="detail-box">
           <h3>Personal Profile</h3>
