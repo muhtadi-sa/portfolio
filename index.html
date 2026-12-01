@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ALL ABOUT MUHTADI | M. Muhtadi Haque Sarker</title>
-  <meta name="description" content="ALL ABOUT MUHTADI — Personal portfolio of M. Muhtadi Haque Sarker from Rajshahi, Bangladesh. Science student, Olympiad medalist, web & visual designer, and future biochemical researcher & teacher." />
-  <meta name="keywords" content="Muhtadi, M. Muhtadi Haque Sarker, Rajshahi, Chemistry Olympiad, Astronomy Olympiad, Math Olympiad, Biochemistry, Web Design, Graphic Design" />
+  <meta name="description" content="ALL ABOUT MUHTADI — Personal portfolio of M. Muhtadi Haque Sarker from Rajshahi, Bangladesh. Science student at RAJCPSC, Olympiad medalist, web & visual designer, and future biochemical researcher & teacher." />
+  <meta name="keywords" content="Muhtadi, M. Muhtadi Haque Sarker, RAJCPSC, Rajshahi Cantonment Public School and College, Rajshahi, Chemistry Olympiad, Astronomy Olympiad, Math Olympiad, Biochemistry, Web Design, Graphic Design" />
   <meta property="og:title" content="ALL ABOUT MUHTADI | M. Muhtadi Haque Sarker" />
-  <meta property="og:description" content="Science student, Olympiad medalist, web & visual designer, and future biochemical scientist & educator from Rajshahi, Bangladesh." />
+  <meta property="og:description" content="Science student at RAJCPSC, Olympiad medalist, web & visual designer, and future biochemical scientist & educator from Rajshahi, Bangladesh." />
   <meta property="og:type" content="website" />
 
   <!-- Google Fonts Fallbacks matching Swinger (Display/Titles) & Almoneda Bold (Geometric Bold Sans) -->
@@ -21,7 +21,11 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "M. Muhtadi Haque Sarker",
-    "alternateName": "Muhtadi",
+    "alternateName": ["Muhtadi", "MHS"],
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "Rajshahi Cantonment Public School and College"
+    },
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Rajshahi",
@@ -39,27 +43,7 @@
   <style>
     /* ==========================================================================
        1. CUSTOM FONT SETUP & THEME TOKENS
-       Place 'Swinger.woff2' / '.ttf' and 'Almoneda-Bold.woff2' / '.ttf' inside
-       a ./fonts/ directory and uncomment @font-face to use exact local files.
        ========================================================================== */
-    /*
-    @font-face {
-      font-family: 'Swinger';
-      src: url('fonts/Swinger.woff2') format('woff2'),
-           url('fonts/Swinger.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }
-
-    @font-face {
-      font-family: 'Almoneda Bold';
-      src: url('fonts/Almoneda-Bold.woff2') format('woff2'),
-           url('fonts/Almoneda-Bold.ttf') format('truetype');
-      font-weight: 700;
-      font-style: normal;
-    }
-    */
-
     :root {
       --bg-black: #050507;
       --surface-dark: rgba(14, 14, 21, 0.84);
@@ -307,7 +291,7 @@
     }
 
     .reach-me-btn:hover {
-      transform: translateY(-3px) scale(1.06);
+      transform: translateY(-2px);
       box-shadow: 0 10px 28px rgba(176, 38, 255, 0.35), 0 0 20px rgba(0, 255, 136, 0.25);
     }
 
@@ -377,10 +361,10 @@
       50% { transform: translateY(-5px); }
     }
 
-    /* Split Hero: Left Bio + Role Bars + Actions + Hashtags | Right Floating Verified Pass */
+    /* Split Hero: Left Bio + Role Bars + Actions + App Icons + Hashtags | Right Unique Verified Pass */
     .hero-split {
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
+      grid-template-columns: 1.2fr 0.9fr;
       gap: 34px;
       align-items: start;
     }
@@ -408,7 +392,7 @@
       font-size: 0.9rem;
       color: #ffffff;
       box-shadow: inset 3px 0 0 var(--neon-purple);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.25s ease;
     }
 
     .role-bar:nth-child(even) {
@@ -416,7 +400,6 @@
     }
 
     .role-bar:hover {
-      transform: translateY(-2px);
       border-color: var(--neon-green);
     }
 
@@ -454,7 +437,7 @@
       font-family: var(--font-body);
       font-size: 0.96rem;
       cursor: pointer;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
     }
 
     .primary-action-btn {
@@ -465,7 +448,6 @@
     }
 
     .primary-action-btn:hover {
-      transform: translateY(-3px) scale(1.03);
       box-shadow: 0 10px 28px rgba(0, 255, 136, 0.38);
     }
 
@@ -476,46 +458,103 @@
     }
 
     .secondary-action-btn:hover {
-      transform: translateY(-3px);
       border-color: var(--neon-green);
       background: rgba(0, 255, 136, 0.1);
     }
 
-    /* Social Icon Row */
+    /* App Icon Row + WhatsApp Icon on Left of Number */
     .social-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       margin-top: 2px;
     }
 
-    .social-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .app-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
       color: #ffffff;
       text-decoration: none;
-      font-size: 0.88rem;
       cursor: pointer;
-      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease, color 0.28s ease;
+      transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .social-chip:hover {
-      transform: translateY(-2px);
+    .app-icon-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .app-icon-btn.ig:hover {
+      border-color: #e1306c;
+      background: rgba(225, 48, 108, 0.18);
+      color: #ff7eb3;
+      box-shadow: 0 0 16px rgba(225, 48, 108, 0.32);
+    }
+
+    .app-icon-btn.fb:hover {
+      border-color: #1877f2;
+      background: rgba(24, 119, 242, 0.18);
+      color: #6ab0ff;
+      box-shadow: 0 0 16px rgba(24, 119, 242, 0.32);
+    }
+
+    .app-icon-btn.mail:hover {
+      border-color: var(--neon-purple);
+      background: rgba(176, 38, 255, 0.18);
+      color: #e5b3ff;
+      box-shadow: 0 0 16px rgba(176, 38, 255, 0.32);
+    }
+
+    .app-icon-btn.phone:hover {
       border-color: var(--neon-green);
-      background: rgba(0, 255, 136, 0.12);
+      background: rgba(0, 255, 136, 0.16);
       color: var(--neon-green);
+      box-shadow: 0 0 16px rgba(0, 255, 136, 0.3);
     }
 
-    .social-chip svg {
-      width: 15px;
-      height: 15px;
+    /* WhatsApp App Icon on Left Side of the Phone Number */
+    .wa-number-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 16px 0 8px;
+      border-radius: 14px;
+      background: rgba(0, 255, 136, 0.08);
+      border: 1.5px solid rgba(0, 255, 136, 0.35);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wa-number-pill:hover {
+      border-color: var(--neon-green);
+      background: rgba(0, 255, 136, 0.16);
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.28);
+    }
+
+    .wa-app-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #25d366;
+      color: #050507;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
+    }
+
+    .wa-app-badge svg {
+      width: 17px;
+      height: 17px;
     }
 
     /* Hashtags beneath Main Bio */
@@ -533,7 +572,6 @@
       color: #d69eff;
       background: rgba(176, 38, 255, 0.1);
       border: 1px solid rgba(176, 38, 255, 0.28);
-      transition: all 0.25s ease;
     }
 
     .hashtag-pill:nth-child(even) {
@@ -542,205 +580,272 @@
       border-color: rgba(0, 255, 136, 0.28);
     }
 
-    .hashtag-pill:hover {
-      transform: translateY(-2px);
-      border-color: var(--neon-green);
-    }
-
     /* ==========================================================================
-       5. FLOATING "VERIFIED PASS" WINDOW (RIGHT HERO COLUMN)
+       5. UNIQUE HOLOGRAPHIC "VERIFIED PASS" CREDENTIAL CARD (MHS)
        ========================================================================== */
     .verified-pass-window {
       position: relative;
-      border-radius: 26px;
-      background: rgba(13, 13, 20, 0.9);
-      border: 1.5px solid rgba(176, 38, 255, 0.45);
-      padding: 22px 24px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at top right, rgba(176, 38, 255, 0.2), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(0, 255, 136, 0.16), transparent 55%),
+        rgba(11, 12, 18, 0.94);
+      border: 1.5px solid rgba(0, 255, 136, 0.42);
+      padding: 24px 26px;
       box-shadow:
-        0 24px 50px rgba(0, 0, 0, 0.78),
-        0 0 28px rgba(176, 38, 255, 0.2),
-        0 0 20px rgba(0, 255, 136, 0.12);
-      animation: passFloat 6.5s ease-in-out infinite;
+        0 26px 55px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 1px rgba(176, 38, 255, 0.25);
       overflow: hidden;
     }
 
-    .verified-pass-window::before {
+    /* Subtle holographic diagonal grid overlay */
+    .verified-pass-window::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--neon-purple), var(--neon-green), var(--neon-purple));
-      background-size: 200% auto;
-      animation: gradientBorderShift 4s linear infinite;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+      pointer-events: none;
     }
 
-    @keyframes passFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .pass-topbar {
+    .pass-header-strip {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .pass-verified-badge {
+    .pass-chip-seal {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       background: rgba(0, 255, 136, 0.14);
-      border: 1px solid rgba(0, 255, 136, 0.45);
+      border: 1px solid rgba(0, 255, 136, 0.5);
       color: var(--neon-green);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
-    .pass-id-tag {
+    .pass-serial {
+      font-family: monospace;
       font-size: 0.82rem;
-      color: #e4b8ff;
-      background: rgba(176, 38, 255, 0.16);
-      border: 1px solid rgba(176, 38, 255, 0.35);
+      letter-spacing: 0.08em;
+      color: #e6b8ff;
+      background: rgba(176, 38, 255, 0.18);
+      border: 1px solid rgba(176, 38, 255, 0.4);
       padding: 4px 10px;
       border-radius: 8px;
     }
 
-    .pass-profile-row {
+    .pass-identity-core {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       margin-bottom: 16px;
     }
 
-    .pass-avatar {
-      width: 56px;
-      height: 56px;
+    .pass-avatar-mhs {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--neon-purple), #181326 52%, var(--neon-green));
+      padding: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 0 22px rgba(176, 38, 255, 0.35);
+    }
+
+    .pass-avatar-inner {
+      width: 100%;
+      height: 100%;
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(0, 255, 136, 0.24));
-      border: 1.5px solid rgba(0, 255, 136, 0.5);
+      background: #0c0d14;
       display: grid;
       place-items: center;
       font-family: var(--font-title);
-      font-size: 1.25rem;
-      color: #ffffff;
-      flex-shrink: 0;
+      font-size: 1.28rem;
+      letter-spacing: 0.06em;
+      background-image: linear-gradient(95deg, #ffffff, var(--neon-green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .pass-name {
       font-family: var(--font-title);
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       color: #ffffff;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
-    .pass-handle-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.86rem;
-      color: var(--neon-green);
-      text-decoration: none;
+    .pass-subtitle-tag {
+      font-size: 0.83rem;
+      color: var(--text-muted);
       margin-top: 3px;
     }
 
-    .pass-handle-link:hover {
-      text-decoration: underline;
-    }
-
-    .pass-meta-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.89rem;
-      color: #dcdce8;
+    /* Credential Fact Grid */
+    .pass-spec-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       margin-bottom: 16px;
     }
 
-    .pass-meta-list li {
+    .pass-spec-item {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pass-spec-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .pass-spec-val {
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
+
+    /* App Icon Dock inside Verified Pass + WhatsApp Icon Left of Number */
+    .pass-app-dock {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
-      gap: 9px;
-    }
-
-    .pass-meta-list svg {
-      width: 15px;
-      height: 15px;
-      color: var(--neon-purple);
-      flex-shrink: 0;
-    }
-
-    .pass-channels {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       margin-bottom: 14px;
     }
 
-    .pass-channel-link {
+    .pass-dock-icons {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 11px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      gap: 8px;
+    }
+
+    .dock-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #ffffff;
       text-decoration: none;
-      font-size: 0.82rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
     }
 
-    .pass-channel-link:hover {
+    .dock-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .dock-icon:hover {
       border-color: var(--neon-green);
-      background: rgba(0, 255, 136, 0.1);
+      background: rgba(0, 255, 136, 0.14);
       color: var(--neon-green);
     }
 
-    /* Interactive Visitor Session Switcher inside the Pass */
-    .visitor-session-bar {
-      padding-top: 12px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    .pass-wa-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 7px;
+      border-radius: 11px;
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid rgba(0, 255, 136, 0.35);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .pass-wa-inline:hover {
+      border-color: var(--neon-green);
+      background: rgba(0, 255, 136, 0.18);
+    }
+
+    .pass-wa-inline .wa-mini-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #25d366;
+      color: #050507;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .pass-wa-inline .wa-mini-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Interactive Credential Stamp Footer */
+    .pass-barcode-footer {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 0.8rem;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+      font-size: 0.79rem;
       color: var(--text-muted);
     }
 
-    .visitor-badge-btn {
+    .verify-action-chip {
       padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(176, 38, 255, 0.45);
-      background: rgba(176, 38, 255, 0.14);
+      border: 1px solid rgba(176, 38, 255, 0.5);
+      background: rgba(176, 38, 255, 0.16);
       color: #ffffff;
       font-family: var(--font-body);
       font-size: 0.78rem;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
     }
 
-    .visitor-badge-btn:hover {
+    .verify-action-chip:hover {
       border-color: var(--neon-green);
       background: rgba(0, 255, 136, 0.16);
       color: var(--neon-green);
     }
 
     /* ==========================================================================
-       6. HOMEPAGE 4x2 DYNAMIC BENTO GRID & FLUFFING CARDS + STICKERS
+       6. HOMEPAGE 4x2 CLEAN CLICK-ONLY BENTO GRID (NO FLUFF / NO STICKERS)
        ========================================================================== */
     main {
       position: relative;
@@ -774,26 +879,25 @@
     .grid-4x2 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 38px 32px;
-      padding: 14px 6px;
+      gap: 28px 26px;
+      padding: 10px 6px;
     }
 
     .card-wrapper {
       position: relative;
-      perspective: 1000px;
       opacity: 0;
-      transform: translateY(28px);
-      animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: translateY(20px);
+      animation: cardEntrance 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .card-wrapper:nth-child(1) { animation-delay: 0.05s; }
-    .card-wrapper:nth-child(2) { animation-delay: 0.12s; }
-    .card-wrapper:nth-child(3) { animation-delay: 0.19s; }
-    .card-wrapper:nth-child(4) { animation-delay: 0.26s; }
-    .card-wrapper:nth-child(5) { animation-delay: 0.33s; }
-    .card-wrapper:nth-child(6) { animation-delay: 0.40s; }
-    .card-wrapper:nth-child(7) { animation-delay: 0.47s; }
-    .card-wrapper:nth-child(8) { animation-delay: 0.54s; }
+    .card-wrapper:nth-child(1) { animation-delay: 0.04s; }
+    .card-wrapper:nth-child(2) { animation-delay: 0.09s; }
+    .card-wrapper:nth-child(3) { animation-delay: 0.14s; }
+    .card-wrapper:nth-child(4) { animation-delay: 0.19s; }
+    .card-wrapper:nth-child(5) { animation-delay: 0.24s; }
+    .card-wrapper:nth-child(6) { animation-delay: 0.29s; }
+    .card-wrapper:nth-child(7) { animation-delay: 0.34s; }
+    .card-wrapper:nth-child(8) { animation-delay: 0.39s; }
 
     @keyframes cardEntrance {
       to {
@@ -804,53 +908,26 @@
 
     .bio-card {
       position: relative;
-      z-index: 2;
-      height: 225px;
-      border-radius: 26px;
+      height: 215px;
+      border-radius: 24px;
       background: var(--card-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1.5px solid var(--card-border);
-      padding: 28px 26px;
+      padding: 26px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      overflow: hidden;
-      transition:
-        transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-        background-color 0.4s ease,
-        border-color 0.4s ease,
-        box-shadow 0.45s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    .bio-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(176, 38, 255, 0.16) 0%, rgba(0, 255, 136, 0.14) 100%);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      z-index: 0;
-    }
-
-    .card-wrapper:hover .bio-card {
-      transform: translateY(-10px) scale(1.055);
+    .bio-card:hover {
       background: var(--card-bg-hover);
       border-color: var(--neon-green);
-      box-shadow:
-        0 20px 42px -10px rgba(0, 0, 0, 0.85),
-        0 0 24px rgba(176, 38, 255, 0.4),
-        0 0 36px rgba(0, 255, 136, 0.25);
-    }
-
-    .card-wrapper:hover .bio-card::before {
-      opacity: 1;
     }
 
     .card-top-row {
-      position: relative;
-      z-index: 1;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -864,10 +941,10 @@
       padding: 4px 10px;
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.05);
-      transition: all 0.35s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .card-wrapper:hover .card-index {
+    .bio-card:hover .card-index {
       background: rgba(0, 255, 136, 0.15);
       color: var(--neon-green);
     }
@@ -881,88 +958,31 @@
       background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
       font-size: 1rem;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease, color 0.35s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .card-wrapper:hover .card-arrow {
-      transform: rotate(45deg) scale(1.1);
+    .bio-card:hover .card-arrow {
       background: linear-gradient(135deg, var(--neon-purple), var(--neon-green));
       color: #050507;
     }
 
-    .card-content {
-      position: relative;
-      z-index: 1;
-    }
-
     .card-title {
       font-family: var(--font-title);
-      font-size: 1.48rem;
+      font-size: 1.44rem;
       line-height: 1.2;
       margin-bottom: 10px;
       color: #ffffff;
-      background: linear-gradient(95deg, var(--neon-purple) 0%, var(--neon-green) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      transition: color 0.38s ease, transform 0.38s ease;
     }
 
     .card-teaser {
       font-family: var(--font-body);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.42;
-      color: #e2e2ec;
-      background: linear-gradient(95deg, #d896ff 0%, #80ffea 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      transition: color 0.38s ease;
-    }
-
-    .card-wrapper:hover .card-title {
-      color: transparent;
-      transform: translateX(3px);
-    }
-
-    .card-wrapper:hover .card-teaser {
-      color: transparent;
+      color: #d6d6e6;
     }
 
     /* ==========================================================================
-       7. PEEKING BORDER STICKERS (POP OUT ON HOVER)
-       ========================================================================== */
-    .sticker {
-      position: absolute;
-      z-index: 1;
-      width: 54px;
-      height: 54px;
-      pointer-events: none;
-      opacity: 0;
-      transform: translate(0, 0) scale(0.4) rotate(0deg);
-      transition:
-        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-        opacity 0.35s ease;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
-    }
-
-    .card-wrapper:hover .sticker {
-      opacity: 1;
-      z-index: 4;
-    }
-
-    .sticker-tl { top: 12px; left: 14px; }
-    .card-wrapper:hover .sticker-tl { transform: translate(-26px, -28px) scale(1.08) rotate(-16deg); }
-
-    .sticker-tr { top: 12px; right: 14px; }
-    .card-wrapper:hover .sticker-tr { transform: translate(26px, -28px) scale(1.08) rotate(18deg); }
-
-    .sticker-br { bottom: 12px; right: 14px; }
-    .card-wrapper:hover .sticker-br { transform: translate(24px, 24px) scale(1.05) rotate(-12deg); }
-
-    .sticker-bl { bottom: 12px; left: 14px; }
-    .card-wrapper:hover .sticker-bl { transform: translate(-24px, 24px) scale(1.05) rotate(14deg); }
-
-    /* ==========================================================================
-       8. FLOWCHARTS, COMMUNITIES & CURSOR-REACTIVE LIFESTYLE SECTIONS
+       7. FLOWCHARTS, COMMUNITIES & CURSOR-REACTIVE LIFESTYLE SECTIONS
        ========================================================================== */
     .showcase-band {
       margin-top: 56px;
@@ -1002,56 +1022,60 @@
       font-size: 0.95rem;
       color: var(--text-muted);
       margin-bottom: 24px;
+      line-height: 1.55;
     }
 
-    /* Flowchart Nodes */
+    /* 5-Stage RAJCPSC Flowchart Track */
     .flowchart-track {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
       position: relative;
     }
 
     .flow-node {
       border-radius: 20px;
-      padding: 20px 22px;
+      padding: 18px 18px;
       background: rgba(255, 255, 255, 0.03);
       border: 1.5px solid rgba(255, 255, 255, 0.1);
       position: relative;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s ease;
     }
 
     .flow-node.active-purple {
-      border-color: rgba(176, 38, 255, 0.65);
-      background: rgba(176, 38, 255, 0.09);
-      box-shadow: 0 0 24px rgba(176, 38, 255, 0.18);
+      border-color: rgba(176, 38, 255, 0.68);
+      background: rgba(176, 38, 255, 0.1);
+      box-shadow: 0 0 22px rgba(176, 38, 255, 0.18);
     }
 
     .flow-node.active-green {
       border-color: rgba(0, 255, 136, 0.65);
       background: rgba(0, 255, 136, 0.08);
-      box-shadow: 0 0 24px rgba(0, 255, 136, 0.16);
+      box-shadow: 0 0 22px rgba(0, 255, 136, 0.16);
     }
 
-    /* Non-colored / muted completed foundational stage */
     .flow-node.completed-muted {
       background: rgba(255, 255, 255, 0.015);
       border: 1.5px dashed rgba(150, 154, 172, 0.28);
-      opacity: 0.62;
+      opacity: 0.72;
     }
 
     .flow-badge {
       display: inline-block;
-      font-size: 0.76rem;
+      align-self: flex-start;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
 
     .flow-node.active-purple .flow-badge {
-      background: rgba(176, 38, 255, 0.22);
+      background: rgba(176, 38, 255, 0.24);
       color: #e6b8ff;
     }
 
@@ -1062,28 +1086,29 @@
 
     .flow-node.completed-muted .flow-badge {
       background: rgba(150, 154, 172, 0.14);
-      color: #9ba0b8;
+      color: #a6abc2;
     }
 
     .flow-node h4 {
       font-family: var(--font-title);
-      font-size: 1.18rem;
+      font-size: 1.05rem;
       margin-bottom: 8px;
       color: #ffffff;
+      line-height: 1.3;
     }
 
     .flow-node.completed-muted h4 {
-      color: #b2b6c8;
+      color: #c2c6d8;
     }
 
     .flow-node p {
-      font-size: 0.92rem;
-      line-height: 1.55;
+      font-size: 0.88rem;
+      line-height: 1.5;
       color: #d6d6e4;
     }
 
     .flow-node.completed-muted p {
-      color: #969ab0;
+      color: #9ea3b8;
     }
 
     /* Projects & Communities Grid */
@@ -1098,11 +1123,10 @@
       padding: 22px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      transition: border-color 0.25s ease;
     }
 
     .community-card:hover {
-      transform: translateY(-4px);
       border-color: var(--neon-purple);
     }
 
@@ -1172,7 +1196,7 @@
       z-index: 1;
     }
 
-    /* Let's Connect Band */
+    /* Connect With Me Band */
     .connect-banner {
       display: flex;
       justify-content: space-between;
@@ -1199,11 +1223,11 @@
     }
 
     /* ==========================================================================
-       9. MULTI-PAGE SUBPAGE VIEW SYSTEM & SEQUENTIAL NAV BUTTONS
+       8. MULTI-PAGE SUBPAGE VIEW SYSTEM & SEQUENTIAL NAV BUTTONS
        ========================================================================== */
     .page-view {
       display: none;
-      animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: pageFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .page-view.active {
@@ -1213,11 +1237,11 @@
     @keyframes pageFadeIn {
       from {
         opacity: 0;
-        transform: translateY(18px) scale(0.985);
+        transform: translateY(14px);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
@@ -1267,19 +1291,17 @@
       font-family: var(--font-body);
       font-size: 0.95rem;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
 
     .back-btn:hover {
       background: linear-gradient(90deg, rgba(176, 38, 255, 0.25), rgba(0, 255, 136, 0.25));
       border-color: var(--neon-green);
-      transform: translateX(-4px);
     }
 
     .seq-nav-btn.prev:hover {
       background: linear-gradient(90deg, rgba(176, 38, 255, 0.28), rgba(0, 255, 136, 0.22));
       border-color: var(--neon-purple);
-      transform: translateX(-4px);
     }
 
     .seq-nav-btn.next {
@@ -1291,7 +1313,6 @@
       background: linear-gradient(90deg, rgba(176, 38, 255, 0.3), rgba(0, 255, 136, 0.3));
       border-color: var(--neon-green);
       box-shadow: 0 0 18px rgba(0, 255, 136, 0.25);
-      transform: translateX(4px);
     }
 
     .subpage-bottom-nav {
@@ -1353,11 +1374,10 @@
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 20px;
       padding: 24px;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      transition: border-color 0.25s ease;
     }
 
     .detail-box:hover {
-      transform: translateY(-4px);
       border-color: rgba(0, 255, 136, 0.45);
     }
 
@@ -1459,26 +1479,30 @@
       font-family: var(--font-title);
       font-size: 1.05rem;
       cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: box-shadow 0.3s ease;
     }
 
     .submit-btn:hover {
-      transform: scale(1.05);
       box-shadow: 0 0 24px rgba(0, 255, 136, 0.5);
     }
 
     /* ==========================================================================
-       10. RESPONSIVE BREAKPOINTS
+       9. RESPONSIVE BREAKPOINTS
        ========================================================================== */
+    @media (max-width: 1220px) {
+      .flowchart-track {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 1180px) {
       .hero-split {
         grid-template-columns: 1fr;
       }
       .grid-4x2 {
         grid-template-columns: repeat(2, 1fr);
-        gap: 36px 28px;
+        gap: 24px;
       }
-      .flowchart-track,
       .reactive-grid {
         grid-template-columns: 1fr;
       }
@@ -1494,11 +1518,9 @@
       main {
         padding: 10px 22px 60px;
       }
-      .grid-4x2 {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-      .pass-channels {
+      .grid-4x2,
+      .flowchart-track,
+      .pass-spec-grid {
         grid-template-columns: 1fr;
       }
       .subpage-container,
@@ -1543,7 +1565,7 @@
       </div>
 
       <div class="hero-split">
-        <!-- Left Side: Identity Bars, Short Intro, Actions, Socials & Hashtags -->
+        <!-- Left Side: Identity Bars, Short Intro, Actions, App Icons & Hashtags -->
         <div class="hero-left">
           <div class="identity-bars">
             <div class="role-bar">
@@ -1551,7 +1573,7 @@
                 <path d="M12 3L2 8l10 5 10-5-10-5z"/>
                 <path d="M6 10.5v6c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-6"/>
               </svg>
-              <span>Science Student</span>
+              <span>Science Student • RAJCPSC</span>
             </div>
             <div class="role-bar">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -1577,7 +1599,7 @@
           </div>
 
           <p class="hero-intro-copy">
-            I’m M. Muhtadi Haque Sarker from Rajshahi, Bangladesh—an HSC English Version science student, Olympiad medalist, and former freelancer in web and visual design. Passionate about life at the molecular level, I aim to become a biochemical scientist, researcher, and teacher.
+            I’m M. Muhtadi Haque Sarker (MHS) from Rajshahi, Bangladesh—a lifelong student of Rajshahi Cantonment Public School and College (RAJCPSC, 2014–2028), Olympiad medalist, and former freelancer in web and visual design. Passionate about life at the molecular level, I aim to become a biochemical scientist, researcher, and teacher.
           </p>
 
           <div class="hero-actions">
@@ -1585,43 +1607,42 @@
             <button class="secondary-action-btn" onclick="navigateTo('who-am-i')">Explore Profile →</button>
           </div>
 
-          <!-- Social Links -->
+          <!-- App Icons + WhatsApp Icon on Left of Number -->
           <div class="social-row">
-            <a class="social-chip" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer">
+            <a class="app-icon-btn ig" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer" title="Instagram (@_mxhtadi_)" aria-label="Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="3" width="18" height="18" rx="5"/>
                 <circle cx="12" cy="12" r="4"/>
                 <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
               </svg>
-              <span>Instagram</span>
             </a>
 
-            <a class="social-chip" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer">
+            <a class="app-icon-btn fb" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer" title="Facebook (/muhtadiiiiii)" aria-label="Facebook">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3z"/>
               </svg>
-              <span>Facebook</span>
             </a>
 
-            <a class="social-chip" href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.2L3 20l1.4-5.1A8.4 8.4 0 1 1 21 11.5z"/>
-              </svg>
-              <span>WhatsApp</span>
-            </a>
-
-            <a class="social-chip" href="mailto:muhtadiano@gmail.com">
+            <a class="app-icon-btn mail" href="mailto:muhtadiano@gmail.com" title="Email (muhtadiano@gmail.com)" aria-label="Email">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="5" width="18" height="14" rx="2"/>
                 <path d="M3 7l9 6 9-6"/>
               </svg>
-              <span>Email</span>
+            </a>
+
+            <a class="wa-number-pill" href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
+              <span class="wa-app-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+                </svg>
+              </span>
+              <span>+880 1330 710376</span>
             </a>
           </div>
 
           <!-- Hashtags -->
           <div class="hashtag-strip">
-            <span class="hashtag-pill">#studentlife</span>
+            <span class="hashtag-pill">#rajcpsc</span>
             <span class="hashtag-pill">#biochemistry</span>
             <span class="hashtag-pill">#olympiadmedalist</span>
             <span class="hashtag-pill">#designcraft</span>
@@ -1629,70 +1650,88 @@
           </div>
         </div>
 
-        <!-- Right Side: Floating Verified Pass Window -->
-        <aside class="verified-pass-window" aria-label="Verified Identity Pass">
-          <div class="pass-topbar">
-            <span class="pass-verified-badge">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
-                <path d="M20 6L9 17l-5-5"/>
+        <!-- Right Side: Unique Holographic Verified Pass Window (MHS) -->
+        <aside class="verified-pass-window" aria-label="Verified Credential Pass">
+          <div class="pass-header-strip">
+            <span class="pass-chip-seal">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
               </svg>
-              Verified Pass
+              Verified Credential
             </span>
-            <span class="pass-id-tag">@_mxhtadi_ • ID 01</span>
+            <span class="pass-serial">MHS • 2014–2028</span>
           </div>
 
-          <div class="pass-profile-row">
-            <div class="pass-avatar">MH</div>
+          <div class="pass-identity-core">
+            <div class="pass-avatar-mhs">
+              <div class="pass-avatar-inner">MHS</div>
+            </div>
             <div>
               <div class="pass-name">M. Muhtadi Haque Sarker</div>
-              <a class="pass-handle-link" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer">
-                @_mxhtadi_ on Instagram ↗
-              </a>
+              <div class="pass-subtitle-tag">RAJCPSC • Science Student &amp; Olympiad Medalist</div>
             </div>
           </div>
 
-          <ul class="pass-meta-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 21s-7-5.6-7-11.5a7 7 0 0 1 14 0C19 15.4 12 21 12 21z"/>
-                <circle cx="12" cy="9.5" r="2.5"/>
-              </svg>
-              <span>Rajshahi, Bangladesh • Age 19 • 5'8"</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 3L2 8l10 5 10-5-10-5z"/>
-                <path d="M6 10.5v6c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-6"/>
-              </svg>
-              <span>HSC English Version (Science) • SSC 95%</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
-              </svg>
-              <span>Bangla, English, Hindi, Urdu, Arabic</span>
-            </li>
-          </ul>
+          <div class="pass-spec-grid">
+            <div class="pass-spec-item">
+              <span class="pass-spec-label">Institution</span>
+              <span class="pass-spec-val">RAJCPSC (2014–2028)</span>
+            </div>
+            <div class="pass-spec-item">
+              <span class="pass-spec-label">Base &amp; Stats</span>
+              <span class="pass-spec-val">Rajshahi, BD • 19 • 5'8"</span>
+            </div>
+            <div class="pass-spec-item">
+              <span class="pass-spec-label">Academic Track</span>
+              <span class="pass-spec-val">HSC Science • SSC 95%</span>
+            </div>
+            <div class="pass-spec-item">
+              <span class="pass-spec-label">Languages</span>
+              <span class="pass-spec-val">BN • EN • HI • UR • AR</span>
+            </div>
+          </div>
 
-          <div class="pass-channels">
-            <a class="pass-channel-link" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer">
-              <span>FB: /muhtadiiiiii</span>
-            </a>
-            <a class="pass-channel-link" href="tel:+8801330710376">
+          <!-- App Icon Dock + WhatsApp Icon Left of Number -->
+          <div class="pass-app-dock">
+            <div class="pass-dock-icons">
+              <a class="dock-icon" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer" title="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <a class="dock-icon" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer" title="Facebook">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3z"/>
+                </svg>
+              </a>
+              <a class="dock-icon" href="mailto:muhtadiano@gmail.com" title="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="M3 7l9 6 9-6"/>
+                </svg>
+              </a>
+              <a class="dock-icon" href="tel:+8801330710376" title="Call Phone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </a>
+            </div>
+
+            <a class="pass-wa-inline" href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+              <span class="wa-mini-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+                </svg>
+              </span>
               <span>+880 1330 710376</span>
-            </a>
-            <a class="pass-channel-link" href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer">
-              <span>WA: +880 1330 710376</span>
-            </a>
-            <a class="pass-channel-link" href="mailto:muhtadiano@gmail.com">
-              <span>muhtadiano@gmail.com</span>
             </a>
           </div>
 
-          <div class="visitor-session-bar">
-            <span id="visitor-status-text">Session: Guest Pass Active</span>
-            <button type="button" class="visitor-badge-btn" onclick="cycleVisitorBadge()">Switch Visitor Mode</button>
+          <div class="pass-barcode-footer">
+            <span id="visitor-status-text">Status: Authentic Profile • MHS-01</span>
+            <button type="button" class="verify-action-chip" onclick="cycleVisitorBadge()">Verify Stamp</button>
           </div>
         </aside>
       </div>
@@ -1701,25 +1740,13 @@
     <main>
       <div class="section-header-bar">
         <h2 class="section-heading">Explore By Question</h2>
-        <span class="section-sub">Hover any box to fluff up &amp; pop stickers • Click to open its dedicated page</span>
+        <span class="section-sub">Click any card to open its dedicated page</span>
       </div>
 
       <div class="grid-4x2">
 
         <!-- CARD 1: Who Am I? -->
         <div class="card-wrapper" onclick="navigateTo('who-am-i')">
-          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
-            <rect x="8" y="12" width="48" height="40" rx="10" fill="#181226" stroke="#b026ff" stroke-width="3"/>
-            <circle cx="24" cy="30" r="6" fill="#00ff88"/>
-            <path d="M15 44C15 39 33 39 33 44" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
-            <line x1="38" y1="26" x2="48" y2="26" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-            <line x1="38" y1="34" x2="46" y2="34" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
-            <path d="M32 8C21.5 8 13 16.5 13 27C13 41.2 32 56 32 56C32 56 51 41.2 51 27C51 16.5 42.5 8 32 8Z" fill="#0e1f18" stroke="#00ff88" stroke-width="3"/>
-            <circle cx="32" cy="27" r="7" fill="#b026ff"/>
-          </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">01</span>
@@ -1734,18 +1761,6 @@
 
         <!-- CARD 2: What Do I Study? -->
         <div class="card-wrapper" onclick="navigateTo('what-do-i-study')">
-          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
-            <rect x="12" y="10" width="40" height="44" rx="8" fill="#171326" stroke="#00ff88" stroke-width="3"/>
-            <line x1="20" y1="22" x2="44" y2="22" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
-            <line x1="20" y1="31" x2="40" y2="31" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-            <line x1="20" y1="40" x2="34" y2="40" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
-            <path d="M44 10L54 20L24 50L10 54L14 40L44 10Z" fill="#1f142b" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
-            <line x1="38" y1="16" x2="48" y2="26" stroke="#00ff88" stroke-width="3"/>
-            <path d="M10 54L16 52L12 48L10 54Z" fill="#00ff88"/>
-          </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">02</span>
@@ -1760,19 +1775,6 @@
 
         <!-- CARD 3: What Have I Achieved? -->
         <div class="card-wrapper" onclick="navigateTo('what-have-i-achieved')">
-          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
-            <path d="M20 12H44V26C44 33.7 38.6 40 32 40C25.4 40 20 33.7 20 26V12Z" fill="#1c1429" stroke="#00ff88" stroke-width="3"/>
-            <path d="M20 16H12C12 24 16 28 20 28" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
-            <path d="M44 16H52C52 24 48 28 44 28" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
-            <line x1="32" y1="40" x2="32" y2="50" stroke="#00ff88" stroke-width="3"/>
-            <line x1="22" y1="50" x2="42" y2="50" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="38" r="14" fill="#12211b" stroke="#b026ff" stroke-width="3"/>
-            <path d="M24 10L32 24L40 10" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
-            <polygon points="32,30 34.5,35.5 40.5,36 36,40 37.5,46 32,43 26.5,46 28,40 23.5,36 29.5,35.5" fill="#00ff88"/>
-          </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">03</span>
@@ -1787,17 +1789,6 @@
 
         <!-- CARD 4: What Have I Done? -->
         <div class="card-wrapper" onclick="navigateTo('what-have-i-done')">
-          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
-            <rect x="10" y="12" width="44" height="30" rx="6" fill="#161426" stroke="#b026ff" stroke-width="3"/>
-            <path d="M22 30L29 23L35 28L43 19" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="32" y1="42" x2="22" y2="54" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-            <line x1="32" y1="42" x2="42" y2="54" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-          <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="32" r="20" fill="#102119" stroke="#00ff88" stroke-width="3"/>
-            <path d="M23 32L29 38L42 25" stroke="#b026ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">04</span>
@@ -1812,18 +1803,6 @@
 
         <!-- CARD 5: What Can I Do? -->
         <div class="card-wrapper" onclick="navigateTo('what-can-i-do')">
-          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
-            <rect x="10" y="12" width="44" height="40" rx="10" fill="#171326" stroke="#b026ff" stroke-width="3"/>
-            <path d="M25 25L18 32L25 39" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M39 25L46 32L39 39" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="34" y1="22" x2="30" y2="42" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
-            <path d="M32 10L48 36L38 52H26L16 36L32 10Z" fill="#11211b" stroke="#00ff88" stroke-width="3" stroke-linejoin="round"/>
-            <circle cx="32" cy="33" r="4" fill="#b026ff"/>
-            <line x1="32" y1="10" x2="32" y2="29" stroke="#b026ff" stroke-width="3"/>
-          </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">05</span>
@@ -1838,19 +1817,6 @@
 
         <!-- CARD 6: What Have I Created? -->
         <div class="card-wrapper" onclick="navigateTo('what-have-i-created')">
-          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
-            <path d="M32 10C19.8 10 10 19.8 10 32C10 44.2 19.8 54 32 54C35.3 54 38 51.3 38 48C38 46.5 37.4 45.1 36.5 44C35.6 42.9 35 41.5 35 40C35 36.7 37.7 34 41 34H45C50 34 54 30 54 25C54 16.7 44.2 10 32 10Z" fill="#191326" stroke="#00ff88" stroke-width="3"/>
-            <circle cx="22" cy="26" r="3.5" fill="#b026ff"/>
-            <circle cx="32" cy="20" r="3.5" fill="#00ff88"/>
-            <circle cx="42" cy="24" r="3.5" fill="#ffffff"/>
-          </svg>
-          <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
-            <rect x="10" y="14" width="44" height="36" rx="8" fill="#101f19" stroke="#b026ff" stroke-width="3"/>
-            <line x1="10" y1="24" x2="54" y2="24" stroke="#b026ff" stroke-width="3"/>
-            <circle cx="17" cy="19" r="2" fill="#00ff88"/>
-            <circle cx="23" cy="19" r="2" fill="#ffffff"/>
-          </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">06</span>
@@ -1865,19 +1831,6 @@
 
         <!-- CARD 7: What Do I Enjoy? -->
         <div class="card-wrapper" onclick="navigateTo('what-do-i-enjoy')">
-          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
-            <circle cx="20" cy="46" r="7" fill="#1a1329" stroke="#00ff88" stroke-width="3"/>
-            <circle cx="44" cy="40" r="7" fill="#1a1329" stroke="#00ff88" stroke-width="3"/>
-            <path d="M27 46V16L51 10V40" stroke="#b026ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
-            <rect x="10" y="20" width="44" height="26" rx="13" fill="#11211b" stroke="#b026ff" stroke-width="3"/>
-            <line x1="21" y1="29" x2="21" y2="37" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
-            <line x1="17" y1="33" x2="25" y2="33" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="42" cy="30" r="2.5" fill="#00ff88"/>
-            <circle cx="46" cy="35" r="2.5" fill="#ffffff"/>
-          </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">07</span>
@@ -1892,21 +1845,6 @@
 
         <!-- CARD 8: Where Am I Headed? -->
         <div class="card-wrapper" onclick="navigateTo('where-am-i-headed')">
-          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
-            <path d="M20 10C20 26 44 26 44 42C44 48 40 52 36 54" stroke="#b026ff" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M44 10C44 26 20 26 20 42C20 48 24 52 28 54" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="23" y1="18" x2="41" y2="18" stroke="#ffffff" stroke-width="2.5"/>
-            <line x1="23" y1="34" x2="41" y2="34" stroke="#ffffff" stroke-width="2.5"/>
-            <line x1="22" y1="46" x2="42" y2="46" stroke="#ffffff" stroke-width="2.5"/>
-          </svg>
-          <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
-            <path d="M32 10C32 10 44 20 44 36H20C20 20 32 10 32 10Z" fill="#171326" stroke="#00ff88" stroke-width="3" stroke-linejoin="round"/>
-            <circle cx="32" cy="25" r="4" fill="#b026ff"/>
-            <path d="M20 36L14 44H24" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M44 36L50 44H40" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M28 42L32 54L36 42" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">08</span>
@@ -1929,25 +1867,39 @@
         <!-- 1. Academic Journey & Educational Flowchart -->
         <section class="showcase-panel">
           <h3 class="panel-title">Academic Journey &amp; Educational Flowchart</h3>
-          <p class="panel-subtitle">Rooted in Rajshahi, Bangladesh—active study tracks lit up in neon purple &amp; green, with completed foundational schooling muted.</p>
+          <p class="panel-subtitle">
+            I have been studying at <strong>Rajshahi Cantonment Public School and College (RAJCPSC)</strong> from <strong>2014 to 2026</strong> throughout my school life, and I have been admitted there again in <strong>2026 for college (2026–2028)</strong>.
+          </p>
 
           <div class="flowchart-track">
-            <div class="flow-node active-purple">
-              <span class="flow-badge">Active Stage</span>
-              <h4>Current College Track</h4>
-              <p>Continuing studies in <strong>HSC English Version (Science Group)</strong>, building depth in chemistry, biology, and quantitative reasoning toward biochemistry.</p>
-            </div>
-
-            <div class="flow-node active-green">
-              <span class="flow-badge">Milestone Completed</span>
-              <h4>Secondary &amp; Olympiad Era</h4>
-              <p>Passed <strong>SSC with 95% marks and Merit Scholarship</strong>, alongside Divisional &amp; National medals in Chemistry, Astronomy, and Mathematics Olympiads.</p>
+            <div class="flow-node completed-muted">
+              <span class="flow-badge">2014 – 2015</span>
+              <h4>Kindergarten at RAJCPSC</h4>
+              <p>Began my academic journey at Rajshahi Cantonment Public School and College (RAJCPSC), building early curiosity and foundational learning.</p>
             </div>
 
             <div class="flow-node completed-muted">
-              <span class="flow-badge">Foundational • Completed</span>
-              <h4>Foundational Schooling</h4>
-              <p>Early foundational schooling years in Rajshahi—completed and concluded as a quiet starting chapter before advancing to secondary and higher secondary stages.</p>
+              <span class="flow-badge">2016 – 2020</span>
+              <h4>Primary School at RAJCPSC</h4>
+              <p>Completed primary education at RAJCPSC, developing core skills in mathematics, science, and bilingual communication.</p>
+            </div>
+
+            <div class="flow-node completed-muted">
+              <span class="flow-badge">2021 – 2023</span>
+              <h4>Junior High at RAJCPSC</h4>
+              <p>Progressed through junior secondary years at RAJCPSC, deepening interest in analytical problem-solving and science.</p>
+            </div>
+
+            <div class="flow-node active-green">
+              <span class="flow-badge">2024 – 2026 • Completed</span>
+              <h4>High School at RAJCPSC</h4>
+              <p>Completed schooling at RAJCPSC—passing <strong>SSC with 95% marks &amp; Merit Scholarship</strong> and earning Divisional &amp; National Olympiad medals.</p>
+            </div>
+
+            <div class="flow-node active-purple">
+              <span class="flow-badge">2026 – 2028 • Active</span>
+              <h4>College at RAJCPSC</h4>
+              <p>Admitted again to <strong>RAJCPSC in 2026</strong> for HSC English Version (Science Group), focusing on chemistry, biology, and molecular sciences.</p>
             </div>
           </div>
         </section>
@@ -1996,10 +1948,10 @@
           </div>
         </section>
 
-        <!-- 4. Let's Connect Callout -->
+        <!-- 4. Connect With Me Callout -->
         <section class="connect-banner">
           <div>
-            <h3>Let’s Connect</h3>
+            <h3>Connect With Me</h3>
             <p>Want to say hello, collaborate on a creative or web project, discuss science and Olympiads, or team up on an idea? Reach out directly.</p>
           </div>
           <button class="primary-action-btn" onclick="navigateTo('reach-me')">Open Reach Me Page ↗</button>
@@ -2026,11 +1978,12 @@
         <div class="detail-box">
           <h3>Personal Profile</h3>
           <ul>
-            <li><strong>Name:</strong> Muhtadi</li>
+            <li><strong>Name:</strong> Muhtadi (MHS)</li>
             <li><strong>Full Name:</strong> M. Muhtadi Haque Sarker</li>
             <li><strong>Age:</strong> 19</li>
             <li><strong>Gender:</strong> Male</li>
             <li><strong>Height:</strong> 5'8"</li>
+            <li><strong>Institution:</strong> Rajshahi Cantonment Public School and College (RAJCPSC)</li>
             <li><strong>Location:</strong> Rajshahi, Bangladesh</li>
             <li><strong>Languages:</strong> Bangla (Native), English (Fluent), Hindi, Urdu, Arabic (Scriptures)</li>
           </ul>
@@ -2068,20 +2021,23 @@
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>Academic Track &amp; Milestones</h3>
+          <h3>RAJCPSC Timeline &amp; Academic Track</h3>
           <ul>
-            <li><strong>Current Studies:</strong> HSC English Version — Science Group</li>
-            <li><strong>Secondary Milestone:</strong> Passed SSC with 95% marks and Merit Scholarship</li>
-            <li><strong>Core Scientific Interest:</strong> Biochemical subjects, molecular biology, and understanding life at the molecular scale</li>
+            <li><strong>Kindergarten (2014–2015):</strong> Rajshahi Cantonment Public School and College (RAJCPSC)</li>
+            <li><strong>Primary School (2016–2020):</strong> RAJCPSC</li>
+            <li><strong>Junior High (2021–2023):</strong> RAJCPSC</li>
+            <li><strong>High School (2024–2026):</strong> RAJCPSC — Passed SSC with 95% marks and Merit Scholarship</li>
+            <li><strong>College (2026–2028):</strong> Admitted again to RAJCPSC in 2026 — HSC English Version (Science Group)</li>
           </ul>
         </div>
         <div class="detail-box">
           <h3>Scientific Curiosity</h3>
           <p>Drawn to understanding living systems from the inside out—connecting cellular structure, chemical pathways, molecular interactions, and real-world scientific inquiry.</p>
           <div class="tag-cloud">
-            <span class="neon-pill green">HSC Science (English Version)</span>
-            <span class="neon-pill">SSC 95% &amp; Merit Scholarship</span>
-            <span class="neon-pill green">Biochemistry &amp; Molecular Biology</span>
+            <span class="neon-pill green">RAJCPSC (2014–2028)</span>
+            <span class="neon-pill">HSC Science (English Version)</span>
+            <span class="neon-pill green">SSC 95% &amp; Merit Scholarship</span>
+            <span class="neon-pill">Biochemistry &amp; Molecular Biology</span>
           </div>
         </div>
       </div>
@@ -2119,7 +2075,7 @@
           <h3>2024 &amp; Academic Recognition</h3>
           <ul>
             <li><strong>2024:</strong> Divisional Gold Medalist in Astronomy Olympiad (Secondary)</li>
-            <li><strong>SSC Merit Scholarship:</strong> Achieved 95% marks in Secondary School Certificate examinations</li>
+            <li><strong>SSC Merit Scholarship:</strong> Achieved 95% marks in Secondary School Certificate examinations at RAJCPSC</li>
           </ul>
         </div>
       </div>
@@ -2354,16 +2310,42 @@
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>Contact Information</h3>
+          <h3>Contact &amp; Social Apps</h3>
           <ul>
             <li><strong>Email:</strong> <a href="mailto:muhtadiano@gmail.com">muhtadiano@gmail.com</a></li>
             <li><strong>Phone:</strong> <a href="tel:+8801330710376">+880 1330 710376</a></li>
-            <li><strong>WhatsApp:</strong> <a href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer">+880 1330 710376</a></li>
             <li><strong>Location:</strong> Rajshahi, Bangladesh</li>
           </ul>
-          <div class="tag-cloud" style="margin-top: 20px;">
-            <a class="social-chip" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer">Instagram (@_mxhtadi_) ↗</a>
-            <a class="social-chip" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer">Facebook (/muhtadiiiiii) ↗</a>
+          <div class="social-row" style="margin-top: 20px;">
+            <a class="app-icon-btn ig" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer" title="Instagram (@_mxhtadi_)" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+
+            <a class="app-icon-btn fb" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer" title="Facebook (/muhtadiiiiii)" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3z"/>
+              </svg>
+            </a>
+
+            <a class="app-icon-btn mail" href="mailto:muhtadiano@gmail.com" title="Email (muhtadiano@gmail.com)" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 7l9 6 9-6"/>
+              </svg>
+            </a>
+
+            <a class="wa-number-pill" href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
+              <span class="wa-app-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+                </svg>
+              </span>
+              <span>+880 1330 710376</span>
+            </a>
           </div>
         </div>
 
@@ -2388,7 +2370,7 @@
   </div>
 
   <!-- ========================================================================
-       11. JAVASCRIPT ROUTING, VISITOR PASS TOGGLE & CURSOR REACTIVITY
+       10. JAVASCRIPT ROUTING, CREDENTIAL STAMP TOGGLE & CURSOR REACTIVITY
        ======================================================================== -->
   <script>
     function navigateTo(pageId) {
@@ -2412,10 +2394,10 @@
     });
 
     const visitorModes = [
-      'Session: Guest Pass Active',
-      'Session: Collaborator Pass',
-      'Session: Academic & Olympiad Viewer',
-      'Session: Design Client Preview'
+      'Status: Authentic Profile • MHS-01',
+      'Verified: RAJCPSC Alumni & College ’26',
+      'Verified: National Olympiad Medalist',
+      'Verified: Open for Projects & Research'
     ];
     let visitorIndex = 0;
 
