@@ -3,18 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUHTADI | Personal Portfolio</title>
+  <title>ALL ABOUT MUHTADI | M. Muhtadi Haque Sarker</title>
+  <meta name="description" content="ALL ABOUT MUHTADI — Personal portfolio of M. Muhtadi Haque Sarker from Rajshahi, Bangladesh. Science student, Olympiad medalist, web & visual designer, and future biochemical researcher & teacher." />
+  <meta name="keywords" content="Muhtadi, M. Muhtadi Haque Sarker, Rajshahi, Chemistry Olympiad, Astronomy Olympiad, Math Olympiad, Biochemistry, Web Design, Graphic Design" />
+  <meta property="og:title" content="ALL ABOUT MUHTADI | M. Muhtadi Haque Sarker" />
+  <meta property="og:description" content="Science student, Olympiad medalist, web & visual designer, and future biochemical scientist & educator from Rajshahi, Bangladesh." />
+  <meta property="og:type" content="website" />
 
   <!-- Google Fonts Fallbacks matching Swinger (Display/Titles) & Almoneda Bold (Geometric Bold Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
+  <!-- Structured Data for Search Engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "M. Muhtadi Haque Sarker",
+    "alternateName": "Muhtadi",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Rajshahi",
+      "addressCountry": "Bangladesh"
+    },
+    "email": "mailto:muhtadiano@gmail.com",
+    "telephone": "+8801330710376",
+    "sameAs": [
+      "https://www.instagram.com/_mxhtadi_/",
+      "https://www.facebook.com/muhtadiiiiii/"
+    ]
+  }
+  </script>
+
   <style>
     /* ==========================================================================
-       1. CUSTOM FONT SETUP & VARIABLES
-       Note: If you have local .woff2/.ttf files for 'Swinger' and 'Almoneda Bold',
-       uncomment the @font-face blocks below and point src to your font files.
+       1. CUSTOM FONT SETUP & THEME TOKENS
+       Place 'Swinger.woff2' / '.ttf' and 'Almoneda-Bold.woff2' / '.ttf' inside
+       a ./fonts/ directory and uncomment @font-face to use exact local files.
        ========================================================================== */
     /*
     @font-face {
@@ -36,15 +62,19 @@
 
     :root {
       --bg-black: #050507;
-      --card-bg: rgba(16, 16, 22, 0.78);
-      --card-bg-hover: rgba(24, 20, 36, 0.92);
-      --card-border: rgba(255, 255, 255, 0.1);
+      --surface-dark: rgba(14, 14, 21, 0.84);
+      --card-bg: rgba(16, 16, 23, 0.82);
+      --card-bg-hover: rgba(25, 19, 38, 0.94);
+      --card-border: rgba(255, 255, 255, 0.11);
       --neon-purple: #b026ff;
+      --neon-purple-soft: rgba(176, 38, 255, 0.22);
       --neon-purple-glow: rgba(176, 38, 255, 0.45);
       --neon-green: #00ff88;
-      --neon-green-glow: rgba(0, 255, 136, 0.4);
+      --neon-green-soft: rgba(0, 255, 136, 0.18);
+      --neon-green-glow: rgba(0, 255, 136, 0.42);
+      --muted-slate: rgba(140, 144, 162, 0.45);
       --text-white: #ffffff;
-      --text-muted: #b4b4c4;
+      --text-muted: #b6b6c8;
 
       --font-title: 'Swinger', 'Syne', sans-serif;
       --font-body: 'Almoneda Bold', 'Outfit', sans-serif;
@@ -54,6 +84,10 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -85,61 +119,61 @@
     .bg-grid {
       position: absolute;
       inset: -50%;
-      background-image: 
-        linear-gradient(to right, rgba(176, 38, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 255, 136, 0.04) 1px, transparent 1px);
+      background-image:
+        linear-gradient(to right, rgba(176, 38, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 255, 136, 0.045) 1px, transparent 1px);
       background-size: 60px 60px;
-      transform: perspective(600px) rotateX(25deg);
-      animation: gridDrift 25s linear infinite;
+      transform: perspective(650px) rotateX(26deg);
+      animation: gridDrift 26s linear infinite;
     }
 
     @keyframes gridDrift {
-      0% { transform: perspective(600px) rotateX(25deg) translateY(0); }
-      100% { transform: perspective(600px) rotateX(25deg) translateY(60px); }
+      0% { transform: perspective(650px) rotateX(26deg) translateY(0); }
+      100% { transform: perspective(650px) rotateX(26deg) translateY(60px); }
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.45;
+      filter: blur(115px);
+      opacity: 0.44;
       will-change: transform;
     }
 
     .orb-purple-1 {
-      width: 480px;
-      height: 480px;
+      width: 500px;
+      height: 500px;
       background: radial-gradient(circle, var(--neon-purple) 0%, transparent 70%);
-      top: -10%;
+      top: -12%;
       left: -8%;
       animation: floatOrb1 16s ease-in-out infinite alternate;
     }
 
     .orb-green-1 {
-      width: 440px;
-      height: 440px;
+      width: 460px;
+      height: 460px;
       background: radial-gradient(circle, var(--neon-green) 0%, transparent 70%);
-      bottom: -12%;
+      bottom: -14%;
       right: -6%;
       animation: floatOrb2 19s ease-in-out infinite alternate;
     }
 
     .orb-purple-2 {
-      width: 320px;
-      height: 320px;
+      width: 340px;
+      height: 340px;
       background: radial-gradient(circle, var(--neon-purple) 0%, transparent 75%);
-      bottom: 15%;
-      left: 18%;
+      bottom: 18%;
+      left: 16%;
       opacity: 0.25;
       animation: floatOrb3 22s ease-in-out infinite alternate;
     }
 
     .orb-green-2 {
-      width: 300px;
-      height: 300px;
+      width: 320px;
+      height: 320px;
       background: radial-gradient(circle, var(--neon-green) 0%, transparent 75%);
-      top: 18%;
-      right: 22%;
+      top: 16%;
+      right: 20%;
       opacity: 0.22;
       animation: floatOrb1 20s ease-in-out infinite alternate-reverse;
     }
@@ -164,21 +198,21 @@
     .neon-streak {
       position: absolute;
       height: 2px;
-      width: 240px;
+      width: 260px;
       background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-green), transparent);
-      opacity: 0.55;
+      opacity: 0.6;
       filter: blur(1px);
       animation: streakMove 11s linear infinite;
     }
 
-    .streak-1 { top: 22%; left: -250px; animation-delay: 0s; }
-    .streak-2 { top: 76%; left: -250px; animation-delay: 5.5s; }
+    .streak-1 { top: 20%; left: -270px; animation-delay: 0s; }
+    .streak-2 { top: 74%; left: -270px; animation-delay: 5.5s; }
 
     @keyframes streakMove {
       0% { transform: translateX(0); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.7; }
-      100% { transform: translateX(calc(100vw + 500px)); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.75; }
+      100% { transform: translateX(calc(100vw + 540px)); opacity: 0; }
     }
 
     /* ==========================================================================
@@ -186,13 +220,14 @@
        ========================================================================== */
     header {
       position: relative;
-      z-index: 20;
+      z-index: 25;
       max-width: 1380px;
       margin: 0 auto;
-      padding: 26px 40px 10px;
+      padding: 24px 40px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }
 
     .brand-badge {
@@ -200,7 +235,7 @@
       align-items: center;
       gap: 10px;
       font-family: var(--font-body);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -230,7 +265,7 @@
       position: relative;
       padding: 12px 28px;
       border-radius: 999px;
-      background: rgba(15, 15, 22, 0.85);
+      background: rgba(15, 15, 22, 0.88);
       border: 1.5px solid transparent;
       background-clip: padding-box;
       color: var(--text-white);
@@ -277,7 +312,7 @@
     }
 
     .reach-me-btn:hover::after {
-      background: rgba(20, 16, 30, 0.95);
+      background: rgba(20, 16, 30, 0.96);
     }
 
     .reach-me-btn:hover span {
@@ -294,21 +329,27 @@
     }
 
     /* ==========================================================================
-       4. HERO SECTION: LARGE ANIMATED TITLE "MUHTADI"
+       4. HERO SECTION: LARGE ANIMATED TITLE "ALL ABOUT MUHTADI" + SPLIT IDENTITY
        ========================================================================== */
     .hero-section {
       position: relative;
       z-index: 10;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 40px 26px;
+    }
+
+    .hero-banner {
       text-align: center;
-      padding: 16px 20px 38px;
+      margin-bottom: 34px;
     }
 
     .hero-title {
       font-family: var(--font-title);
-      font-size: clamp(3.6rem, 8.5vw, 6.8rem);
+      font-size: clamp(2.5rem, 6.2vw, 5.1rem);
       font-weight: 800;
-      letter-spacing: 0.12em;
-      line-height: 1.05;
+      letter-spacing: 0.08em;
+      line-height: 1.08;
       text-transform: uppercase;
       display: inline-block;
       background: linear-gradient(
@@ -333,26 +374,401 @@
 
     @keyframes titleFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+      50% { transform: translateY(-5px); }
     }
 
-    .hero-subtitle {
-      margin-top: 10px;
+    /* Split Hero: Left Bio + Role Bars + Actions + Hashtags | Right Floating Verified Pass */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .identity-bars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .role-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 12px;
+      background: rgba(16, 16, 24, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.9rem;
+      color: #ffffff;
+      box-shadow: inset 3px 0 0 var(--neon-purple);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .role-bar:nth-child(even) {
+      box-shadow: inset 3px 0 0 var(--neon-green);
+    }
+
+    .role-bar:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon-green);
+    }
+
+    .role-bar svg {
+      width: 16px;
+      height: 16px;
+      color: var(--neon-green);
+      flex-shrink: 0;
+    }
+
+    .role-bar:nth-child(even) svg {
+      color: var(--neon-purple);
+    }
+
+    .hero-intro-copy {
+      font-size: 1.06rem;
+      line-height: 1.65;
+      color: #dcdce8;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .primary-action-btn, .secondary-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
       font-family: var(--font-body);
-      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .primary-action-btn {
+      border: none;
+      background: linear-gradient(95deg, var(--neon-purple), var(--neon-green));
+      color: #050507;
+      box-shadow: 0 6px 22px rgba(176, 38, 255, 0.28);
+    }
+
+    .primary-action-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 28px rgba(0, 255, 136, 0.38);
+    }
+
+    .secondary-action-btn {
+      background: rgba(18, 18, 28, 0.9);
+      border: 1.5px solid rgba(176, 38, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .secondary-action-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--neon-green);
+      background: rgba(0, 255, 136, 0.1);
+    }
+
+    /* Social Icon Row */
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease, color 0.28s ease;
+    }
+
+    .social-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon-green);
+      background: rgba(0, 255, 136, 0.12);
+      color: var(--neon-green);
+    }
+
+    .social-chip svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Hashtags beneath Main Bio */
+    .hashtag-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .hashtag-pill {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: #d69eff;
+      background: rgba(176, 38, 255, 0.1);
+      border: 1px solid rgba(176, 38, 255, 0.28);
+      transition: all 0.25s ease;
+    }
+
+    .hashtag-pill:nth-child(even) {
+      color: #7effc2;
+      background: rgba(0, 255, 136, 0.09);
+      border-color: rgba(0, 255, 136, 0.28);
+    }
+
+    .hashtag-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--neon-green);
     }
 
     /* ==========================================================================
-       5. HOMEPAGE 4x2 DYNAMIC BENTO GRID & FLUFFING CARDS + STICKERS
+       5. FLOATING "VERIFIED PASS" WINDOW (RIGHT HERO COLUMN)
+       ========================================================================== */
+    .verified-pass-window {
+      position: relative;
+      border-radius: 26px;
+      background: rgba(13, 13, 20, 0.9);
+      border: 1.5px solid rgba(176, 38, 255, 0.45);
+      padding: 22px 24px;
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.78),
+        0 0 28px rgba(176, 38, 255, 0.2),
+        0 0 20px rgba(0, 255, 136, 0.12);
+      animation: passFloat 6.5s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .verified-pass-window::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-green), var(--neon-purple));
+      background-size: 200% auto;
+      animation: gradientBorderShift 4s linear infinite;
+    }
+
+    @keyframes passFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .pass-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 16px;
+    }
+
+    .pass-verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(0, 255, 136, 0.14);
+      border: 1px solid rgba(0, 255, 136, 0.45);
+      color: var(--neon-green);
+    }
+
+    .pass-id-tag {
+      font-size: 0.82rem;
+      color: #e4b8ff;
+      background: rgba(176, 38, 255, 0.16);
+      border: 1px solid rgba(176, 38, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .pass-profile-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .pass-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(0, 255, 136, 0.24));
+      border: 1.5px solid rgba(0, 255, 136, 0.5);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-title);
+      font-size: 1.25rem;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .pass-name {
+      font-family: var(--font-title);
+      font-size: 1.22rem;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .pass-handle-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.86rem;
+      color: var(--neon-green);
+      text-decoration: none;
+      margin-top: 3px;
+    }
+
+    .pass-handle-link:hover {
+      text-decoration: underline;
+    }
+
+    .pass-meta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.89rem;
+      color: #dcdce8;
+      margin-bottom: 16px;
+    }
+
+    .pass-meta-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .pass-meta-list svg {
+      width: 15px;
+      height: 15px;
+      color: var(--neon-purple);
+      flex-shrink: 0;
+    }
+
+    .pass-channels {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pass-channel-link {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .pass-channel-link:hover {
+      border-color: var(--neon-green);
+      background: rgba(0, 255, 136, 0.1);
+      color: var(--neon-green);
+    }
+
+    /* Interactive Visitor Session Switcher inside the Pass */
+    .visitor-session-bar {
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .visitor-badge-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(176, 38, 255, 0.45);
+      background: rgba(176, 38, 255, 0.14);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .visitor-badge-btn:hover {
+      border-color: var(--neon-green);
+      background: rgba(0, 255, 136, 0.16);
+      color: var(--neon-green);
+    }
+
+    /* ==========================================================================
+       6. HOMEPAGE 4x2 DYNAMIC BENTO GRID & FLUFFING CARDS + STICKERS
        ========================================================================== */
     main {
       position: relative;
       z-index: 10;
       max-width: 1380px;
       margin: 0 auto;
-      padding: 10px 44px 80px;
+      padding: 12px 44px 80px;
+    }
+
+    .section-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 0 6px;
+    }
+
+    .section-heading {
+      font-family: var(--font-title);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      color: #ffffff;
+    }
+
+    .section-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
     }
 
     .grid-4x2 {
@@ -512,7 +928,7 @@
     }
 
     /* ==========================================================================
-       6. PEEKING BORDER STICKERS (POP OUT ON HOVER)
+       7. PEEKING BORDER STICKERS (POP OUT ON HOVER)
        ========================================================================== */
     .sticker {
       position: absolute;
@@ -546,7 +962,244 @@
     .card-wrapper:hover .sticker-bl { transform: translate(-24px, 24px) scale(1.05) rotate(14deg); }
 
     /* ==========================================================================
-       7. MULTI-PAGE SUBPAGE VIEW SYSTEM
+       8. FLOWCHARTS, COMMUNITIES & CURSOR-REACTIVE LIFESTYLE SECTIONS
+       ========================================================================== */
+    .showcase-band {
+      margin-top: 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .showcase-panel {
+      background: var(--surface-dark);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      padding: 32px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-green));
+    }
+
+    .panel-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .panel-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Flowchart Nodes */
+    .flowchart-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+
+    .flow-node {
+      border-radius: 20px;
+      padding: 20px 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .flow-node.active-purple {
+      border-color: rgba(176, 38, 255, 0.65);
+      background: rgba(176, 38, 255, 0.09);
+      box-shadow: 0 0 24px rgba(176, 38, 255, 0.18);
+    }
+
+    .flow-node.active-green {
+      border-color: rgba(0, 255, 136, 0.65);
+      background: rgba(0, 255, 136, 0.08);
+      box-shadow: 0 0 24px rgba(0, 255, 136, 0.16);
+    }
+
+    /* Non-colored / muted completed foundational stage */
+    .flow-node.completed-muted {
+      background: rgba(255, 255, 255, 0.015);
+      border: 1.5px dashed rgba(150, 154, 172, 0.28);
+      opacity: 0.62;
+    }
+
+    .flow-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .flow-node.active-purple .flow-badge {
+      background: rgba(176, 38, 255, 0.22);
+      color: #e6b8ff;
+    }
+
+    .flow-node.active-green .flow-badge {
+      background: rgba(0, 255, 136, 0.2);
+      color: var(--neon-green);
+    }
+
+    .flow-node.completed-muted .flow-badge {
+      background: rgba(150, 154, 172, 0.14);
+      color: #9ba0b8;
+    }
+
+    .flow-node h4 {
+      font-family: var(--font-title);
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .flow-node.completed-muted h4 {
+      color: #b2b6c8;
+    }
+
+    .flow-node p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #d6d6e4;
+    }
+
+    .flow-node.completed-muted p {
+      color: #969ab0;
+    }
+
+    /* Projects & Communities Grid */
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .community-card {
+      border-radius: 20px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .community-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--neon-purple);
+    }
+
+    .community-card h4 {
+      font-family: var(--font-title);
+      font-size: 1.18rem;
+      color: var(--neon-green);
+      margin-bottom: 8px;
+    }
+
+    .community-card p {
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: #dcdce8;
+    }
+
+    /* Cursor-Reactive Interest & Lifestyle Cards */
+    .reactive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .reactive-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 24px;
+      background: rgba(18, 18, 28, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .reactive-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 255, 136, 0.18),
+        rgba(176, 38, 255, 0.12) 45%,
+        transparent 75%
+      );
+      pointer-events: none;
+    }
+
+    .reactive-card:hover {
+      border-color: var(--neon-green);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 22px rgba(176, 38, 255, 0.25);
+    }
+
+    .reactive-card h4 {
+      font-family: var(--font-title);
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .reactive-card p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #d4d4e2;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Let's Connect Band */
+    .connect-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      background: linear-gradient(125deg, rgba(176, 38, 255, 0.14), rgba(0, 255, 136, 0.11));
+      border: 1.5px solid rgba(0, 255, 136, 0.35);
+      border-radius: 26px;
+      padding: 28px 32px;
+    }
+
+    .connect-banner h3 {
+      font-family: var(--font-title);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .connect-banner p {
+      font-size: 0.96rem;
+      color: #dcdce8;
+      max-width: 640px;
+    }
+
+    /* ==========================================================================
+       9. MULTI-PAGE SUBPAGE VIEW SYSTEM & SEQUENTIAL NAV BUTTONS
        ========================================================================== */
     .page-view {
       display: none;
@@ -571,7 +1224,7 @@
     .subpage-container {
       max-width: 1140px;
       margin: 10px auto 60px;
-      background: rgba(14, 14, 20, 0.86);
+      background: rgba(14, 14, 20, 0.88);
       backdrop-filter: blur(20px);
       border: 1.5px solid rgba(176, 38, 255, 0.35);
       border-radius: 30px;
@@ -734,6 +1387,15 @@
       font-weight: 800;
     }
 
+    .detail-box a {
+      color: var(--neon-green);
+      text-decoration: none;
+    }
+
+    .detail-box a:hover {
+      text-decoration: underline;
+    }
+
     .skill-desc {
       display: block;
       font-size: 0.88rem;
@@ -806,18 +1468,28 @@
     }
 
     /* ==========================================================================
-       8. RESPONSIVE BREAKPOINTS
+       10. RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 1180px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+      }
       .grid-4x2 {
         grid-template-columns: repeat(2, 1fr);
         gap: 36px 28px;
+      }
+      .flowchart-track,
+      .reactive-grid {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 680px) {
       header {
         padding: 20px 22px 8px;
+      }
+      .hero-section {
+        padding: 10px 22px 20px;
       }
       main {
         padding: 10px 22px 60px;
@@ -826,8 +1498,12 @@
         grid-template-columns: 1fr;
         gap: 32px;
       }
-      .subpage-container {
-        padding: 28px 22px;
+      .pass-channels {
+        grid-template-columns: 1fr;
+      }
+      .subpage-container,
+      .showcase-panel {
+        padding: 26px 20px;
       }
     }
   </style>
@@ -849,7 +1525,7 @@
   <header>
     <div class="brand-badge" onclick="navigateTo('home')" title="Back to Home">
       <span class="pulse-dot"></span>
-      <span>RAJSHAHI • PORTFOLIO</span>
+      <span>RAJSHAHI • BANGLADESH</span>
     </div>
 
     <button class="reach-me-btn" onclick="navigateTo('reach-me')">
@@ -862,11 +1538,172 @@
        ======================================================================== -->
   <div id="page-home" class="page-view active">
     <section class="hero-section">
-      <h1 class="hero-title">MUHTADI</h1>
-      <p class="hero-subtitle">Hover a card to peek inside • Click any box to explore</p>
+      <div class="hero-banner">
+        <h1 class="hero-title">ALL ABOUT MUHTADI</h1>
+      </div>
+
+      <div class="hero-split">
+        <!-- Left Side: Identity Bars, Short Intro, Actions, Socials & Hashtags -->
+        <div class="hero-left">
+          <div class="identity-bars">
+            <div class="role-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 3L2 8l10 5 10-5-10-5z"/>
+                <path d="M6 10.5v6c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-6"/>
+              </svg>
+              <span>Science Student</span>
+            </div>
+            <div class="role-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="8" r="5"/>
+                <path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>
+              </svg>
+              <span>Olympiad Medalist</span>
+            </div>
+            <div class="role-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="4" width="18" height="14" rx="2"/>
+                <path d="M8 20h8M12 18v2"/>
+              </svg>
+              <span>Web &amp; Visual Designer</span>
+            </div>
+            <div class="role-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 3h6v6l4 9a2 2 0 0 1-1.8 2.8H6.8A2 2 0 0 1 5 18l4-9V3z"/>
+                <path d="M8 14h8"/>
+              </svg>
+              <span>Future Biochemist</span>
+            </div>
+          </div>
+
+          <p class="hero-intro-copy">
+            I’m M. Muhtadi Haque Sarker from Rajshahi, Bangladesh—an HSC English Version science student, Olympiad medalist, and former freelancer in web and visual design. Passionate about life at the molecular level, I aim to become a biochemical scientist, researcher, and teacher.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-action-btn" onclick="navigateTo('reach-me')">Get in Touch ↗</button>
+            <button class="secondary-action-btn" onclick="navigateTo('who-am-i')">Explore Profile →</button>
+          </div>
+
+          <!-- Social Links -->
+          <div class="social-row">
+            <a class="social-chip" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <a class="social-chip" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3z"/>
+              </svg>
+              <span>Facebook</span>
+            </a>
+
+            <a class="social-chip" href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.2L3 20l1.4-5.1A8.4 8.4 0 1 1 21 11.5z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+
+            <a class="social-chip" href="mailto:muhtadiano@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 7l9 6 9-6"/>
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+
+          <!-- Hashtags -->
+          <div class="hashtag-strip">
+            <span class="hashtag-pill">#studentlife</span>
+            <span class="hashtag-pill">#biochemistry</span>
+            <span class="hashtag-pill">#olympiadmedalist</span>
+            <span class="hashtag-pill">#designcraft</span>
+            <span class="hashtag-pill">#rajshahi</span>
+          </div>
+        </div>
+
+        <!-- Right Side: Floating Verified Pass Window -->
+        <aside class="verified-pass-window" aria-label="Verified Identity Pass">
+          <div class="pass-topbar">
+            <span class="pass-verified-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+              Verified Pass
+            </span>
+            <span class="pass-id-tag">@_mxhtadi_ • ID 01</span>
+          </div>
+
+          <div class="pass-profile-row">
+            <div class="pass-avatar">MH</div>
+            <div>
+              <div class="pass-name">M. Muhtadi Haque Sarker</div>
+              <a class="pass-handle-link" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer">
+                @_mxhtadi_ on Instagram ↗
+              </a>
+            </div>
+          </div>
+
+          <ul class="pass-meta-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-7-5.6-7-11.5a7 7 0 0 1 14 0C19 15.4 12 21 12 21z"/>
+                <circle cx="12" cy="9.5" r="2.5"/>
+              </svg>
+              <span>Rajshahi, Bangladesh • Age 19 • 5'8"</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3L2 8l10 5 10-5-10-5z"/>
+                <path d="M6 10.5v6c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-6"/>
+              </svg>
+              <span>HSC English Version (Science) • SSC 95%</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+              <span>Bangla, English, Hindi, Urdu, Arabic</span>
+            </li>
+          </ul>
+
+          <div class="pass-channels">
+            <a class="pass-channel-link" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer">
+              <span>FB: /muhtadiiiiii</span>
+            </a>
+            <a class="pass-channel-link" href="tel:+8801330710376">
+              <span>+880 1330 710376</span>
+            </a>
+            <a class="pass-channel-link" href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer">
+              <span>WA: +880 1330 710376</span>
+            </a>
+            <a class="pass-channel-link" href="mailto:muhtadiano@gmail.com">
+              <span>muhtadiano@gmail.com</span>
+            </a>
+          </div>
+
+          <div class="visitor-session-bar">
+            <span id="visitor-status-text">Session: Guest Pass Active</span>
+            <button type="button" class="visitor-badge-btn" onclick="cycleVisitorBadge()">Switch Visitor Mode</button>
+          </div>
+        </aside>
+      </div>
     </section>
 
     <main>
+      <div class="section-header-bar">
+        <h2 class="section-heading">Explore By Question</h2>
+        <span class="section-sub">Hover any box to fluff up &amp; pop stickers • Click to open its dedicated page</span>
+      </div>
+
       <div class="grid-4x2">
 
         <!-- CARD 1: Who Am I? -->
@@ -1083,6 +1920,92 @@
         </div>
 
       </div>
+
+      <!-- ====================================================================
+           SHOWCASE BAND: FLOWCHARTS, COMMUNITIES, CURSOR LIFESTYLE & CONNECT
+           ==================================================================== -->
+      <div class="showcase-band">
+
+        <!-- 1. Academic Journey & Educational Flowchart -->
+        <section class="showcase-panel">
+          <h3 class="panel-title">Academic Journey &amp; Educational Flowchart</h3>
+          <p class="panel-subtitle">Rooted in Rajshahi, Bangladesh—active study tracks lit up in neon purple &amp; green, with completed foundational schooling muted.</p>
+
+          <div class="flowchart-track">
+            <div class="flow-node active-purple">
+              <span class="flow-badge">Active Stage</span>
+              <h4>Current College Track</h4>
+              <p>Continuing studies in <strong>HSC English Version (Science Group)</strong>, building depth in chemistry, biology, and quantitative reasoning toward biochemistry.</p>
+            </div>
+
+            <div class="flow-node active-green">
+              <span class="flow-badge">Milestone Completed</span>
+              <h4>Secondary &amp; Olympiad Era</h4>
+              <p>Passed <strong>SSC with 95% marks and Merit Scholarship</strong>, alongside Divisional &amp; National medals in Chemistry, Astronomy, and Mathematics Olympiads.</p>
+            </div>
+
+            <div class="flow-node completed-muted">
+              <span class="flow-badge">Foundational • Completed</span>
+              <h4>Foundational Schooling</h4>
+              <p>Early foundational schooling years in Rajshahi—completed and concluded as a quiet starting chapter before advancing to secondary and higher secondary stages.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Projects, Teaching & Communities -->
+        <section class="showcase-panel">
+          <h3 class="panel-title">Projects, Experience &amp; Communities</h3>
+          <p class="panel-subtitle">Hands-on work across freelancing, mentorship, community surveying, and creative design.</p>
+
+          <div class="community-grid">
+            <div class="community-card">
+              <h4>Freelance Web &amp; Visual Work (2020–2023)</h4>
+              <p>Three years of online freelancing as a web designer, editor, and graphic designer—crafting websites, commissioned jerseys, logos, icons, banners, flyers, brochures, and artworks.</p>
+            </div>
+            <div class="community-card">
+              <h4>Teaching &amp; Mentorship (2022–2025)</h4>
+              <p>Guided primary and middle school students in Mathematics, Science, and English, turning challenging ideas into clear, structured concepts.</p>
+            </div>
+            <div class="community-card">
+              <h4>Community &amp; Peer Spaces</h4>
+              <p>Active in community survey volunteering and collaborative study/design circles—sharing structured notes, visual assets, and peer support.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Cursor-Reactive Interests & Lifestyle -->
+        <section class="showcase-panel">
+          <h3 class="panel-title">Interests &amp; Lifestyle</h3>
+          <p class="panel-subtitle">Move your cursor across each card to feel the interactive tilt and neon light follow your pointer.</p>
+
+          <div class="reactive-grid">
+            <div class="reactive-card">
+              <h4>Sports &amp; Strategy Games</h4>
+              <p>Cricket, Football, Table Tennis, Chess, Board Games, Card Games, Badminton, and Athletics—balancing physical energy with tactical thinking.</p>
+            </div>
+
+            <div class="reactive-card">
+              <h4>Stamp Collecting &amp; Curiosity</h4>
+              <p>Collecting postage stamps alongside exploring molecular biology, basic Python, web layouts, and digital design tools.</p>
+            </div>
+
+            <div class="reactive-card">
+              <h4>Music, Stories &amp; Languages</h4>
+              <p>Enjoying music and creative stories across five languages—Bangla (Native), English (Fluent), Hindi, Urdu, and Arabic (Scriptures).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Let's Connect Callout -->
+        <section class="connect-banner">
+          <div>
+            <h3>Let’s Connect</h3>
+            <p>Want to say hello, collaborate on a creative or web project, discuss science and Olympiads, or team up on an idea? Reach out directly.</p>
+          </div>
+          <button class="primary-action-btn" onclick="navigateTo('reach-me')">Open Reach Me Page ↗</button>
+        </section>
+
+      </div>
     </main>
   </div>
 
@@ -1113,7 +2036,7 @@
           </ul>
         </div>
         <div class="detail-box">
-          <h3>Personality & Outlook</h3>
+          <h3>Personality &amp; Outlook</h3>
           <p>Naturally curious, observant, and deeply analytical, I approach life with a balance of quiet introspection and structured creativity. Whether dissecting a biochemical mechanism, organizing complex study material, or crafting clean visual layouts, I value clarity, precision, and purposeful work. I enjoy bridging scientific discipline with artistic expression—always looking for patterns, asking deeper questions, and striving to grow through continuous learning and meaningful contributions.</p>
           <div class="tag-cloud">
             <span class="neon-pill">Bangla (Native)</span>
@@ -1139,13 +2062,13 @@
         <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
       </div>
       <div class="subpage-header">
-        <span class="subpage-kicker">02 • Academics & Science</span>
+        <span class="subpage-kicker">02 • Academics &amp; Science</span>
         <h2 class="subpage-title">What Do I Study?</h2>
         <p class="subpage-lead">Science, with a passion for life at the molecular level.</p>
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>Academic Track & Milestones</h3>
+          <h3>Academic Track &amp; Milestones</h3>
           <ul>
             <li><strong>Current Studies:</strong> HSC English Version — Science Group</li>
             <li><strong>Secondary Milestone:</strong> Passed SSC with 95% marks and Merit Scholarship</li>
@@ -1157,8 +2080,8 @@
           <p>Drawn to understanding living systems from the inside out—connecting cellular structure, chemical pathways, molecular interactions, and real-world scientific inquiry.</p>
           <div class="tag-cloud">
             <span class="neon-pill green">HSC Science (English Version)</span>
-            <span class="neon-pill">SSC 95% & Merit Scholarship</span>
-            <span class="neon-pill green">Biochemistry & Molecular Biology</span>
+            <span class="neon-pill">SSC 95% &amp; Merit Scholarship</span>
+            <span class="neon-pill green">Biochemistry &amp; Molecular Biology</span>
           </div>
         </div>
       </div>
@@ -1178,13 +2101,13 @@
         <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
       </div>
       <div class="subpage-header">
-        <span class="subpage-kicker">03 • Olympiad Awards & Recognitions</span>
+        <span class="subpage-kicker">03 • Olympiad Awards &amp; Recognitions</span>
         <h2 class="subpage-title">What Have I Achieved?</h2>
-        <p class="subpage-lead">Medals, competitions, and recognition across Divisional and National Science, Chemistry, Astronomy, and Mathematics Olympiads.</p>
+        <p class="subpage-lead">Medals, competitions, and recognition across Divisional and National Olympiads.</p>
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>2026 & 2025 Olympiad Honors</h3>
+          <h3>2026 &amp; 2025 Olympiad Honors</h3>
           <ul>
             <li><strong>2026:</strong> Divisional Gold Medalist in Chemistry Olympiad (Secondary)</li>
             <li><strong>2026:</strong> Divisional 2nd Runner-up in Astronomy Olympiad (Higher Secondary)</li>
@@ -1193,7 +2116,7 @@
           </ul>
         </div>
         <div class="detail-box">
-          <h3>2024 & Academic Recognition</h3>
+          <h3>2024 &amp; Academic Recognition</h3>
           <ul>
             <li><strong>2024:</strong> Divisional Gold Medalist in Astronomy Olympiad (Secondary)</li>
             <li><strong>SSC Merit Scholarship:</strong> Achieved 95% marks in Secondary School Certificate examinations</li>
@@ -1216,7 +2139,7 @@
         <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
       </div>
       <div class="subpage-header">
-        <span class="subpage-kicker">04 • Teaching, Freelancing & Volunteering</span>
+        <span class="subpage-kicker">04 • Teaching, Freelancing &amp; Volunteering</span>
         <h2 class="subpage-title">What Have I Done?</h2>
         <p class="subpage-lead">Teaching, designing, and serving my community.</p>
       </div>
@@ -1250,7 +2173,7 @@
         <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
       </div>
       <div class="subpage-header">
-        <span class="subpage-kicker">05 • Skills & Tools</span>
+        <span class="subpage-kicker">05 • Skills &amp; Tools</span>
         <h2 class="subpage-title">What Can I Do?</h2>
         <p class="subpage-lead">From code to creativity—organized across technical, creative, productivity, and communication skills.</p>
       </div>
@@ -1276,7 +2199,7 @@
           </ul>
         </div>
         <div class="detail-box">
-          <h3>Digital & Productivity Skills</h3>
+          <h3>Digital &amp; Productivity Skills</h3>
           <ul>
             <li><strong>Microsoft Word</strong><span class="skill-desc">Creating and formatting documents</span></li>
             <li><strong>Google Docs</strong><span class="skill-desc">Collaborative writing and cloud document editing</span></li>
@@ -1288,7 +2211,7 @@
           </ul>
         </div>
         <div class="detail-box">
-          <h3>Communication & Collaboration</h3>
+          <h3>Communication &amp; Collaboration</h3>
           <ul>
             <li><strong>Teaching and explaining concepts</strong><span class="skill-desc">Breaking down ideas clearly for others</span></li>
             <li><strong>Online classes and meetings with Zoom and WhatsApp</strong><span class="skill-desc">Communicating and collaborating remotely</span></li>
@@ -1313,25 +2236,25 @@
         <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
       </div>
       <div class="subpage-header">
-        <span class="subpage-kicker">06 • Websites, Graphics & Design Work</span>
+        <span class="subpage-kicker">06 • Websites, Graphics &amp; Design Work</span>
         <h2 class="subpage-title">What Have I Created?</h2>
-        <p class="subpage-lead">Commissioned apparel graphics, brand visuals, print materials, and custom websites.</p>
+        <p class="subpage-lead">Commissioned jersey designs, brand visuals, print materials, and custom websites.</p>
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>Commissioned Jerseys & Visual Design</h3>
+          <h3>Commissioned Jerseys &amp; Visual Design</h3>
           <ul>
             <li><strong>Commissioned Jersey Designs:</strong> Custom sportswear kits featuring tailored color palettes, geometric patterns, and clean typography</li>
-            <li><strong>Brand & Digital Assets:</strong> Custom logos, icons, banners, flyers, brochures, and original digital artworks</li>
+            <li><strong>Brand &amp; Digital Assets:</strong> Banners, flyers, logos, icons, brochures, and artworks created for clients and projects</li>
           </ul>
         </div>
         <div class="detail-box">
-          <h3>Websites & Digital Builds</h3>
-          <p>Custom web pages and responsive sites built with HTML, CSS, and Google Sites—blending structured layouts with clean visual presentation.</p>
+          <h3>Websites &amp; Digital Builds</h3>
+          <p>Custom web pages and sites built with HTML, CSS, and Google Sites—blending clean structure, responsive layouts, and visual polish.</p>
           <div class="tag-cloud">
             <span class="neon-pill green">Jersey Designs</span>
-            <span class="neon-pill">Logos & Icons</span>
-            <span class="neon-pill green">Banners & Flyers</span>
+            <span class="neon-pill">Banners &amp; Flyers</span>
+            <span class="neon-pill green">Logos &amp; Icons</span>
             <span class="neon-pill">Brochures</span>
             <span class="neon-pill green">Artworks</span>
           </div>
@@ -1353,13 +2276,13 @@
         <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
       </div>
       <div class="subpage-header">
-        <span class="subpage-kicker">07 • Sports, Games & Hobbies</span>
+        <span class="subpage-kicker">07 • Sports, Games &amp; Hobbies</span>
         <h2 class="subpage-title">What Do I Enjoy?</h2>
-        <p class="subpage-lead">Games, sports, music, stories, and collecting that keep curiosity and energy alive.</p>
+        <p class="subpage-lead">Sports, games, stamp collecting, music, and stories that keep curiosity and energy alive.</p>
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>Sports & Games</h3>
+          <h3>Sports &amp; Games</h3>
           <div class="tag-cloud">
             <span class="neon-pill green">Cricket</span>
             <span class="neon-pill">Football</span>
@@ -1372,10 +2295,10 @@
           </div>
         </div>
         <div class="detail-box">
-          <h3>Hobbies, Music & Stories</h3>
+          <h3>Hobbies, Music &amp; Stories</h3>
           <ul>
-            <li><strong>Stamp Collecting:</strong> Collecting and organizing postage stamps from different eras and regions</li>
-            <li><strong>Music & Stories:</strong> Listening to music, creative writing, and exploring compelling narratives</li>
+            <li><strong>Stamp Collecting:</strong> Collecting and organizing postage stamps from different eras and places</li>
+            <li><strong>Music &amp; Stories:</strong> Listening to music, creative writing, and exploring engaging stories</li>
           </ul>
         </div>
       </div>
@@ -1395,18 +2318,18 @@
         <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
       </div>
       <div class="subpage-header">
-        <span class="subpage-kicker">08 • Biochemical Sciences, Research & Teaching Goal</span>
+        <span class="subpage-kicker">08 • Biochemical Subjects, Research &amp; Teaching Goal</span>
         <h2 class="subpage-title">Where Am I Headed?</h2>
-        <p class="subpage-lead">Toward biochemical research, scientific discovery, and teaching.</p>
+        <p class="subpage-lead">Toward studying biochemical subjects and becoming a biochemical scientist, researcher, and teacher.</p>
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>Biochemical Scientist & Researcher</h3>
-          <p>Studying biochemical subjects at the university level to explore cellular chemistry, molecular pathways, and life processes—working toward a career as a biochemical scientist and researcher.</p>
+          <h3>Biochemical Scientist &amp; Researcher</h3>
+          <p>Studying biochemical subjects at the university level to explore molecular pathways, cellular biochemistry, and scientific discovery—working toward a career as a biochemical scientist and researcher.</p>
         </div>
         <div class="detail-box">
-          <h3>Educator & Teacher</h3>
-          <p>Combining laboratory research with teaching—mentoring students and sharing the clarity and wonder of biochemical sciences in the classroom.</p>
+          <h3>Educator &amp; Teacher</h3>
+          <p>Combining scientific research with teaching—guiding students and sharing the clarity and wonder of biochemical sciences in the classroom.</p>
         </div>
       </div>
       <div class="subpage-bottom-nav">
@@ -1433,14 +2356,14 @@
         <div class="detail-box">
           <h3>Contact Information</h3>
           <ul>
-            <li><strong>Email:</strong> muhtadi.contact@example.com</li>
-            <li><strong>Phone:</strong> +880 1XXX-XXXXXX</li>
+            <li><strong>Email:</strong> <a href="mailto:muhtadiano@gmail.com">muhtadiano@gmail.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+8801330710376">+880 1330 710376</a></li>
+            <li><strong>WhatsApp:</strong> <a href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer">+880 1330 710376</a></li>
             <li><strong>Location:</strong> Rajshahi, Bangladesh</li>
           </ul>
           <div class="tag-cloud" style="margin-top: 20px;">
-            <span class="neon-pill">Facebook</span>
-            <span class="neon-pill green">LinkedIn</span>
-            <span class="neon-pill">YouTube</span>
+            <a class="social-chip" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer">Instagram (@_mxhtadi_) ↗</a>
+            <a class="social-chip" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer">Facebook (/muhtadiiiiii) ↗</a>
           </div>
         </div>
 
@@ -1453,7 +2376,7 @@
             <button type="submit" class="submit-btn">Send Message ↗</button>
           </form>
           <p id="form-feedback" style="margin-top: 12px; color: var(--neon-green); display: none;">
-            ✓ Message received! Muhtadi will get back to you soon.
+            ✓ Message prepared! You can also email muhtadiano@gmail.com or message on WhatsApp (+880 1330 710376).
           </p>
         </div>
       </div>
@@ -1465,7 +2388,7 @@
   </div>
 
   <!-- ========================================================================
-       9. JAVASCRIPT ROUTING & INTERACTIVITY
+       11. JAVASCRIPT ROUTING, VISITOR PASS TOGGLE & CURSOR REACTIVITY
        ======================================================================== -->
   <script>
     function navigateTo(pageId) {
@@ -1485,7 +2408,47 @@
       if (hash && document.getElementById('page-' + hash)) {
         navigateTo(hash);
       }
+      initCursorReactiveCards();
     });
+
+    const visitorModes = [
+      'Session: Guest Pass Active',
+      'Session: Collaborator Pass',
+      'Session: Academic & Olympiad Viewer',
+      'Session: Design Client Preview'
+    ];
+    let visitorIndex = 0;
+
+    function cycleVisitorBadge() {
+      visitorIndex = (visitorIndex + 1) % visitorModes.length;
+      const el = document.getElementById('visitor-status-text');
+      if (el) {
+        el.textContent = visitorModes[visitorIndex];
+      }
+    }
+
+    function initCursorReactiveCards() {
+      const cards = document.querySelectorAll('.reactive-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y / rect.height) - 0.5) * -10;
+          const rotateY = ((x / rect.width) - 0.5) * 10;
+
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          card.style.transform = `perspective(700px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.setProperty('--mx', '50%');
+          card.style.setProperty('--my', '50%');
+          card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
 
     function handleContactSubmit(e) {
       e.preventDefault();
