@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUHTADI | Personal Portfolio</title>
+
+  <!-- Google Fonts Fallbacks matching Swinger (Display/Titles) & Almoneda Bold (Geometric Bold Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. CUSTOM FONT SETUP & VARIABLES
+       Note: If you have local .woff2/.ttf files for 'Swinger' and 'Almoneda Bold',
+       uncomment the @font-face blocks below and point src to your font files.
+       ========================================================================== */
+    /*
+    @font-face {
+      font-family: 'Swinger';
+      src: url('fonts/Swinger.woff2') format('woff2'),
+           url('fonts/Swinger.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: 'Almoneda Bold';
+      src: url('fonts/Almoneda-Bold.woff2') format('woff2'),
+           url('fonts/Almoneda-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    */
+
+    :root {
+      --bg-black: #050507;
+      --card-bg: rgba(16, 16, 22, 0.78);
+      --card-bg-hover: rgba(24, 20, 36, 0.92);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --neon-purple: #b026ff;
+      --neon-purple-glow: rgba(176, 38, 255, 0.45);
+      --neon-green: #00ff88;
+      --neon-green-glow: rgba(0, 255, 136, 0.4);
+      --text-white: #ffffff;
+      --text-muted: #b4b4c4;
+
+      --font-title: 'Swinger', 'Syne', sans-serif;
+      --font-body: 'Almoneda Bold', 'Outfit', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      font-weight: 700;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    ::selection {
+      background: var(--neon-purple);
+      color: #050507;
+    }
+
+    /* ==========================================================================
+       2. MOVING NEON PURPLE & GREEN AMBIENT ACCENTS
+       ========================================================================== */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: -50%;
+      background-image: 
+        linear-gradient(to right, rgba(176, 38, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 255, 136, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transform: perspective(600px) rotateX(25deg);
+      animation: gridDrift 25s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: perspective(600px) rotateX(25deg) translateY(0); }
+      100% { transform: perspective(600px) rotateX(25deg) translateY(60px); }
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.45;
+      will-change: transform;
+    }
+
+    .orb-purple-1 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, var(--neon-purple) 0%, transparent 70%);
+      top: -10%;
+      left: -8%;
+      animation: floatOrb1 16s ease-in-out infinite alternate;
+    }
+
+    .orb-green-1 {
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, var(--neon-green) 0%, transparent 70%);
+      bottom: -12%;
+      right: -6%;
+      animation: floatOrb2 19s ease-in-out infinite alternate;
+    }
+
+    .orb-purple-2 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, var(--neon-purple) 0%, transparent 75%);
+      bottom: 15%;
+      left: 18%;
+      opacity: 0.25;
+      animation: floatOrb3 22s ease-in-out infinite alternate;
+    }
+
+    .orb-green-2 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--neon-green) 0%, transparent 75%);
+      top: 18%;
+      right: 22%;
+      opacity: 0.22;
+      animation: floatOrb1 20s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(90px, 60px) scale(1.15); }
+      100% { transform: translate(-40px, 110px) scale(0.95); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-100px, -70px) scale(1.2); }
+      100% { transform: translate(50px, -110px) scale(0.9); }
+    }
+
+    @keyframes floatOrb3 {
+      0% { transform: translate(0, 0) scale(0.9); }
+      100% { transform: translate(120px, -80px) scale(1.15); }
+    }
+
+    .neon-streak {
+      position: absolute;
+      height: 2px;
+      width: 240px;
+      background: linear-gradient(90deg, transparent, var(--neon-purple), var(--neon-green), transparent);
+      opacity: 0.55;
+      filter: blur(1px);
+      animation: streakMove 11s linear infinite;
+    }
+
+    .streak-1 { top: 22%; left: -250px; animation-delay: 0s; }
+    .streak-2 { top: 76%; left: -250px; animation-delay: 5.5s; }
+
+    @keyframes streakMove {
+      0% { transform: translateX(0); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { transform: translateX(calc(100vw + 500px)); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       3. TOP NAVIGATION & STANDALONE "REACH ME" BUTTON
+       ========================================================================== */
+    header {
+      position: relative;
+      z-index: 20;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 26px 40px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .brand-badge:hover {
+      color: var(--text-white);
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 12px var(--neon-green);
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 10px var(--neon-green); }
+      50% { transform: scale(1.3); box-shadow: 0 0 18px var(--neon-purple); background: var(--neon-purple); }
+    }
+
+    .reach-me-btn {
+      position: relative;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: rgba(15, 15, 22, 0.85);
+      border: 1.5px solid transparent;
+      background-clip: padding-box;
+      color: var(--text-white);
+      font-family: var(--font-title);
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      z-index: 1;
+    }
+
+    .reach-me-btn::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--neon-purple), var(--neon-green), var(--neon-purple));
+      background-size: 200% 200%;
+      z-index: -1;
+      animation: gradientBorderShift 4s linear infinite;
+    }
+
+    .reach-me-btn::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      border-radius: 999px;
+      background: #09090e;
+      z-index: -1;
+      transition: background 0.35s ease;
+    }
+
+    .reach-me-btn span {
+      background: linear-gradient(90deg, #ffffff, #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: #ffffff;
+      transition: all 0.35s ease;
+    }
+
+    .reach-me-btn:hover {
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 10px 28px rgba(176, 38, 255, 0.35), 0 0 20px rgba(0, 255, 136, 0.25);
+    }
+
+    .reach-me-btn:hover::after {
+      background: rgba(20, 16, 30, 0.95);
+    }
+
+    .reach-me-btn:hover span {
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes gradientBorderShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION: LARGE ANIMATED TITLE "MUHTADI"
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 16px 20px 38px;
+    }
+
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(3.6rem, 8.5vw, 6.8rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      display: inline-block;
+      background: linear-gradient(
+        110deg,
+        #ffffff 15%,
+        var(--neon-purple) 38%,
+        var(--neon-green) 62%,
+        #ffffff 85%
+      );
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 6s linear infinite, titleFloat 5s ease-in-out infinite;
+      filter: drop-shadow(0 0 24px rgba(176, 38, 255, 0.32));
+    }
+
+    @keyframes titleShimmer {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    @keyframes titleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-subtitle {
+      margin-top: 10px;
+      font-family: var(--font-body);
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       5. HOMEPAGE 4x2 DYNAMIC BENTO GRID & FLUFFING CARDS + STICKERS
+       ========================================================================== */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 44px 80px;
+    }
+
+    .grid-4x2 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 38px 32px;
+      padding: 14px 6px;
+    }
+
+    .card-wrapper {
+      position: relative;
+      perspective: 1000px;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .card-wrapper:nth-child(1) { animation-delay: 0.05s; }
+    .card-wrapper:nth-child(2) { animation-delay: 0.12s; }
+    .card-wrapper:nth-child(3) { animation-delay: 0.19s; }
+    .card-wrapper:nth-child(4) { animation-delay: 0.26s; }
+    .card-wrapper:nth-child(5) { animation-delay: 0.33s; }
+    .card-wrapper:nth-child(6) { animation-delay: 0.40s; }
+    .card-wrapper:nth-child(7) { animation-delay: 0.47s; }
+    .card-wrapper:nth-child(8) { animation-delay: 0.54s; }
+
+    @keyframes cardEntrance {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bio-card {
+      position: relative;
+      z-index: 2;
+      height: 225px;
+      border-radius: 26px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--card-border);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      overflow: hidden;
+      transition:
+        transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.45s ease;
+    }
+
+    .bio-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(176, 38, 255, 0.16) 0%, rgba(0, 255, 136, 0.14) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 0;
+    }
+
+    .card-wrapper:hover .bio-card {
+      transform: translateY(-10px) scale(1.055);
+      background: var(--card-bg-hover);
+      border-color: var(--neon-green);
+      box-shadow:
+        0 20px 42px -10px rgba(0, 0, 0, 0.85),
+        0 0 24px rgba(176, 38, 255, 0.4),
+        0 0 36px rgba(0, 255, 136, 0.25);
+    }
+
+    .card-wrapper:hover .bio-card::before {
+      opacity: 1;
+    }
+
+    .card-top-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-index {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.05);
+      transition: all 0.35s ease;
+    }
+
+    .card-wrapper:hover .card-index {
+      background: rgba(0, 255, 136, 0.15);
+      color: var(--neon-green);
+    }
+
+    .card-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 1rem;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.35s ease, color 0.35s ease;
+    }
+
+    .card-wrapper:hover .card-arrow {
+      transform: rotate(45deg) scale(1.1);
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-green));
+      color: #050507;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-family: var(--font-title);
+      font-size: 1.48rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #ffffff;
+      background: linear-gradient(95deg, var(--neon-purple) 0%, var(--neon-green) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      transition: color 0.38s ease, transform 0.38s ease;
+    }
+
+    .card-teaser {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      line-height: 1.42;
+      color: #e2e2ec;
+      background: linear-gradient(95deg, #d896ff 0%, #80ffea 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      transition: color 0.38s ease;
+    }
+
+    .card-wrapper:hover .card-title {
+      color: transparent;
+      transform: translateX(3px);
+    }
+
+    .card-wrapper:hover .card-teaser {
+      color: transparent;
+    }
+
+    /* ==========================================================================
+       6. PEEKING BORDER STICKERS (POP OUT ON HOVER)
+       ========================================================================== */
+    .sticker {
+      position: absolute;
+      z-index: 1;
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(0, 0) scale(0.4) rotate(0deg);
+      transition:
+        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.35s ease;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+    }
+
+    .card-wrapper:hover .sticker {
+      opacity: 1;
+      z-index: 4;
+    }
+
+    .sticker-tl { top: 12px; left: 14px; }
+    .card-wrapper:hover .sticker-tl { transform: translate(-26px, -28px) scale(1.08) rotate(-16deg); }
+
+    .sticker-tr { top: 12px; right: 14px; }
+    .card-wrapper:hover .sticker-tr { transform: translate(26px, -28px) scale(1.08) rotate(18deg); }
+
+    .sticker-br { bottom: 12px; right: 14px; }
+    .card-wrapper:hover .sticker-br { transform: translate(24px, 24px) scale(1.05) rotate(-12deg); }
+
+    .sticker-bl { bottom: 12px; left: 14px; }
+    .card-wrapper:hover .sticker-bl { transform: translate(-24px, 24px) scale(1.05) rotate(14deg); }
+
+    /* ==========================================================================
+       7. MULTI-PAGE SUBPAGE VIEW SYSTEM
+       ========================================================================== */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .subpage-container {
+      max-width: 1140px;
+      margin: 10px auto 60px;
+      background: rgba(14, 14, 20, 0.86);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(176, 38, 255, 0.35);
+      border-radius: 30px;
+      padding: 42px 48px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(176, 38, 255, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subpage-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--neon-purple), var(--neon-green), var(--neon-purple));
+      background-size: 200% auto;
+      animation: gradientBorderShift 4s linear infinite;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-bottom: 28px;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(90deg, rgba(176, 38, 255, 0.25), rgba(0, 255, 136, 0.25));
+      border-color: var(--neon-green);
+      transform: translateX(-4px);
+    }
+
+    .subpage-header {
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 22px;
+    }
+
+    .subpage-kicker {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--neon-green);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .subpage-title {
+      font-family: var(--font-title);
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      background: linear-gradient(95deg, #ffffff 20%, var(--neon-purple) 60%, var(--neon-green) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subpage-lead {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      line-height: 1.55;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .detail-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 24px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .detail-box:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 255, 136, 0.45);
+    }
+
+    .detail-box h3 {
+      font-family: var(--font-title);
+      font-size: 1.25rem;
+      color: var(--neon-green);
+      margin-bottom: 12px;
+    }
+
+    .detail-box p, .detail-box li {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #dcdce6;
+    }
+
+    .detail-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-box li::before {
+      content: '▹ ';
+      color: var(--neon-purple);
+      font-weight: 800;
+    }
+
+    .skill-desc {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .neon-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      background: rgba(176, 38, 255, 0.14);
+      border: 1px solid rgba(176, 38, 255, 0.45);
+      color: #f0d6ff;
+    }
+
+    .neon-pill.green {
+      background: rgba(0, 255, 136, 0.12);
+      border-color: rgba(0, 255, 136, 0.45);
+      color: #ccffea;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(8, 8, 12, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-input:focus {
+      border-color: var(--neon-green);
+      box-shadow: 0 0 16px rgba(0, 255, 136, 0.25);
+    }
+
+    .submit-btn {
+      align-self: flex-start;
+      padding: 13px 30px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(95deg, var(--neon-purple), var(--neon-green));
+      color: #050507;
+      font-family: var(--font-title);
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 24px rgba(0, 255, 136, 0.5);
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .grid-4x2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px 28px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      header {
+        padding: 20px 22px 8px;
+      }
+      main {
+        padding: 10px 22px 60px;
+      }
+      .grid-4x2 {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .subpage-container {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Moving Neon Purple & Green Ambient Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="orb orb-purple-1"></div>
+    <div class="orb orb-green-1"></div>
+    <div class="orb orb-purple-2"></div>
+    <div class="orb orb-green-2"></div>
+    <div class="neon-streak streak-1"></div>
+    <div class="neon-streak streak-2"></div>
+  </div>
+
+  <!-- Top Header with Standalone "Reach Me" Button -->
+  <header>
+    <div class="brand-badge" onclick="navigateTo('home')" title="Back to Home">
+      <span class="pulse-dot"></span>
+      <span>RAJSHAHI • PORTFOLIO</span>
+    </div>
+
+    <button class="reach-me-btn" onclick="navigateTo('reach-me')">
+      <span>Reach Me</span>
+    </button>
+  </header>
+
+  <!-- ========================================================================
+       HOMEPAGE VIEW
+       ======================================================================== -->
+  <div id="page-home" class="page-view active">
+    <section class="hero-section">
+      <h1 class="hero-title">MUHTADI</h1>
+      <p class="hero-subtitle">Hover a card to peek inside • Click any box to explore</p>
+    </section>
+
+    <main>
+      <div class="grid-4x2">
+
+        <!-- CARD 1: Who Am I? -->
+        <div class="card-wrapper" onclick="navigateTo('who-am-i')">
+          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="12" width="48" height="40" rx="10" fill="#181226" stroke="#b026ff" stroke-width="3"/>
+            <circle cx="24" cy="30" r="6" fill="#00ff88"/>
+            <path d="M15 44C15 39 33 39 33 44" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+            <line x1="38" y1="26" x2="48" y2="26" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="38" y1="34" x2="46" y2="34" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
+            <path d="M32 8C21.5 8 13 16.5 13 27C13 41.2 32 56 32 56C32 56 51 41.2 51 27C51 16.5 42.5 8 32 8Z" fill="#0e1f18" stroke="#00ff88" stroke-width="3"/>
+            <circle cx="32" cy="27" r="7" fill="#b026ff"/>
+          </svg>
+
+          <article class="bio-card">
+            <div class="card-top-row">
+              <span class="card-index">01</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">Who Am I?</h2>
+              <p class="card-teaser">A curious mind from Rajshahi.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD 2: What Do I Study? -->
+        <div class="card-wrapper" onclick="navigateTo('what-do-i-study')">
+          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
+            <rect x="12" y="10" width="40" height="44" rx="8" fill="#171326" stroke="#00ff88" stroke-width="3"/>
+            <line x1="20" y1="22" x2="44" y2="22" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="20" y1="31" x2="40" y2="31" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="20" y1="40" x2="34" y2="40" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
+            <path d="M44 10L54 20L24 50L10 54L14 40L44 10Z" fill="#1f142b" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
+            <line x1="38" y1="16" x2="48" y2="26" stroke="#00ff88" stroke-width="3"/>
+            <path d="M10 54L16 52L12 48L10 54Z" fill="#00ff88"/>
+          </svg>
+
+          <article class="bio-card">
+            <div class="card-top-row">
+              <span class="card-index">02</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">What Do I Study?</h2>
+              <p class="card-teaser">Science, with a passion for life at the molecular level.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD 3: What Have I Achieved? -->
+        <div class="card-wrapper" onclick="navigateTo('what-have-i-achieved')">
+          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
+            <path d="M20 12H44V26C44 33.7 38.6 40 32 40C25.4 40 20 33.7 20 26V12Z" fill="#1c1429" stroke="#00ff88" stroke-width="3"/>
+            <path d="M20 16H12C12 24 16 28 20 28" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 16H52C52 24 48 28 44 28" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="32" y1="40" x2="32" y2="50" stroke="#00ff88" stroke-width="3"/>
+            <line x1="22" y1="50" x2="42" y2="50" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="38" r="14" fill="#12211b" stroke="#b026ff" stroke-width="3"/>
+            <path d="M24 10L32 24L40 10" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="32,30 34.5,35.5 40.5,36 36,40 37.5,46 32,43 26.5,46 28,40 23.5,36 29.5,35.5" fill="#00ff88"/>
+          </svg>
+
+          <article class="bio-card">
+            <div class="card-top-row">
+              <span class="card-index">03</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">What Have I Achieved?</h2>
+              <p class="card-teaser">Medals, competitions, and recognition.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD 4: What Have I Done? -->
+        <div class="card-wrapper" onclick="navigateTo('what-have-i-done')">
+          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="12" width="44" height="30" rx="6" fill="#161426" stroke="#b026ff" stroke-width="3"/>
+            <path d="M22 30L29 23L35 28L43 19" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="32" y1="42" x2="22" y2="54" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="32" y1="42" x2="42" y2="54" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="20" fill="#102119" stroke="#00ff88" stroke-width="3"/>
+            <path d="M23 32L29 38L42 25" stroke="#b026ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <article class="bio-card">
+            <div class="card-top-row">
+              <span class="card-index">04</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">What Have I Done?</h2>
+              <p class="card-teaser">Teaching, designing, and serving my community.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD 5: What Can I Do? -->
+        <div class="card-wrapper" onclick="navigateTo('what-can-i-do')">
+          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="12" width="44" height="40" rx="10" fill="#171326" stroke="#b026ff" stroke-width="3"/>
+            <path d="M25 25L18 32L25 39" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M39 25L46 32L39 39" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="34" y1="22" x2="30" y2="42" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10L48 36L38 52H26L16 36L32 10Z" fill="#11211b" stroke="#00ff88" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="32" cy="33" r="4" fill="#b026ff"/>
+            <line x1="32" y1="10" x2="32" y2="29" stroke="#b026ff" stroke-width="3"/>
+          </svg>
+
+          <article class="bio-card">
+            <div class="card-top-row">
+              <span class="card-index">05</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">What Can I Do?</h2>
+              <p class="card-teaser">From code to creativity.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD 6: What Have I Created? -->
+        <div class="card-wrapper" onclick="navigateTo('what-have-i-created')">
+          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10C19.8 10 10 19.8 10 32C10 44.2 19.8 54 32 54C35.3 54 38 51.3 38 48C38 46.5 37.4 45.1 36.5 44C35.6 42.9 35 41.5 35 40C35 36.7 37.7 34 41 34H45C50 34 54 30 54 25C54 16.7 44.2 10 32 10Z" fill="#191326" stroke="#00ff88" stroke-width="3"/>
+            <circle cx="22" cy="26" r="3.5" fill="#b026ff"/>
+            <circle cx="32" cy="20" r="3.5" fill="#00ff88"/>
+            <circle cx="42" cy="24" r="3.5" fill="#ffffff"/>
+          </svg>
+          <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="14" width="44" height="36" rx="8" fill="#101f19" stroke="#b026ff" stroke-width="3"/>
+            <line x1="10" y1="24" x2="54" y2="24" stroke="#b026ff" stroke-width="3"/>
+            <circle cx="17" cy="19" r="2" fill="#00ff88"/>
+            <circle cx="23" cy="19" r="2" fill="#ffffff"/>
+          </svg>
+
+          <article class="bio-card">
+            <div class="card-top-row">
+              <span class="card-index">06</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">What Have I Created?</h2>
+              <p class="card-teaser">Websites, visuals, and digital ideas.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD 7: What Do I Enjoy? -->
+        <div class="card-wrapper" onclick="navigateTo('what-do-i-enjoy')">
+          <svg class="sticker sticker-tl" viewBox="0 0 64 64" fill="none">
+            <circle cx="20" cy="46" r="7" fill="#1a1329" stroke="#00ff88" stroke-width="3"/>
+            <circle cx="44" cy="40" r="7" fill="#1a1329" stroke="#00ff88" stroke-width="3"/>
+            <path d="M27 46V16L51 10V40" stroke="#b026ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="20" width="44" height="26" rx="13" fill="#11211b" stroke="#b026ff" stroke-width="3"/>
+            <line x1="21" y1="29" x2="21" y2="37" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+            <line x1="17" y1="33" x2="25" y2="33" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="42" cy="30" r="2.5" fill="#00ff88"/>
+            <circle cx="46" cy="35" r="2.5" fill="#ffffff"/>
+          </svg>
+
+          <article class="bio-card">
+            <div class="card-top-row">
+              <span class="card-index">07</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">What Do I Enjoy?</h2>
+              <p class="card-teaser">Games, sports, music, and stories.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- CARD 8: Where Am I Headed? -->
+        <div class="card-wrapper" onclick="navigateTo('where-am-i-headed')">
+          <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
+            <path d="M20 10C20 26 44 26 44 42C44 48 40 52 36 54" stroke="#b026ff" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M44 10C44 26 20 26 20 42C20 48 24 52 28 54" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="23" y1="18" x2="41" y2="18" stroke="#ffffff" stroke-width="2.5"/>
+            <line x1="23" y1="34" x2="41" y2="34" stroke="#ffffff" stroke-width="2.5"/>
+            <line x1="22" y1="46" x2="42" y2="46" stroke="#ffffff" stroke-width="2.5"/>
+          </svg>
+          <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
+            <path d="M32 10C32 10 44 20 44 36H20C20 20 32 10 32 10Z" fill="#171326" stroke="#00ff88" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="32" cy="25" r="4" fill="#b026ff"/>
+            <path d="M20 36L14 44H24" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M44 36L50 44H40" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M28 42L32 54L36 42" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <article class="bio-card">
+            <div class="card-top-row">
+              <span class="card-index">08</span>
+              <span class="card-arrow">↗</span>
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">Where Am I Headed?</h2>
+              <p class="card-teaser">Toward research, teaching, and discovery.</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       SUBPAGE 01: WHO AM I?
+       ======================================================================== -->
+  <div id="page-who-am-i" class="page-view">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-header">
+        <span class="subpage-kicker">01 • Personal Biography</span>
+        <h2 class="subpage-title">Who Am I?</h2>
+        <p class="subpage-lead">A curious, reflective mind from Rajshahi with a creative edge and an eye for detail.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Personal Profile</h3>
+          <ul>
+            <li><strong>Name:</strong> Muhtadi</li>
+            <li><strong>Location:</strong> Rajshahi, Bangladesh</li>
+            <li><strong>Languages:</strong> Bengali (Native), English</li>
+          </ul>
+        </div>
+        <div class="detail-box">
+          <h3>Personality & Outlook</h3>
+          <p>Thoughtful, observant, and creative across both science and visual design. I enjoy turning rough ideas into structured work and exploring topics that connect logic with imagination.</p>
+          <div class="tag-cloud">
+            <span class="neon-pill">Curious Mind</span>
+            <span class="neon-pill green">Rajshahi, Bangladesh</span>
+            <span class="neon-pill">Bengali & English</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SUBPAGE 02: WHAT DO I STUDY?
+       ======================================================================== -->
+  <div id="page-what-do-i-study" class="page-view">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-header">
+        <span class="subpage-kicker">02 • Academics & Science</span>
+        <h2 class="subpage-title">What Do I Study?</h2>
+        <p class="subpage-lead">Science, with a passion for life at the molecular level.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Academic Focus</h3>
+          <ul>
+            <li><strong>Discipline:</strong> Science</li>
+            <li><strong>Core Scientific Interest:</strong> Molecular biology and how biological systems work at the microscopic and molecular scale</li>
+          </ul>
+        </div>
+        <div class="detail-box">
+          <h3>Scientific Curiosity</h3>
+          <p>Drawn to understanding living systems from the inside out—connecting cellular structure, molecular interactions, and real-world scientific inquiry.</p>
+          <div class="tag-cloud">
+            <span class="neon-pill green">Science</span>
+            <span class="neon-pill">Molecular Biology</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SUBPAGE 03: WHAT HAVE I ACHIEVED?
+       ======================================================================== -->
+  <div id="page-what-have-i-achieved" class="page-view">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-header">
+        <span class="subpage-kicker">03 • Olympiad Awards & Recognitions</span>
+        <h2 class="subpage-title">What Have I Achieved?</h2>
+        <p class="subpage-lead">Medals, competitions, and recognition across academic and Olympiad challenges.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Olympiad Recognition</h3>
+          <ul>
+            <li><strong>National Junior Science Olympiad</strong> — First Runner-up (2025)</li>
+            <li><strong>National Junior Science Olympiad</strong> — Third Runner-up (2024)</li>
+            <li><strong>National Junior Science Olympiad</strong> — Second Runner-up (2023)</li>
+            <li><strong>National Junior Science Olympiad</strong> — First Runner-up (2022)</li>
+          </ul>
+        </div>
+        <div class="detail-box">
+          <h3>More Olympiad Milestones</h3>
+          <ul>
+            <li><strong>National High School Programming Contest</strong> — Second Runner-up (2025)</li>
+            <li><strong>National Math Olympiad</strong> — First Runner-up (2025)</li>
+            <li><strong>National Math Olympiad</strong> — Third Runner-up (2024)</li>
+            <li><strong>National Math Olympiad</strong> — Second Runner-up (2023)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SUBPAGE 04: WHAT HAVE I DONE?
+       ======================================================================== -->
+  <div id="page-what-have-i-done" class="page-view">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-header">
+        <span class="subpage-kicker">04 • Teaching, Freelancing & Volunteering</span>
+        <h2 class="subpage-title">What Have I Done?</h2>
+        <p class="subpage-lead">Teaching, designing, and serving my community.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Teaching Experience — 2022–2025</h3>
+          <p>Taught <strong>Mathematics, Science, and English</strong> to primary and middle school students, helping them build understanding and confidence in their studies.</p>
+        </div>
+        <div class="detail-box">
+          <h3>Freelance Web & Visual Designer — 2020–2025</h3>
+          <p>Designed and developed websites and created visual assets—including logos, banners, and flyers—for client commissions.</p>
+        </div>
+        <div class="detail-box">
+          <h3>Community Survey Volunteer</h3>
+          <p>Volunteered in local surveying activities for a local government initiative, supporting data collection and community engagement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SUBPAGE 05: WHAT CAN I DO?
+       ======================================================================== -->
+  <div id="page-what-can-i-do" class="page-view">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-header">
+        <span class="subpage-kicker">05 • Skills & Tools</span>
+        <h2 class="subpage-title">What Can I Do?</h2>
+        <p class="subpage-lead">From code to creativity—organized across technical, creative, productivity, and communication skills.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Technical Skills</h3>
+          <ul>
+            <li><strong>HTML</strong><span class="skill-desc">Structuring the core layout and content of websites</span></li>
+            <li><strong>CSS</strong><span class="skill-desc">Styling websites with colors, layouts, and responsive design</span></li>
+            <li><strong>GitHub</strong><span class="skill-desc">Storing, managing, and collaborating on code repositories</span></li>
+          </ul>
+        </div>
+        <div class="detail-box">
+          <h3>Creative Skills</h3>
+          <ul>
+            <li><strong>Adobe Photoshop</strong><span class="skill-desc">Photo editing and image manipulation</span></li>
+            <li><strong>Adobe Illustrator</strong><span class="skill-desc">Creating vector graphics and illustrations</span></li>
+            <li><strong>Canva</strong><span class="skill-desc">Designing social media posts, banners, and quick visuals</span></li>
+            <li><strong>Logo design</strong><span class="skill-desc">Creating memorable brand marks and icons</span></li>
+            <li><strong>Banner and flyer design</strong><span class="skill-desc">Designing promotional graphics for events or campaigns</span></li>
+            <li><strong>Photo and video editing</strong><span class="skill-desc">Enhancing and cutting photos and short videos</span></li>
+          </ul>
+        </div>
+        <div class="detail-box">
+          <h3>Digital & Productivity Skills</h3>
+          <ul>
+            <li><strong>Microsoft Word</strong><span class="skill-desc">Creating and formatting documents</span></li>
+            <li><strong>Google Docs</strong><span class="skill-desc">Collaborative writing and cloud document editing</span></li>
+            <li><strong>Microsoft Excel</strong><span class="skill-desc">Organizing data, formulas, and spreadsheets</span></li>
+            <li><strong>Google Sheets</strong><span class="skill-desc">Online spreadsheets and collaborative data tables</span></li>
+            <li><strong>Microsoft PowerPoint</strong><span class="skill-desc">Creating presentations and slide decks</span></li>
+            <li><strong>Google Drive</strong><span class="skill-desc">Cloud file storage and sharing</span></li>
+            <li><strong>Google Sites</strong><span class="skill-desc">Building, hosting, and managing simple websites</span></li>
+          </ul>
+        </div>
+        <div class="detail-box">
+          <h3>Communication & Collaboration</h3>
+          <ul>
+            <li><strong>Teaching and explaining concepts</strong><span class="skill-desc">Breaking down ideas clearly for others</span></li>
+            <li><strong>Online classes and meetings with Zoom and WhatsApp</strong><span class="skill-desc">Communicating and collaborating remotely</span></li>
+            <li><strong>Creative writing</strong><span class="skill-desc">Writing engaging stories, essays, and captions</span></li>
+            <li><strong>Client communication</strong><span class="skill-desc">Understanding client needs, updates, and feedback</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SUBPAGE 06: WHAT HAVE I CREATED?
+       ======================================================================== -->
+  <div id="page-what-have-i-created" class="page-view">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-header">
+        <span class="subpage-kicker">06 • Websites, Graphics & Design Work</span>
+        <h2 class="subpage-title">What Have I Created?</h2>
+        <p class="subpage-lead">Websites, visuals, and digital ideas crafted across web and graphic design.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Websites</h3>
+          <p>Custom web pages and sites built with HTML, CSS, and Google Sites—combining clean structure, responsive layouts, and visual polish.</p>
+        </div>
+        <div class="detail-box">
+          <h3>Visuals & Graphic Design</h3>
+          <p>Logos, banners, flyers, and edited photo/video assets created with Photoshop, Illustrator, and Canva for projects and commissions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SUBPAGE 07: WHAT DO I ENJOY?
+       ======================================================================== -->
+  <div id="page-what-do-i-enjoy" class="page-view">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-header">
+        <span class="subpage-kicker">07 • Sports, Games & Hobbies</span>
+        <h2 class="subpage-title">What Do I Enjoy?</h2>
+        <p class="subpage-lead">Games, sports, music, and stories that keep curiosity and creativity alive.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Sports & Games</h3>
+          <p>Enjoying active sports, competitive play, and interactive games that bring energy, strategy, and fun.</p>
+        </div>
+        <div class="detail-box">
+          <h3>Hobbies, Music & Stories</h3>
+          <p>Exploring music, creative writing and stories, and hands-on hobbies outside of daily work.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SUBPAGE 08: WHERE AM I HEADED?
+       ======================================================================== -->
+  <div id="page-where-am-i-headed" class="page-view">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-header">
+        <span class="subpage-kicker">08 • Molecular Biology, Research & Lecturer Goal</span>
+        <h2 class="subpage-title">Where Am I Headed?</h2>
+        <p class="subpage-lead">Toward research, teaching, and discovery.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Molecular Biology & Research</h3>
+          <p>Pursuing deeper research in molecular biology to investigate life processes and uncover new scientific insights.</p>
+        </div>
+        <div class="detail-box">
+          <h3>Goal: Becoming a Lecturer</h3>
+          <p>Working toward becoming a university lecturer—teaching, mentoring students, and sharing the excitement of scientific discovery.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       STANDALONE PAGE: REACH ME
+       ======================================================================== -->
+  <div id="page-reach-me" class="page-view">
+    <div class="subpage-container">
+      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-header">
+        <span class="subpage-kicker">Direct Connection</span>
+        <h2 class="subpage-title">Reach Me</h2>
+        <p class="subpage-lead">Get in touch for collaborations, commissions, academic questions, or general inquiries.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>Contact Information</h3>
+          <ul>
+            <li><strong>Email:</strong> muhtadi.contact@example.com</li>
+            <li><strong>Phone:</strong> +880 1XXX-XXXXXX</li>
+            <li><strong>Location:</strong> Rajshahi, Bangladesh</li>
+          </ul>
+          <div class="tag-cloud" style="margin-top: 20px;">
+            <span class="neon-pill">Facebook</span>
+            <span class="neon-pill green">LinkedIn</span>
+            <span class="neon-pill">YouTube</span>
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <h3>Send a Message</h3>
+          <form class="contact-form" onsubmit="handleContactSubmit(event)">
+            <input type="text" class="contact-input" placeholder="Your Name" required />
+            <input type="email" class="contact-input" placeholder="Your Email" required />
+            <textarea rows="4" class="contact-input" placeholder="Write your message here..." required></textarea>
+            <button type="submit" class="submit-btn">Send Message ↗</button>
+          </form>
+          <p id="form-feedback" style="margin-top: 12px; color: var(--neon-green); display: none;">
+            ✓ Message received! Muhtadi will get back to you soon.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       9. JAVASCRIPT ROUTING & INTERACTIVITY
+       ======================================================================== -->
+  <script>
+    function navigateTo(pageId) {
+      const pages = document.querySelectorAll('.page-view');
+      pages.forEach(page => page.classList.remove('active'));
+
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        history.replaceState(null, '', pageId === 'home' ? '#' : '#' + pageId);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById('page-' + hash)) {
+        navigateTo(hash);
+      }
+    });
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('form-feedback');
+      feedback.style.display = 'block';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
