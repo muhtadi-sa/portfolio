@@ -593,7 +593,16 @@
       animation: gradientBorderShift 4s linear infinite;
     }
 
-    .back-btn {
+    .subpage-top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .back-btn, .seq-nav-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -605,7 +614,6 @@
       font-family: var(--font-body);
       font-size: 0.95rem;
       cursor: pointer;
-      margin-bottom: 28px;
       transition: all 0.3s ease;
     }
 
@@ -613,6 +621,39 @@
       background: linear-gradient(90deg, rgba(176, 38, 255, 0.25), rgba(0, 255, 136, 0.25));
       border-color: var(--neon-green);
       transform: translateX(-4px);
+    }
+
+    .seq-nav-btn.prev:hover {
+      background: linear-gradient(90deg, rgba(176, 38, 255, 0.28), rgba(0, 255, 136, 0.22));
+      border-color: var(--neon-purple);
+      transform: translateX(-4px);
+    }
+
+    .seq-nav-btn.next {
+      border-color: rgba(0, 255, 136, 0.35);
+      background: rgba(0, 255, 136, 0.08);
+    }
+
+    .seq-nav-btn.next:hover {
+      background: linear-gradient(90deg, rgba(176, 38, 255, 0.3), rgba(0, 255, 136, 0.3));
+      border-color: var(--neon-green);
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.25);
+      transform: translateX(4px);
+    }
+
+    .subpage-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 38px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .subpage-bottom-nav.only-next {
+      justify-content: flex-end;
     }
 
     .subpage-header {
@@ -676,7 +717,7 @@
 
     .detail-box p, .detail-box li {
       font-size: 0.96rem;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #dcdce6;
     }
 
@@ -1050,7 +1091,9 @@
        ======================================================================== -->
   <div id="page-who-am-i" class="page-view">
     <div class="subpage-container">
-      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-top-nav">
+        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      </div>
       <div class="subpage-header">
         <span class="subpage-kicker">01 • Personal Biography</span>
         <h2 class="subpage-title">Who Am I?</h2>
@@ -1061,19 +1104,28 @@
           <h3>Personal Profile</h3>
           <ul>
             <li><strong>Name:</strong> Muhtadi</li>
+            <li><strong>Full Name:</strong> M. Muhtadi Haque Sarker</li>
+            <li><strong>Age:</strong> 19</li>
+            <li><strong>Gender:</strong> Male</li>
+            <li><strong>Height:</strong> 5'8"</li>
             <li><strong>Location:</strong> Rajshahi, Bangladesh</li>
-            <li><strong>Languages:</strong> Bengali (Native), English</li>
+            <li><strong>Languages:</strong> Bangla (Native), English (Fluent), Hindi, Urdu, Arabic (Scriptures)</li>
           </ul>
         </div>
         <div class="detail-box">
           <h3>Personality & Outlook</h3>
-          <p>Thoughtful, observant, and creative across both science and visual design. I enjoy turning rough ideas into structured work and exploring topics that connect logic with imagination.</p>
+          <p>Naturally curious, observant, and deeply analytical, I approach life with a balance of quiet introspection and structured creativity. Whether dissecting a biochemical mechanism, organizing complex study material, or crafting clean visual layouts, I value clarity, precision, and purposeful work. I enjoy bridging scientific discipline with artistic expression—always looking for patterns, asking deeper questions, and striving to grow through continuous learning and meaningful contributions.</p>
           <div class="tag-cloud">
-            <span class="neon-pill">Curious Mind</span>
-            <span class="neon-pill green">Rajshahi, Bangladesh</span>
-            <span class="neon-pill">Bengali & English</span>
+            <span class="neon-pill">Bangla (Native)</span>
+            <span class="neon-pill green">English (Fluent)</span>
+            <span class="neon-pill">Hindi</span>
+            <span class="neon-pill green">Urdu</span>
+            <span class="neon-pill">Arabic (Scriptures)</span>
           </div>
         </div>
+      </div>
+      <div class="subpage-bottom-nav only-next">
+        <button class="seq-nav-btn next" onclick="navigateTo('what-do-i-study')">Next: 02 What Do I Study? →</button>
       </div>
     </div>
   </div>
@@ -1083,7 +1135,9 @@
        ======================================================================== -->
   <div id="page-what-do-i-study" class="page-view">
     <div class="subpage-container">
-      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-top-nav">
+        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      </div>
       <div class="subpage-header">
         <span class="subpage-kicker">02 • Academics & Science</span>
         <h2 class="subpage-title">What Do I Study?</h2>
@@ -1091,20 +1145,26 @@
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>Academic Focus</h3>
+          <h3>Academic Track & Milestones</h3>
           <ul>
-            <li><strong>Discipline:</strong> Science</li>
-            <li><strong>Core Scientific Interest:</strong> Molecular biology and how biological systems work at the microscopic and molecular scale</li>
+            <li><strong>Current Studies:</strong> HSC English Version — Science Group</li>
+            <li><strong>Secondary Milestone:</strong> Passed SSC with 95% marks and Merit Scholarship</li>
+            <li><strong>Core Scientific Interest:</strong> Biochemical subjects, molecular biology, and understanding life at the molecular scale</li>
           </ul>
         </div>
         <div class="detail-box">
           <h3>Scientific Curiosity</h3>
-          <p>Drawn to understanding living systems from the inside out—connecting cellular structure, molecular interactions, and real-world scientific inquiry.</p>
+          <p>Drawn to understanding living systems from the inside out—connecting cellular structure, chemical pathways, molecular interactions, and real-world scientific inquiry.</p>
           <div class="tag-cloud">
-            <span class="neon-pill green">Science</span>
-            <span class="neon-pill">Molecular Biology</span>
+            <span class="neon-pill green">HSC Science (English Version)</span>
+            <span class="neon-pill">SSC 95% & Merit Scholarship</span>
+            <span class="neon-pill green">Biochemistry & Molecular Biology</span>
           </div>
         </div>
+      </div>
+      <div class="subpage-bottom-nav">
+        <button class="seq-nav-btn prev" onclick="navigateTo('who-am-i')">← Previous: 01 Who Am I?</button>
+        <button class="seq-nav-btn next" onclick="navigateTo('what-have-i-achieved')">Next: 03 What Have I Achieved? →</button>
       </div>
     </div>
   </div>
@@ -1114,31 +1174,35 @@
        ======================================================================== -->
   <div id="page-what-have-i-achieved" class="page-view">
     <div class="subpage-container">
-      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-top-nav">
+        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      </div>
       <div class="subpage-header">
         <span class="subpage-kicker">03 • Olympiad Awards & Recognitions</span>
         <h2 class="subpage-title">What Have I Achieved?</h2>
-        <p class="subpage-lead">Medals, competitions, and recognition across academic and Olympiad challenges.</p>
+        <p class="subpage-lead">Medals, competitions, and recognition across Divisional and National Science, Chemistry, Astronomy, and Mathematics Olympiads.</p>
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>Olympiad Recognition</h3>
+          <h3>2026 & 2025 Olympiad Honors</h3>
           <ul>
-            <li><strong>National Junior Science Olympiad</strong> — First Runner-up (2025)</li>
-            <li><strong>National Junior Science Olympiad</strong> — Third Runner-up (2024)</li>
-            <li><strong>National Junior Science Olympiad</strong> — Second Runner-up (2023)</li>
-            <li><strong>National Junior Science Olympiad</strong> — First Runner-up (2022)</li>
+            <li><strong>2026:</strong> Divisional Gold Medalist in Chemistry Olympiad (Secondary)</li>
+            <li><strong>2026:</strong> Divisional 2nd Runner-up in Astronomy Olympiad (Higher Secondary)</li>
+            <li><strong>2025:</strong> National Bronze Medalist in Chemistry Olympiad</li>
+            <li><strong>2025:</strong> National-level 2nd Runner-up in Mathematics Olympiad (Secondary)</li>
           </ul>
         </div>
         <div class="detail-box">
-          <h3>More Olympiad Milestones</h3>
+          <h3>2024 & Academic Recognition</h3>
           <ul>
-            <li><strong>National High School Programming Contest</strong> — Second Runner-up (2025)</li>
-            <li><strong>National Math Olympiad</strong> — First Runner-up (2025)</li>
-            <li><strong>National Math Olympiad</strong> — Third Runner-up (2024)</li>
-            <li><strong>National Math Olympiad</strong> — Second Runner-up (2023)</li>
+            <li><strong>2024:</strong> Divisional Gold Medalist in Astronomy Olympiad (Secondary)</li>
+            <li><strong>SSC Merit Scholarship:</strong> Achieved 95% marks in Secondary School Certificate examinations</li>
           </ul>
         </div>
+      </div>
+      <div class="subpage-bottom-nav">
+        <button class="seq-nav-btn prev" onclick="navigateTo('what-do-i-study')">← Previous: 02 What Do I Study?</button>
+        <button class="seq-nav-btn next" onclick="navigateTo('what-have-i-done')">Next: 04 What Have I Done? →</button>
       </div>
     </div>
   </div>
@@ -1148,7 +1212,9 @@
        ======================================================================== -->
   <div id="page-what-have-i-done" class="page-view">
     <div class="subpage-container">
-      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-top-nav">
+        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      </div>
       <div class="subpage-header">
         <span class="subpage-kicker">04 • Teaching, Freelancing & Volunteering</span>
         <h2 class="subpage-title">What Have I Done?</h2>
@@ -1160,13 +1226,17 @@
           <p>Taught <strong>Mathematics, Science, and English</strong> to primary and middle school students, helping them build understanding and confidence in their studies.</p>
         </div>
         <div class="detail-box">
-          <h3>Freelance Web & Visual Designer — 2020–2025</h3>
-          <p>Designed and developed websites and created visual assets—including logos, banners, and flyers—for client commissions.</p>
+          <h3>Online Freelancer — 2020–2023</h3>
+          <p>Worked as an online freelancer for 3 years (2020–2023) as a <strong>web designer, editor, and graphics designer</strong>—building websites and crafting commissioned visual assets for clients.</p>
         </div>
         <div class="detail-box">
           <h3>Community Survey Volunteer</h3>
           <p>Volunteered in local surveying activities for a local government initiative, supporting data collection and community engagement.</p>
         </div>
+      </div>
+      <div class="subpage-bottom-nav">
+        <button class="seq-nav-btn prev" onclick="navigateTo('what-have-i-achieved')">← Previous: 03 What Have I Achieved?</button>
+        <button class="seq-nav-btn next" onclick="navigateTo('what-can-i-do')">Next: 05 What Can I Do? →</button>
       </div>
     </div>
   </div>
@@ -1176,7 +1246,9 @@
        ======================================================================== -->
   <div id="page-what-can-i-do" class="page-view">
     <div class="subpage-container">
-      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-top-nav">
+        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      </div>
       <div class="subpage-header">
         <span class="subpage-kicker">05 • Skills & Tools</span>
         <h2 class="subpage-title">What Can I Do?</h2>
@@ -1188,6 +1260,7 @@
           <ul>
             <li><strong>HTML</strong><span class="skill-desc">Structuring the core layout and content of websites</span></li>
             <li><strong>CSS</strong><span class="skill-desc">Styling websites with colors, layouts, and responsive design</span></li>
+            <li><strong>Python (Basic)</strong><span class="skill-desc">Writing foundational scripts, logic, and problem-solving programs</span></li>
             <li><strong>GitHub</strong><span class="skill-desc">Storing, managing, and collaborating on code repositories</span></li>
           </ul>
         </div>
@@ -1224,6 +1297,10 @@
           </ul>
         </div>
       </div>
+      <div class="subpage-bottom-nav">
+        <button class="seq-nav-btn prev" onclick="navigateTo('what-have-i-done')">← Previous: 04 What Have I Done?</button>
+        <button class="seq-nav-btn next" onclick="navigateTo('what-have-i-created')">Next: 06 What Have I Created? →</button>
+      </div>
     </div>
   </div>
 
@@ -1232,21 +1309,37 @@
        ======================================================================== -->
   <div id="page-what-have-i-created" class="page-view">
     <div class="subpage-container">
-      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-top-nav">
+        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      </div>
       <div class="subpage-header">
         <span class="subpage-kicker">06 • Websites, Graphics & Design Work</span>
         <h2 class="subpage-title">What Have I Created?</h2>
-        <p class="subpage-lead">Websites, visuals, and digital ideas crafted across web and graphic design.</p>
+        <p class="subpage-lead">Commissioned apparel graphics, brand visuals, print materials, and custom websites.</p>
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>Websites</h3>
-          <p>Custom web pages and sites built with HTML, CSS, and Google Sites—combining clean structure, responsive layouts, and visual polish.</p>
+          <h3>Commissioned Jerseys & Visual Design</h3>
+          <ul>
+            <li><strong>Commissioned Jersey Designs:</strong> Custom sportswear kits featuring tailored color palettes, geometric patterns, and clean typography</li>
+            <li><strong>Brand & Digital Assets:</strong> Custom logos, icons, banners, flyers, brochures, and original digital artworks</li>
+          </ul>
         </div>
         <div class="detail-box">
-          <h3>Visuals & Graphic Design</h3>
-          <p>Logos, banners, flyers, and edited photo/video assets created with Photoshop, Illustrator, and Canva for projects and commissions.</p>
+          <h3>Websites & Digital Builds</h3>
+          <p>Custom web pages and responsive sites built with HTML, CSS, and Google Sites—blending structured layouts with clean visual presentation.</p>
+          <div class="tag-cloud">
+            <span class="neon-pill green">Jersey Designs</span>
+            <span class="neon-pill">Logos & Icons</span>
+            <span class="neon-pill green">Banners & Flyers</span>
+            <span class="neon-pill">Brochures</span>
+            <span class="neon-pill green">Artworks</span>
+          </div>
         </div>
+      </div>
+      <div class="subpage-bottom-nav">
+        <button class="seq-nav-btn prev" onclick="navigateTo('what-can-i-do')">← Previous: 05 What Can I Do?</button>
+        <button class="seq-nav-btn next" onclick="navigateTo('what-do-i-enjoy')">Next: 07 What Do I Enjoy? →</button>
       </div>
     </div>
   </div>
@@ -1256,21 +1349,39 @@
        ======================================================================== -->
   <div id="page-what-do-i-enjoy" class="page-view">
     <div class="subpage-container">
-      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-top-nav">
+        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      </div>
       <div class="subpage-header">
         <span class="subpage-kicker">07 • Sports, Games & Hobbies</span>
         <h2 class="subpage-title">What Do I Enjoy?</h2>
-        <p class="subpage-lead">Games, sports, music, and stories that keep curiosity and creativity alive.</p>
+        <p class="subpage-lead">Games, sports, music, stories, and collecting that keep curiosity and energy alive.</p>
       </div>
       <div class="detail-grid">
         <div class="detail-box">
           <h3>Sports & Games</h3>
-          <p>Enjoying active sports, competitive play, and interactive games that bring energy, strategy, and fun.</p>
+          <div class="tag-cloud">
+            <span class="neon-pill green">Cricket</span>
+            <span class="neon-pill">Football</span>
+            <span class="neon-pill green">Table Tennis</span>
+            <span class="neon-pill">Chess</span>
+            <span class="neon-pill green">Board Games</span>
+            <span class="neon-pill">Card Games</span>
+            <span class="neon-pill green">Badminton</span>
+            <span class="neon-pill">Athletics</span>
+          </div>
         </div>
         <div class="detail-box">
           <h3>Hobbies, Music & Stories</h3>
-          <p>Exploring music, creative writing and stories, and hands-on hobbies outside of daily work.</p>
+          <ul>
+            <li><strong>Stamp Collecting:</strong> Collecting and organizing postage stamps from different eras and regions</li>
+            <li><strong>Music & Stories:</strong> Listening to music, creative writing, and exploring compelling narratives</li>
+          </ul>
         </div>
+      </div>
+      <div class="subpage-bottom-nav">
+        <button class="seq-nav-btn prev" onclick="navigateTo('what-have-i-created')">← Previous: 06 What Have I Created?</button>
+        <button class="seq-nav-btn next" onclick="navigateTo('where-am-i-headed')">Next: 08 Where Am I Headed? →</button>
       </div>
     </div>
   </div>
@@ -1280,21 +1391,27 @@
        ======================================================================== -->
   <div id="page-where-am-i-headed" class="page-view">
     <div class="subpage-container">
-      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-top-nav">
+        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      </div>
       <div class="subpage-header">
-        <span class="subpage-kicker">08 • Molecular Biology, Research & Lecturer Goal</span>
+        <span class="subpage-kicker">08 • Biochemical Sciences, Research & Teaching Goal</span>
         <h2 class="subpage-title">Where Am I Headed?</h2>
-        <p class="subpage-lead">Toward research, teaching, and discovery.</p>
+        <p class="subpage-lead">Toward biochemical research, scientific discovery, and teaching.</p>
       </div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>Molecular Biology & Research</h3>
-          <p>Pursuing deeper research in molecular biology to investigate life processes and uncover new scientific insights.</p>
+          <h3>Biochemical Scientist & Researcher</h3>
+          <p>Studying biochemical subjects at the university level to explore cellular chemistry, molecular pathways, and life processes—working toward a career as a biochemical scientist and researcher.</p>
         </div>
         <div class="detail-box">
-          <h3>Goal: Becoming a Lecturer</h3>
-          <p>Working toward becoming a university lecturer—teaching, mentoring students, and sharing the excitement of scientific discovery.</p>
+          <h3>Educator & Teacher</h3>
+          <p>Combining laboratory research with teaching—mentoring students and sharing the clarity and wonder of biochemical sciences in the classroom.</p>
         </div>
+      </div>
+      <div class="subpage-bottom-nav">
+        <button class="seq-nav-btn prev" onclick="navigateTo('what-do-i-enjoy')">← Previous: 07 What Do I Enjoy?</button>
+        <button class="seq-nav-btn next" onclick="navigateTo('reach-me')">Next: Reach Me →</button>
       </div>
     </div>
   </div>
@@ -1304,7 +1421,9 @@
        ======================================================================== -->
   <div id="page-reach-me" class="page-view">
     <div class="subpage-container">
-      <button class="back-btn" onclick="navigateTo('home')">← Back to Overview</button>
+      <div class="subpage-top-nav">
+        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      </div>
       <div class="subpage-header">
         <span class="subpage-kicker">Direct Connection</span>
         <h2 class="subpage-title">Reach Me</h2>
@@ -1337,6 +1456,10 @@
             ✓ Message received! Muhtadi will get back to you soon.
           </p>
         </div>
+      </div>
+      <div class="subpage-bottom-nav">
+        <button class="seq-nav-btn prev" onclick="navigateTo('where-am-i-headed')">← Previous: 08 Where Am I Headed?</button>
+        <button class="seq-nav-btn next" onclick="navigateTo('who-am-i')">Start Over: 01 Who Am I? →</button>
       </div>
     </div>
   </div>
