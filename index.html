@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALL ABOUT MUHTADI | M. Muhtadi Haque Sarker</title>
-  <meta name="description" content="ALL ABOUT MUHTADI — Personal portfolio of M. Muhtadi Haque Sarker from Rajshahi, Bangladesh. Science student at RAJCPSC, Olympiad medalist, web & visual designer, and future biochemical researcher & teacher." />
-  <meta name="keywords" content="Muhtadi, M. Muhtadi Haque Sarker, RAJCPSC, Rajshahi Cantonment Public School and College, Rajshahi, Chemistry Olympiad, Astronomy Olympiad, Math Olympiad, Biochemistry, Web Design, Graphic Design" />
-  <meta property="og:title" content="ALL ABOUT MUHTADI | M. Muhtadi Haque Sarker" />
-  <meta property="og:description" content="Science student at RAJCPSC, Olympiad medalist, web & visual designer, and future biochemical scientist & educator from Rajshahi, Bangladesh." />
+  <title>ALL ABOUT MUHTADI | M. Muhtadi Haque Sarker (MHS)</title>
+  <meta name="description" content="ALL ABOUT MUHTADI — Personal biography and portfolio of M. Muhtadi Haque Sarker (MHS) from Rajshahi, Bangladesh. Student at Rajshahi Cantonment Public School and College (RAJCPSC), Olympiad medalist, web & visual designer, writer, and aspiring biochemical researcher & educator." />
+  <meta name="keywords" content="Muhtadi, M. Muhtadi Haque Sarker, MHS, RAJCPSC, Rajshahi Cantonment Public School and College, Rajshahi, Chemistry Olympiad, Astronomy Olympiad, Math Olympiad, Biochemistry, Web Design, Graphic Design, Creative Writing" />
+  <meta property="og:title" content="ALL ABOUT MUHTADI | M. Muhtadi Haque Sarker (MHS)" />
+  <meta property="og:description" content="Student at RAJCPSC, Olympiad medalist, designer, writer, and aspiring biochemical scientist & educator from Rajshahi, Bangladesh." />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts Fallbacks matching Swinger (Display/Titles) & Almoneda Bold (Geometric Bold Sans) -->
+  <!-- Fonts matching display titles & bold geometric body copy -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <!-- Structured Data for Search Engines -->
   <script type="application/ld+json">
@@ -42,23 +42,24 @@
 
   <style>
     /* ==========================================================================
-       1. CUSTOM FONT SETUP & THEME TOKENS
+       1. THEME TOKENS & TYPOGRAPHY
        ========================================================================== */
     :root {
-      --bg-black: #050507;
-      --surface-dark: rgba(14, 14, 21, 0.84);
-      --card-bg: rgba(16, 16, 23, 0.82);
-      --card-bg-hover: rgba(25, 19, 38, 0.94);
-      --card-border: rgba(255, 255, 255, 0.11);
+      --bg-black: #050508;
+      --surface-dark: rgba(14, 13, 22, 0.86);
+      --surface-elevated: rgba(20, 17, 32, 0.92);
+      --card-bg: rgba(16, 15, 25, 0.84);
+      --card-bg-hover: rgba(26, 19, 42, 0.96);
+      --card-border: rgba(255, 255, 255, 0.12);
       --neon-purple: #b026ff;
+      --neon-purple-bright: #d982ff;
       --neon-purple-soft: rgba(176, 38, 255, 0.22);
-      --neon-purple-glow: rgba(176, 38, 255, 0.45);
       --neon-green: #00ff88;
+      --neon-green-bright: #7effc2;
       --neon-green-soft: rgba(0, 255, 136, 0.18);
-      --neon-green-glow: rgba(0, 255, 136, 0.42);
-      --muted-slate: rgba(140, 144, 162, 0.45);
       --text-white: #ffffff;
-      --text-muted: #b6b6c8;
+      --text-soft: #e2e2ee;
+      --text-muted: #b3b3c6;
 
       --font-title: 'Swinger', 'Syne', sans-serif;
       --font-body: 'Almoneda Bold', 'Outfit', sans-serif;
@@ -90,7 +91,40 @@
     }
 
     /* ==========================================================================
-       2. MOVING NEON PURPLE & GREEN AMBIENT ACCENTS
+       2. INTERACTIVE TEXT GRADIENT SHIFT SYSTEM
+       - Interactive items shift from crisp white/soft color to vibrant
+         green-to-purple gradient on hover.
+       - Multi-line narrative paragraphs (.narrative-copy) stay steady in color.
+       ========================================================================== */
+    .grad-hover-text {
+      color: var(--text-white);
+      transition: color 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .grad-hover-text:hover,
+    *:hover > .grad-hover-text {
+      background: linear-gradient(95deg, var(--neon-green) 0%, #7ef9ff 48%, var(--neon-purple-bright) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.25));
+    }
+
+    .purple-white-hero {
+      background: linear-gradient(100deg, #ffffff 10%, #e5b3ff 52%, var(--neon-purple-bright) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .narrative-copy {
+      color: #dedeea;
+      font-weight: 600;
+      line-height: 1.68;
+    }
+
+    /* ==========================================================================
+       3. MOVING NEON PURPLE & GREEN AMBIENT BACKGROUND
        ========================================================================== */
     .ambient-canvas {
       position: fixed;
@@ -120,7 +154,7 @@
       position: absolute;
       border-radius: 50%;
       filter: blur(115px);
-      opacity: 0.44;
+      opacity: 0.42;
       will-change: transform;
     }
 
@@ -148,7 +182,7 @@
       background: radial-gradient(circle, var(--neon-purple) 0%, transparent 75%);
       bottom: 18%;
       left: 16%;
-      opacity: 0.25;
+      opacity: 0.24;
       animation: floatOrb3 22s ease-in-out infinite alternate;
     }
 
@@ -200,7 +234,7 @@
     }
 
     /* ==========================================================================
-       3. TOP NAVIGATION & STANDALONE "REACH ME" BUTTON
+       4. TOP NAVIGATION & STANDALONE "REACH ME" BUTTON
        ========================================================================== */
     header {
       position: relative;
@@ -224,11 +258,14 @@
       text-transform: uppercase;
       color: var(--text-muted);
       cursor: pointer;
-      transition: color 0.3s ease;
+      transition: color 0.25s ease;
     }
 
-    .brand-badge:hover {
-      color: var(--text-white);
+    .brand-badge:hover .brand-label {
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .pulse-dot {
@@ -257,7 +294,7 @@
       font-size: 1.05rem;
       letter-spacing: 0.04em;
       cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
       z-index: 1;
     }
 
@@ -279,15 +316,11 @@
       border-radius: 999px;
       background: #09090e;
       z-index: -1;
-      transition: background 0.35s ease;
     }
 
     .reach-me-btn span {
-      background: linear-gradient(90deg, #ffffff, #ffffff);
-      -webkit-background-clip: text;
-      background-clip: text;
       color: #ffffff;
-      transition: all 0.35s ease;
+      transition: all 0.3s ease;
     }
 
     .reach-me-btn:hover {
@@ -295,12 +328,8 @@
       box-shadow: 0 10px 28px rgba(176, 38, 255, 0.35), 0 0 20px rgba(0, 255, 136, 0.25);
     }
 
-    .reach-me-btn:hover::after {
-      background: rgba(20, 16, 30, 0.96);
-    }
-
     .reach-me-btn:hover span {
-      background: linear-gradient(90deg, var(--neon-purple), var(--neon-green));
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-purple-bright));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -313,7 +342,7 @@
     }
 
     /* ==========================================================================
-       4. HERO SECTION: LARGE ANIMATED TITLE "ALL ABOUT MUHTADI" + SPLIT IDENTITY
+       5. HERO SECTION & HOLOGRAPHIC VERIFIED PASS (MHS)
        ========================================================================== */
     .hero-section {
       position: relative;
@@ -391,7 +420,7 @@
       font-size: 0.9rem;
       color: #ffffff;
       box-shadow: inset 3px 0 0 var(--neon-purple);
-      transition: border-color 0.25s ease;
+      transition: border-color 0.25s ease, background 0.25s ease;
     }
 
     .role-bar:nth-child(even) {
@@ -400,6 +429,14 @@
 
     .role-bar:hover {
       border-color: var(--neon-green);
+      background: rgba(24, 18, 38, 0.96);
+    }
+
+    .role-bar:hover .role-text {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .role-bar svg {
@@ -411,13 +448,6 @@
 
     .role-bar:nth-child(even) svg {
       color: var(--neon-purple);
-    }
-
-    .hero-intro-copy {
-      font-size: 1.06rem;
-      line-height: 1.65;
-      color: #dcdce8;
-      max-width: 680px;
     }
 
     .hero-actions {
@@ -436,7 +466,7 @@
       font-family: var(--font-body);
       font-size: 0.96rem;
       cursor: pointer;
-      transition: box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease, transform 0.25s ease;
     }
 
     .primary-action-btn {
@@ -448,6 +478,7 @@
 
     .primary-action-btn:hover {
       box-shadow: 0 10px 28px rgba(0, 255, 136, 0.38);
+      transform: translateY(-2px);
     }
 
     .secondary-action-btn {
@@ -459,6 +490,7 @@
     .secondary-action-btn:hover {
       border-color: var(--neon-green);
       background: rgba(0, 255, 136, 0.1);
+      color: var(--neon-green);
     }
 
     /* App Icon Row + WhatsApp Icon on Left of Number */
@@ -532,6 +564,13 @@
       box-shadow: 0 0 18px rgba(0, 255, 136, 0.28);
     }
 
+    .wa-number-pill:hover .wa-num-label {
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
     .wa-app-badge {
       width: 30px;
       height: 30px;
@@ -559,25 +598,38 @@
       padding: 5px 12px;
       border-radius: 8px;
       font-size: 0.84rem;
-      color: #d69eff;
-      background: rgba(176, 38, 255, 0.1);
-      border: 1px solid rgba(176, 38, 255, 0.28);
+      color: #e6c2ff;
+      background: rgba(176, 38, 255, 0.12);
+      border: 1px solid rgba(176, 38, 255, 0.32);
+      cursor: default;
+      transition: border-color 0.25s ease, background 0.25s ease;
     }
 
     .hashtag-pill:nth-child(even) {
-      color: #7effc2;
-      background: rgba(0, 255, 136, 0.09);
-      border-color: rgba(0, 255, 136, 0.28);
+      color: #9effd2;
+      background: rgba(0, 255, 136, 0.1);
+      border-color: rgba(0, 255, 136, 0.32);
     }
 
-    /* ==========================================================================
-       5. UNIQUE HOLOGRAPHIC "VERIFIED PASS" CREDENTIAL CARD (MHS)
-       ========================================================================== */
+    .hashtag-pill:hover {
+      border-color: var(--neon-green);
+      background: rgba(255, 255, 255, 0.06);
+      background-image: linear-gradient(95deg, rgba(0, 255, 136, 0.14), rgba(176, 38, 255, 0.16));
+    }
+
+    .hashtag-pill:hover span {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Holographic Verified Pass Window (MHS) */
     .verified-pass-window {
       position: relative;
       border-radius: 28px;
       background:
-        radial-gradient(circle at top right, rgba(176, 38, 255, 0.2), transparent 55%),
+        radial-gradient(circle at top right, rgba(176, 38, 255, 0.22), transparent 55%),
         radial-gradient(circle at bottom left, rgba(0, 255, 136, 0.16), transparent 55%),
         rgba(11, 12, 18, 0.94);
       border: 1.5px solid rgba(0, 255, 136, 0.42);
@@ -681,6 +733,14 @@
       font-size: 1.2rem;
       color: #ffffff;
       line-height: 1.25;
+      transition: all 0.25s ease;
+    }
+
+    .pass-name:hover {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .pass-subtitle-tag {
@@ -703,6 +763,18 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.25s ease;
+    }
+
+    .pass-spec-item:hover {
+      border-color: rgba(0, 255, 136, 0.4);
+    }
+
+    .pass-spec-item:hover .pass-spec-val {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .pass-spec-label {
@@ -717,6 +789,7 @@
     .pass-spec-val {
       font-size: 0.88rem;
       color: #ffffff;
+      transition: all 0.25s ease;
     }
 
     .pass-app-dock {
@@ -783,6 +856,13 @@
       background: rgba(0, 255, 136, 0.18);
     }
 
+    .pass-wa-inline:hover span:last-child {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
     .pass-wa-inline .wa-mini-icon {
       width: 22px;
       height: 22px;
@@ -826,12 +906,12 @@
 
     .verify-action-chip:hover {
       border-color: var(--neon-green);
-      background: rgba(0, 255, 136, 0.16);
+      background: linear-gradient(95deg, rgba(0, 255, 136, 0.18), rgba(176, 38, 255, 0.22));
       color: var(--neon-green);
     }
 
     /* ==========================================================================
-       6. HOMEPAGE 4x2 BENTO GRID + RESTORED HOVER ICONS (CLICK TO OPEN)
+       6. HOMEPAGE 4x2 GRID + ARROW/AXIS ANIMATION ON HOVER
        ========================================================================== */
     main {
       position: relative;
@@ -895,7 +975,7 @@
     .bio-card {
       position: relative;
       z-index: 2;
-      height: 220px;
+      height: 222px;
       border-radius: 26px;
       background: var(--card-bg);
       backdrop-filter: blur(16px);
@@ -906,12 +986,13 @@
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
     .bio-card:hover {
       background: var(--card-bg-hover);
       border-color: var(--neon-green);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 22px rgba(176, 38, 255, 0.22);
     }
 
     .card-top-row {
@@ -936,21 +1017,52 @@
       color: var(--neon-green);
     }
 
+    /* Animated Axis/Arrow Indicator: vertical up/down lines switch into diagonal arrow on hover */
     .card-arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
       background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #ffffff;
-      font-size: 1rem;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card-arrow svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card-arrow .arrow-vertical {
+      display: block;
+    }
+
+    .card-arrow .arrow-diagonal {
+      display: none;
     }
 
     .bio-card:hover .card-arrow {
-      background: linear-gradient(135deg, var(--neon-purple), var(--neon-green));
-      color: #050507;
+      background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(0, 255, 136, 0.28));
+      border-color: var(--neon-green);
+      color: var(--neon-green);
+      transform: rotate(12deg) scale(1.08);
+    }
+
+    .bio-card:hover .card-arrow .arrow-vertical {
+      display: none;
+    }
+
+    .bio-card:hover .card-arrow .arrow-diagonal {
+      display: block;
+      animation: diagSnap 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes diagSnap {
+      0% { transform: rotate(-45deg) scale(0.7); }
+      100% { transform: rotate(0deg) scale(1); }
     }
 
     .card-title {
@@ -959,6 +1071,14 @@
       line-height: 1.2;
       margin-bottom: 10px;
       color: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    .bio-card:hover .card-title {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .card-teaser {
@@ -966,14 +1086,22 @@
       font-size: 0.95rem;
       line-height: 1.42;
       color: #d6d6e6;
+      transition: all 0.25s ease;
     }
 
-    /* Restored Hover-Reveal Corner Icons (No Fluffing Bounce) */
+    .bio-card:hover .card-teaser {
+      background: linear-gradient(95deg, #9effd2, #eabfff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Hover-Reveal Corner Icons */
     .sticker {
       position: absolute;
       z-index: 4;
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       pointer-events: none;
       opacity: 0;
       transform: scale(0.85);
@@ -986,13 +1114,13 @@
       transform: scale(1);
     }
 
-    .sticker-tl { top: -18px; left: -16px; }
-    .sticker-tr { top: -18px; right: -16px; }
-    .sticker-br { bottom: -16px; right: -16px; }
-    .sticker-bl { bottom: -16px; left: -16px; }
+    .sticker-tl { top: -16px; left: -14px; }
+    .sticker-tr { top: -16px; right: -14px; }
+    .sticker-br { bottom: -14px; right: -14px; }
+    .sticker-bl { bottom: -14px; left: -14px; }
 
     /* ==========================================================================
-       7. FLOWCHARTS, COMMUNITIES & CURSOR-REACTIVE LIFESTYLE SECTIONS
+       7. ANIMATED MONOCHROMATIC-TINTED FLOWCHART, COMMUNITIES & LIFESTYLE
        ========================================================================== */
     .showcase-band {
       margin-top: 56px;
@@ -1032,7 +1160,37 @@
       font-size: 0.95rem;
       color: var(--text-muted);
       margin-bottom: 24px;
-      line-height: 1.55;
+      line-height: 1.6;
+    }
+
+    /* Animated Flowchart Track with Connectors & Monochromatic Neon Tones */
+    .flowchart-stage {
+      position: relative;
+      padding-top: 8px;
+    }
+
+    .flow-connector-line {
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(176, 38, 255, 0.35), rgba(0, 255, 136, 0.55), rgba(176, 38, 255, 0.65));
+      position: relative;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .flow-pulse-runner {
+      position: absolute;
+      top: 0;
+      left: -140px;
+      width: 140px;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--neon-green), var(--neon-purple-bright), transparent);
+      animation: flowPulseSlide 3.6s linear infinite;
+    }
+
+    @keyframes flowPulseSlide {
+      0% { left: -140px; }
+      100% { left: 100%; }
     }
 
     .flowchart-track {
@@ -1044,32 +1202,53 @@
 
     .flow-node {
       border-radius: 20px;
-      padding: 18px 18px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      padding: 18px;
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.25s ease;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
-    .flow-node.active-purple {
-      border-color: rgba(176, 38, 255, 0.68);
-      background: rgba(176, 38, 255, 0.1);
-      box-shadow: 0 0 22px rgba(176, 38, 255, 0.18);
+    /* Monochromatic tinted nodes (purple & green depth instead of plain black/white) */
+    .flow-node.mono-purple-deep {
+      background: linear-gradient(165deg, rgba(44, 14, 72, 0.62), rgba(16, 10, 28, 0.88));
+      border: 1.5px solid rgba(176, 38, 255, 0.36);
     }
 
-    .flow-node.active-green {
-      border-color: rgba(0, 255, 136, 0.65);
-      background: rgba(0, 255, 136, 0.08);
-      box-shadow: 0 0 22px rgba(0, 255, 136, 0.16);
+    .flow-node.mono-green-deep {
+      background: linear-gradient(165deg, rgba(10, 56, 38, 0.58), rgba(9, 22, 18, 0.88));
+      border: 1.5px solid rgba(0, 255, 136, 0.34);
     }
 
-    .flow-node.completed-muted {
-      background: rgba(255, 255, 255, 0.015);
-      border: 1.5px dashed rgba(150, 154, 172, 0.28);
-      opacity: 0.72;
+    .flow-node.mono-milestone {
+      background: linear-gradient(165deg, rgba(14, 68, 46, 0.72), rgba(34, 14, 58, 0.72));
+      border: 1.5px solid rgba(0, 255, 136, 0.65);
+      box-shadow: 0 0 22px rgba(0, 255, 136, 0.14);
+    }
+
+    .flow-node.mono-active-college {
+      background: linear-gradient(165deg, rgba(78, 20, 128, 0.78), rgba(14, 58, 42, 0.76));
+      border: 1.5px solid rgba(176, 38, 255, 0.78);
+      box-shadow: 0 0 28px rgba(176, 38, 255, 0.24);
+      animation: nodeGlowBreath 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes nodeGlowBreath {
+      0% { box-shadow: 0 0 18px rgba(176, 38, 255, 0.2); }
+      100% { box-shadow: 0 0 30px rgba(0, 255, 136, 0.26); }
+    }
+
+    .flow-node:hover {
+      transform: translateY(-5px);
+      border-color: var(--neon-green);
+    }
+
+    .flow-node:hover h4 {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .flow-badge {
@@ -1083,43 +1262,51 @@
       margin-bottom: 10px;
     }
 
-    .flow-node.active-purple .flow-badge {
-      background: rgba(176, 38, 255, 0.24);
+    .mono-purple-deep .flow-badge {
+      background: rgba(176, 38, 255, 0.22);
       color: #e6b8ff;
     }
 
-    .flow-node.active-green .flow-badge {
-      background: rgba(0, 255, 136, 0.2);
+    .mono-green-deep .flow-badge {
+      background: rgba(0, 255, 136, 0.18);
+      color: #8affca;
+    }
+
+    .mono-milestone .flow-badge {
+      background: rgba(0, 255, 136, 0.22);
       color: var(--neon-green);
     }
 
-    .flow-node.completed-muted .flow-badge {
-      background: rgba(150, 154, 172, 0.14);
-      color: #a6abc2;
+    .mono-active-college .flow-badge {
+      background: linear-gradient(90deg, rgba(176, 38, 255, 0.35), rgba(0, 255, 136, 0.25));
+      color: #ffffff;
     }
 
     .flow-node h4 {
       font-family: var(--font-title);
       font-size: 1.05rem;
       margin-bottom: 8px;
-      color: #ffffff;
       line-height: 1.3;
+      transition: all 0.25s ease;
     }
 
-    .flow-node.completed-muted h4 {
-      color: #c2c6d8;
+    .mono-purple-deep h4 {
+      background: linear-gradient(95deg, #ffffff, #d99cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .flow-node p {
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: #d6d6e4;
+    .mono-green-deep h4,
+    .mono-milestone h4,
+    .mono-active-college h4 {
+      background: linear-gradient(95deg, #8affca, #e2b0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .flow-node.completed-muted p {
-      color: #9ea3b8;
-    }
-
+    /* Projects, Experience & Communities Cards — Lift + Glow on Hover */
     .community-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1130,12 +1317,15 @@
       border-radius: 20px;
       padding: 22px;
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: border-color 0.25s ease;
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
     }
 
     .community-card:hover {
-      border-color: var(--neon-purple);
+      transform: translateY(-7px);
+      border-color: var(--neon-green);
+      background: rgba(24, 18, 38, 0.92);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(176, 38, 255, 0.28);
     }
 
     .community-card h4 {
@@ -1143,14 +1333,17 @@
       font-size: 1.18rem;
       color: var(--neon-green);
       margin-bottom: 8px;
+      transition: all 0.25s ease;
     }
 
-    .community-card p {
-      font-size: 0.93rem;
-      line-height: 1.55;
-      color: #dcdce8;
+    .community-card:hover h4 {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
+    /* Cursor-Reactive Interest & Lifestyle Cards */
     .reactive-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1193,16 +1386,22 @@
       margin-bottom: 8px;
       position: relative;
       z-index: 1;
+      transition: all 0.25s ease;
+    }
+
+    .reactive-card:hover h4 {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .reactive-card p {
-      font-size: 0.92rem;
-      line-height: 1.55;
-      color: #d4d4e2;
       position: relative;
       z-index: 1;
     }
 
+    /* Connect With Me Callout */
     .connect-banner {
       display: flex;
       justify-content: space-between;
@@ -1220,16 +1419,18 @@
       font-size: clamp(1.4rem, 2.5vw, 2rem);
       color: #ffffff;
       margin-bottom: 6px;
+      transition: all 0.25s ease;
     }
 
-    .connect-banner p {
-      font-size: 0.96rem;
-      color: #dcdce8;
-      max-width: 640px;
+    .connect-banner:hover h3 {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     /* ==========================================================================
-       8. MULTI-PAGE SUBPAGE VIEW SYSTEM + TOP-RIGHT PHOTO IN "WHO AM I?"
+       8. MULTI-PAGE SUBPAGE SYSTEM, THEMATIC COSMETICS & CUSTOM LAYOUTS
        ========================================================================== */
     .page-view {
       display: none;
@@ -1252,14 +1453,14 @@
     }
 
     .subpage-container {
-      max-width: 1140px;
-      margin: 10px auto 60px;
-      background: rgba(14, 14, 20, 0.88);
+      max-width: 1180px;
+      margin: 10px auto 64px;
+      background: rgba(14, 14, 22, 0.9);
       backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(176, 38, 255, 0.35);
+      border: 1.5px solid rgba(176, 38, 255, 0.38);
       border-radius: 30px;
       padding: 42px 48px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(176, 38, 255, 0.15);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82), 0 0 40px rgba(176, 38, 255, 0.16);
       position: relative;
       overflow: hidden;
     }
@@ -1274,6 +1475,40 @@
       background: linear-gradient(90deg, var(--neon-purple), var(--neon-green), var(--neon-purple));
       background-size: 200% auto;
       animation: gradientBorderShift 4s linear infinite;
+      z-index: 3;
+    }
+
+    /* Thematic Decorative Icons/Cosmetics inside each page */
+    .theme-cosmetic-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cosmetic-icon {
+      position: absolute;
+      opacity: 0.14;
+      color: var(--neon-purple-bright);
+      filter: drop-shadow(0 0 8px rgba(176, 38, 255, 0.25));
+      animation: cosmeticDrift 9s ease-in-out infinite alternate;
+    }
+
+    .cosmetic-icon.green-tint {
+      color: var(--neon-green);
+      opacity: 0.13;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes cosmeticDrift {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-10px) rotate(6deg); }
+    }
+
+    .subpage-content-layer {
+      position: relative;
+      z-index: 2;
     }
 
     .subpage-top-nav {
@@ -1300,25 +1535,18 @@
       transition: all 0.25s ease;
     }
 
-    .back-btn:hover {
-      background: linear-gradient(90deg, rgba(176, 38, 255, 0.25), rgba(0, 255, 136, 0.25));
+    .back-btn:hover,
+    .seq-nav-btn:hover {
       border-color: var(--neon-green);
+      background: linear-gradient(90deg, rgba(176, 38, 255, 0.24), rgba(0, 255, 136, 0.22));
     }
 
-    .seq-nav-btn.prev:hover {
-      background: linear-gradient(90deg, rgba(176, 38, 255, 0.28), rgba(0, 255, 136, 0.22));
-      border-color: var(--neon-purple);
-    }
-
-    .seq-nav-btn.next {
-      border-color: rgba(0, 255, 136, 0.35);
-      background: rgba(0, 255, 136, 0.08);
-    }
-
-    .seq-nav-btn.next:hover {
-      background: linear-gradient(90deg, rgba(176, 38, 255, 0.3), rgba(0, 255, 136, 0.3));
-      border-color: var(--neon-green);
-      box-shadow: 0 0 18px rgba(0, 255, 136, 0.25);
+    .back-btn:hover span,
+    .seq-nav-btn:hover span {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .subpage-bottom-nav {
@@ -1336,7 +1564,6 @@
       justify-content: flex-end;
     }
 
-    /* Header Row with Top-Right Portrait Slot for "Who Am I?" */
     .subpage-header-split {
       display: flex;
       justify-content: space-between;
@@ -1349,14 +1576,20 @@
 
     .subpage-header {
       flex: 1;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 20px;
+    }
+
+    .subpage-header-split .subpage-header {
       margin-bottom: 0;
       border-bottom: none;
       padding-bottom: 0;
     }
 
     .portrait-frame {
-      width: 176px;
-      height: 204px;
+      width: 180px;
+      height: 208px;
       border-radius: 22px;
       padding: 3px;
       background: linear-gradient(135deg, var(--neon-purple), var(--neon-green));
@@ -1369,6 +1602,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       border-radius: 19px;
       display: block;
       background: #12121a;
@@ -1380,12 +1614,20 @@
       letter-spacing: 0.14em;
       color: var(--neon-green);
       margin-bottom: 8px;
-      display: block;
+      display: inline-block;
+      transition: all 0.25s ease;
+    }
+
+    .subpage-kicker:hover {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .subpage-title {
       font-family: var(--font-title);
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
       background: linear-gradient(95deg, #ffffff 20%, var(--neon-purple) 60%, var(--neon-green) 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -1393,65 +1635,114 @@
       margin-bottom: 10px;
     }
 
-    .subpage-lead {
-      font-size: 1.12rem;
-      color: var(--text-muted);
-      max-width: 760px;
-      line-height: 1.55;
+    /* Extra purple & white emphasis specifically for Who Am I? */
+    .who-title-emphasis {
+      background: linear-gradient(95deg, #ffffff 10%, #f1ccff 48%, var(--neon-purple-bright) 82%, var(--neon-green) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 16px rgba(176, 38, 255, 0.35));
     }
 
     .detail-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 24px;
-      margin-top: 24px;
+      margin-top: 20px;
+    }
+
+    .two-col-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
     }
 
     .detail-box {
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
       padding: 24px;
-      transition: border-color 0.25s ease;
+      transition: border-color 0.25s ease, background 0.25s ease;
     }
 
     .detail-box:hover {
-      border-color: rgba(0, 255, 136, 0.45);
+      border-color: rgba(0, 255, 136, 0.42);
+      background: rgba(22, 18, 36, 0.65);
     }
 
     .detail-box h3 {
       font-family: var(--font-title);
       font-size: 1.25rem;
       color: var(--neon-green);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      transition: all 0.25s ease;
     }
 
-    .detail-box p, .detail-box li {
-      font-size: 0.96rem;
-      line-height: 1.65;
-      color: #dcdce6;
+    .detail-box h3:hover {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .detail-box ul {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
-    .detail-box li::before {
-      content: '▹ ';
-      color: var(--neon-purple);
-      font-weight: 800;
+    /* Interactive sequential point highlight for Personal Profile & list points */
+    .interactive-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      color: #ffffff;
+      transition: background 0.22s ease, transform 0.22s ease;
     }
 
-    .detail-box a {
+    .interactive-point .point-marker {
+      color: var(--neon-purple-bright);
+      flex-shrink: 0;
+      transition: color 0.22s ease;
+    }
+
+    .interactive-point .point-body {
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    .interactive-point:hover {
+      background: linear-gradient(90deg, rgba(0, 255, 136, 0.12), rgba(176, 38, 255, 0.14));
+      transform: translateX(4px);
+    }
+
+    .interactive-point:hover .point-marker {
       color: var(--neon-green);
-      text-decoration: none;
     }
 
-    .detail-box a:hover {
-      text-decoration: underline;
+    .interactive-point:hover .point-body,
+    .interactive-point:hover .point-body strong,
+    .interactive-point:hover .skill-desc {
+      background: linear-gradient(95deg, var(--neon-green) 0%, #80ffea 50%, var(--neon-purple-bright) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .skill-desc {
@@ -1459,13 +1750,339 @@
       font-size: 0.88rem;
       color: var(--text-muted);
       margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Tool Family Clusters inside "What Can I Do?" */
+    .family-cluster {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px dashed rgba(176, 38, 255, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .family-cluster:last-child {
+      margin-bottom: 0;
+    }
+
+    .family-label {
+      display: inline-block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--neon-green);
+      margin-bottom: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .family-label:hover {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Sequential Rectangular Showcase Boxes for "What Have I Done?" */
+    .done-showcase-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .done-rect-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 28px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid rgba(255, 255, 255, 0.11);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .done-rect-box:hover {
+      border-color: var(--neon-green);
+      background: rgba(22, 18, 36, 0.72);
+    }
+
+    .done-rect-box:hover .done-box-title {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .done-rect-left {
+      flex: 1;
+    }
+
+    .done-box-title {
+      font-family: var(--font-title);
+      font-size: 1.28rem;
+      color: var(--neon-green);
+      margin-bottom: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .done-rect-icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(176, 38, 255, 0.18), rgba(0, 255, 136, 0.14));
+      border: 1.5px solid rgba(176, 38, 255, 0.4);
+      display: grid;
+      place-items: center;
+      color: var(--neon-green);
+      flex-shrink: 0;
+    }
+
+    .done-rect-icon svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    /* Varied Blocks for "What Have I Created?" */
+    .created-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .created-feature-banner {
+      border-radius: 24px;
+      padding: 26px 28px;
+      background: linear-gradient(130deg, rgba(176, 38, 255, 0.14), rgba(14, 14, 24, 0.92) 55%, rgba(0, 255, 136, 0.12));
+      border: 1.5px solid rgba(176, 38, 255, 0.45);
+    }
+
+    .created-banner-split {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .created-showcase-subbox {
+      border-radius: 18px;
+      padding: 18px 20px;
+      background: rgba(8, 8, 14, 0.78);
+      border: 1px solid rgba(0, 255, 136, 0.35);
+    }
+
+    .output-tally-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .tally-chip {
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: border-color 0.25s ease;
+    }
+
+    .tally-chip:hover {
+      border-color: var(--neon-green);
+    }
+
+    .tally-num {
+      display: block;
+      font-family: var(--font-title);
+      font-size: 1.3rem;
+      color: var(--neon-green);
+      margin-bottom: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .tally-chip:hover .tally-num,
+    .tally-chip:hover .tally-label {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tally-label {
+      font-size: 0.86rem;
+      color: #dcdce8;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .books-shelf {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .book-card {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(176, 38, 255, 0.09);
+      border: 1px solid rgba(176, 38, 255, 0.35);
+      transition: border-color 0.25s ease;
+    }
+
+    .book-card:hover {
+      border-color: var(--neon-green);
+    }
+
+    .book-card strong {
+      display: block;
+      font-family: var(--font-title);
+      font-size: 1.08rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .book-card:hover strong {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .book-meta {
+      font-size: 0.84rem;
+      color: var(--neon-green);
+      font-weight: 600;
+    }
+
+    /* Larger Prominent "Where Am I Headed?" Section */
+    .headed-grand-panel {
+      border-radius: 26px;
+      padding: 34px 36px;
+      background:
+        radial-gradient(circle at top right, rgba(0, 255, 136, 0.14), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(176, 38, 255, 0.18), transparent 55%),
+        rgba(18, 16, 29, 0.92);
+      border: 1.5px solid rgba(0, 255, 136, 0.42);
+      margin-bottom: 24px;
+    }
+
+    .headed-grand-panel h3 {
+      font-family: var(--font-title);
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+      color: #ffffff;
+      margin-bottom: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .headed-grand-panel:hover h3 {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .headed-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .headed-pillar-card {
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      transition: border-color 0.25s ease;
+    }
+
+    .headed-pillar-card:hover {
+      border-color: var(--neon-purple-bright);
+    }
+
+    .headed-pillar-card h4 {
+      font-family: var(--font-title);
+      font-size: 1.15rem;
+      color: var(--neon-green);
+      margin-bottom: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .headed-pillar-card:hover h4 {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Reach Me Vertical Channel Stack */
+    .vertical-social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .vertical-social-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+      color: #ffffff;
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    .vertical-social-row:hover {
+      border-color: var(--neon-green);
+      background: rgba(24, 18, 38, 0.88);
+      transform: translateX(4px);
+    }
+
+    .vertical-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vertical-row-title {
+      display: block;
+      font-size: 0.96rem;
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    .vertical-social-row:hover .vertical-row-title {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .vertical-row-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .vertical-row-cta {
+      font-size: 0.84rem;
+      color: var(--neon-green);
+      flex-shrink: 0;
     }
 
     .tag-cloud {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .neon-pill {
@@ -1475,12 +2092,26 @@
       background: rgba(176, 38, 255, 0.14);
       border: 1px solid rgba(176, 38, 255, 0.45);
       color: #f0d6ff;
+      cursor: default;
+      transition: border-color 0.25s ease;
     }
 
     .neon-pill.green {
       background: rgba(0, 255, 136, 0.12);
       border-color: rgba(0, 255, 136, 0.45);
       color: #ccffea;
+    }
+
+    .neon-pill:hover {
+      border-color: var(--neon-green);
+      background: linear-gradient(95deg, rgba(0, 255, 136, 0.16), rgba(176, 38, 255, 0.18));
+    }
+
+    .neon-pill:hover span {
+      background: linear-gradient(95deg, var(--neon-green), var(--neon-purple-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .contact-form {
@@ -1517,11 +2148,12 @@
       font-family: var(--font-title);
       font-size: 1.05rem;
       cursor: pointer;
-      transition: box-shadow 0.3s ease;
+      transition: box-shadow 0.3s ease, transform 0.25s ease;
     }
 
     .submit-btn:hover {
       box-shadow: 0 0 24px rgba(0, 255, 136, 0.5);
+      transform: translateY(-2px);
     }
 
     /* ==========================================================================
@@ -1531,17 +2163,23 @@
       .flowchart-track {
         grid-template-columns: repeat(2, 1fr);
       }
+      .headed-pillars-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 1180px) {
-      .hero-split {
+      .hero-split,
+      .two-col-split,
+      .created-banner-split {
         grid-template-columns: 1fr;
       }
       .grid-4x2 {
         grid-template-columns: repeat(2, 1fr);
         gap: 28px 24px;
       }
-      .reactive-grid {
+      .reactive-grid,
+      .grid-2x2 {
         grid-template-columns: 1fr;
       }
     }
@@ -1569,6 +2207,10 @@
         width: 148px;
         height: 172px;
       }
+      .done-rect-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
       .subpage-container,
       .showcase-panel {
         padding: 26px 20px;
@@ -1593,7 +2235,7 @@
   <header>
     <div class="brand-badge" onclick="navigateTo('home')" title="Back to Home">
       <span class="pulse-dot"></span>
-      <span>RAJSHAHI • BANGLADESH</span>
+      <span class="brand-label">RAJSHAHI • BANGLADESH</span>
     </div>
 
     <button class="reach-me-btn" onclick="navigateTo('reach-me')">
@@ -1611,7 +2253,7 @@
       </div>
 
       <div class="hero-split">
-        <!-- Left Side: Identity Bars, Short Intro, Actions, App Icons & Hashtags -->
+        <!-- Left Side: Interactive Role Bars, Multi-Line Bio (steady text color), Actions, App Icons & Hashtags -->
         <div class="hero-left">
           <div class="identity-bars">
             <div class="role-bar">
@@ -1619,33 +2261,40 @@
                 <path d="M12 3L2 8l10 5 10-5-10-5z"/>
                 <path d="M6 10.5v6c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-6"/>
               </svg>
-              <span>Science Student • RAJCPSC</span>
+              <span class="role-text">Science Student</span>
+            </div>
+            <div class="role-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 3L2 8l10 5 10-5-10-5z"/>
+                <path d="M6 10.5v6c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-6"/>
+              </svg>
+              <span class="role-text">RAJCPSC</span>
             </div>
             <div class="role-bar">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="12" cy="8" r="5"/>
                 <path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>
               </svg>
-              <span>Olympiad Medalist</span>
+              <span class="role-text">Olympiad Medalist</span>
             </div>
             <div class="role-bar">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <rect x="3" y="4" width="18" height="14" rx="2"/>
                 <path d="M8 20h8M12 18v2"/>
               </svg>
-              <span>Web &amp; Visual Designer</span>
+              <span class="role-text">Web &amp; Visual Designer</span>
             </div>
             <div class="role-bar">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M9 3h6v6l4 9a2 2 0 0 1-1.8 2.8H6.8A2 2 0 0 1 5 18l4-9V3z"/>
                 <path d="M8 14h8"/>
               </svg>
-              <span>Future Biochemist</span>
+              <span class="role-text">Future Biochemist</span>
             </div>
           </div>
 
-          <p class="hero-intro-copy">
-            I’m M. Muhtadi Haque Sarker (MHS) from Rajshahi, Bangladesh—a lifelong student of Rajshahi Cantonment Public School and College (RAJCPSC, 2014–2028), Olympiad medalist, and former freelancer in web and visual design. Passionate about life at the molecular level, I aim to become a biochemical scientist, researcher, and teacher.
+          <p class="narrative-copy">
+            I’m M. Muhtadi Haque Sarker (MHS) from Rajshahi, Bangladesh—studying at Rajshahi Cantonment Public School and College (RAJCPSC) from 2014 to 2026 for school and admitted there again in 2026 for college (2026–2028), an Olympiad medalist, writer, and former freelancer in web and visual design. Passionate about life at the molecular level, I aim to become a biochemical scientist, researcher, and teacher.
           </p>
 
           <div class="hero-actions">
@@ -1682,21 +2331,21 @@
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
                 </svg>
               </span>
-              <span>+880 1330 710376</span>
+              <span class="wa-num-label">+880 1330 710376</span>
             </a>
           </div>
 
-          <!-- Hashtags -->
+          <!-- Hashtags with Interactive Color Shift -->
           <div class="hashtag-strip">
-            <span class="hashtag-pill">#rajcpsc</span>
-            <span class="hashtag-pill">#biochemistry</span>
-            <span class="hashtag-pill">#olympiadmedalist</span>
-            <span class="hashtag-pill">#designcraft</span>
-            <span class="hashtag-pill">#rajshahi</span>
+            <span class="hashtag-pill"><span>#rajcpsc</span></span>
+            <span class="hashtag-pill"><span>#biochemistry</span></span>
+            <span class="hashtag-pill"><span>#olympiadmedalist</span></span>
+            <span class="hashtag-pill"><span>#designcraft</span></span>
+            <span class="hashtag-pill"><span>#rajshahi</span></span>
           </div>
         </div>
 
-        <!-- Right Side: Unique Holographic Verified Pass Window (MHS) -->
+        <!-- Right Side: Holographic Verified Credential Pass (MHS) -->
         <aside class="verified-pass-window" aria-label="Verified Credential Pass">
           <div class="pass-header-strip">
             <span class="pass-chip-seal">
@@ -1737,7 +2386,6 @@
             </div>
           </div>
 
-          <!-- App Icon Dock + WhatsApp Icon Left of Number -->
           <div class="pass-app-dock">
             <div class="pass-dock-icons">
               <a class="dock-icon" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer" title="Instagram">
@@ -1785,7 +2433,7 @@
 
     <main>
       <div class="section-header-bar">
-        <h2 class="section-heading">Explore By Question</h2>
+        <h2 class="section-heading grad-hover-text">Explore By Question</h2>
         <span class="section-sub">Click any card to open its dedicated page</span>
       </div>
 
@@ -1804,11 +2452,17 @@
             <path d="M32 8C21.5 8 13 16.5 13 27C13 41.2 32 56 32 56C32 56 51 41.2 51 27C51 16.5 42.5 8 32 8Z" fill="#0e1f18" stroke="#00ff88" stroke-width="3"/>
             <circle cx="32" cy="27" r="7" fill="#b026ff"/>
           </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">01</span>
-              <span class="card-arrow">↗</span>
+              <span class="card-arrow" aria-hidden="true">
+                <svg class="arrow-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v16M7 9l5-5 5 5"/>
+                </svg>
+                <svg class="arrow-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+              </span>
             </div>
             <div class="card-content">
               <h2 class="card-title">Who Am I?</h2>
@@ -1828,13 +2482,18 @@
           <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
             <path d="M44 10L54 20L24 50L10 54L14 40L44 10Z" fill="#1f142b" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
             <line x1="38" y1="16" x2="48" y2="26" stroke="#00ff88" stroke-width="3"/>
-            <path d="M10 54L16 52L12 48L10 54Z" fill="#00ff88"/>
           </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">02</span>
-              <span class="card-arrow">↗</span>
+              <span class="card-arrow" aria-hidden="true">
+                <svg class="arrow-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v16M7 9l5-5 5 5"/>
+                </svg>
+                <svg class="arrow-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+              </span>
             </div>
             <div class="card-content">
               <h2 class="card-title">What Do I Study?</h2>
@@ -1849,19 +2508,22 @@
             <path d="M20 12H44V26C44 33.7 38.6 40 32 40C25.4 40 20 33.7 20 26V12Z" fill="#1c1429" stroke="#00ff88" stroke-width="3"/>
             <path d="M20 16H12C12 24 16 28 20 28" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
             <path d="M44 16H52C52 24 48 28 44 28" stroke="#b026ff" stroke-width="3" stroke-linecap="round"/>
-            <line x1="32" y1="40" x2="32" y2="50" stroke="#00ff88" stroke-width="3"/>
-            <line x1="22" y1="50" x2="42" y2="50" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
           </svg>
           <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
             <circle cx="32" cy="38" r="14" fill="#12211b" stroke="#b026ff" stroke-width="3"/>
-            <path d="M24 10L32 24L40 10" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
             <polygon points="32,30 34.5,35.5 40.5,36 36,40 37.5,46 32,43 26.5,46 28,40 23.5,36 29.5,35.5" fill="#00ff88"/>
           </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">03</span>
-              <span class="card-arrow">↗</span>
+              <span class="card-arrow" aria-hidden="true">
+                <svg class="arrow-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v16M7 9l5-5 5 5"/>
+                </svg>
+                <svg class="arrow-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+              </span>
             </div>
             <div class="card-content">
               <h2 class="card-title">What Have I Achieved?</h2>
@@ -1875,18 +2537,22 @@
           <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
             <rect x="10" y="12" width="44" height="30" rx="6" fill="#161426" stroke="#b026ff" stroke-width="3"/>
             <path d="M22 30L29 23L35 28L43 19" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="32" y1="42" x2="22" y2="54" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-            <line x1="32" y1="42" x2="42" y2="54" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
           </svg>
           <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
             <circle cx="32" cy="32" r="20" fill="#102119" stroke="#00ff88" stroke-width="3"/>
             <path d="M23 32L29 38L42 25" stroke="#b026ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">04</span>
-              <span class="card-arrow">↗</span>
+              <span class="card-arrow" aria-hidden="true">
+                <svg class="arrow-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v16M7 9l5-5 5 5"/>
+                </svg>
+                <svg class="arrow-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+              </span>
             </div>
             <div class="card-content">
               <h2 class="card-title">What Have I Done?</h2>
@@ -1901,18 +2567,22 @@
             <rect x="10" y="12" width="44" height="40" rx="10" fill="#171326" stroke="#b026ff" stroke-width="3"/>
             <path d="M25 25L18 32L25 39" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M39 25L46 32L39 39" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="34" y1="22" x2="30" y2="42" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
           </svg>
           <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
             <path d="M32 10L48 36L38 52H26L16 36L32 10Z" fill="#11211b" stroke="#00ff88" stroke-width="3" stroke-linejoin="round"/>
             <circle cx="32" cy="33" r="4" fill="#b026ff"/>
-            <line x1="32" y1="10" x2="32" y2="29" stroke="#b026ff" stroke-width="3"/>
           </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">05</span>
-              <span class="card-arrow">↗</span>
+              <span class="card-arrow" aria-hidden="true">
+                <svg class="arrow-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v16M7 9l5-5 5 5"/>
+                </svg>
+                <svg class="arrow-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+              </span>
             </div>
             <div class="card-content">
               <h2 class="card-title">What Can I Do?</h2>
@@ -1927,23 +2597,26 @@
             <path d="M32 10C19.8 10 10 19.8 10 32C10 44.2 19.8 54 32 54C35.3 54 38 51.3 38 48C38 46.5 37.4 45.1 36.5 44C35.6 42.9 35 41.5 35 40C35 36.7 37.7 34 41 34H45C50 34 54 30 54 25C54 16.7 44.2 10 32 10Z" fill="#191326" stroke="#00ff88" stroke-width="3"/>
             <circle cx="22" cy="26" r="3.5" fill="#b026ff"/>
             <circle cx="32" cy="20" r="3.5" fill="#00ff88"/>
-            <circle cx="42" cy="24" r="3.5" fill="#ffffff"/>
           </svg>
           <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
             <rect x="10" y="14" width="44" height="36" rx="8" fill="#101f19" stroke="#b026ff" stroke-width="3"/>
             <line x1="10" y1="24" x2="54" y2="24" stroke="#b026ff" stroke-width="3"/>
-            <circle cx="17" cy="19" r="2" fill="#00ff88"/>
-            <circle cx="23" cy="19" r="2" fill="#ffffff"/>
           </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">06</span>
-              <span class="card-arrow">↗</span>
+              <span class="card-arrow" aria-hidden="true">
+                <svg class="arrow-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v16M7 9l5-5 5 5"/>
+                </svg>
+                <svg class="arrow-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+              </span>
             </div>
             <div class="card-content">
               <h2 class="card-title">What Have I Created?</h2>
-              <p class="card-teaser">Websites, visuals, and digital ideas.</p>
+              <p class="card-teaser">Websites, visuals, books, and digital ideas.</p>
             </div>
           </article>
         </div>
@@ -1957,20 +2630,24 @@
           </svg>
           <svg class="sticker sticker-br" viewBox="0 0 64 64" fill="none">
             <rect x="10" y="20" width="44" height="26" rx="13" fill="#11211b" stroke="#b026ff" stroke-width="3"/>
-            <line x1="21" y1="29" x2="21" y2="37" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
-            <line x1="17" y1="33" x2="25" y2="33" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
             <circle cx="42" cy="30" r="2.5" fill="#00ff88"/>
             <circle cx="46" cy="35" r="2.5" fill="#ffffff"/>
           </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">07</span>
-              <span class="card-arrow">↗</span>
+              <span class="card-arrow" aria-hidden="true">
+                <svg class="arrow-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v16M7 9l5-5 5 5"/>
+                </svg>
+                <svg class="arrow-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+              </span>
             </div>
             <div class="card-content">
               <h2 class="card-title">What Do I Enjoy?</h2>
-              <p class="card-teaser">Games, sports, music, and stories.</p>
+              <p class="card-teaser">Sports, chess, marathons, art, food, and stories.</p>
             </div>
           </article>
         </div>
@@ -1980,26 +2657,26 @@
           <svg class="sticker sticker-tr" viewBox="0 0 64 64" fill="none">
             <path d="M20 10C20 26 44 26 44 42C44 48 40 52 36 54" stroke="#b026ff" stroke-width="3.5" stroke-linecap="round"/>
             <path d="M44 10C44 26 20 26 20 42C20 48 24 52 28 54" stroke="#00ff88" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="23" y1="18" x2="41" y2="18" stroke="#ffffff" stroke-width="2.5"/>
-            <line x1="23" y1="34" x2="41" y2="34" stroke="#ffffff" stroke-width="2.5"/>
-            <line x1="22" y1="46" x2="42" y2="46" stroke="#ffffff" stroke-width="2.5"/>
           </svg>
           <svg class="sticker sticker-bl" viewBox="0 0 64 64" fill="none">
             <path d="M32 10C32 10 44 20 44 36H20C20 20 32 10 32 10Z" fill="#171326" stroke="#00ff88" stroke-width="3" stroke-linejoin="round"/>
-            <circle cx="32" cy="25" r="4" fill="#b026ff"/>
-            <path d="M20 36L14 44H24" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M44 36L50 44H40" stroke="#b026ff" stroke-width="3" stroke-linejoin="round"/>
             <path d="M28 42L32 54L36 42" stroke="#00ff88" stroke-width="3" stroke-linecap="round"/>
           </svg>
-
           <article class="bio-card">
             <div class="card-top-row">
               <span class="card-index">08</span>
-              <span class="card-arrow">↗</span>
+              <span class="card-arrow" aria-hidden="true">
+                <svg class="arrow-vertical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 4v16M7 9l5-5 5 5"/>
+                </svg>
+                <svg class="arrow-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+              </span>
             </div>
             <div class="card-content">
               <h2 class="card-title">Where Am I Headed?</h2>
-              <p class="card-teaser">Toward research, teaching, and discovery.</p>
+              <p class="card-teaser">Toward global research, discovery, and teaching.</p>
             </div>
           </article>
         </div>
@@ -2011,86 +2688,96 @@
            ==================================================================== -->
       <div class="showcase-band">
 
-        <!-- 1. Academic Journey & Educational Flowchart -->
+        <!-- 1. Animated Monochromatic-Tinted Academic Flowchart (RAJCPSC 2014–2028) -->
         <section class="showcase-panel">
-          <h3 class="panel-title">Academic Journey &amp; Educational Flowchart</h3>
-          <p class="panel-subtitle">
+          <h3 class="panel-title grad-hover-text">Academic Journey &amp; Educational Flowchart</h3>
+          <p class="narrative-copy" style="margin-bottom: 18px;">
             I have been studying at <strong>Rajshahi Cantonment Public School and College (RAJCPSC)</strong> from <strong>2014 to 2026</strong> throughout my school life, and I have been admitted there again in <strong>2026 for college (2026–2028)</strong>.
           </p>
 
-          <div class="flowchart-track">
-            <div class="flow-node completed-muted">
-              <span class="flow-badge">2014 – 2015</span>
-              <h4>Kindergarten at RAJCPSC</h4>
-              <p>Began my academic journey at Rajshahi Cantonment Public School and College (RAJCPSC), building early curiosity and foundational learning.</p>
+          <div class="flowchart-stage">
+            <div class="flow-connector-line" aria-hidden="true">
+              <div class="flow-pulse-runner"></div>
             </div>
 
-            <div class="flow-node completed-muted">
-              <span class="flow-badge">2016 – 2020</span>
-              <h4>Primary School at RAJCPSC</h4>
-              <p>Completed primary education at RAJCPSC, developing core skills in mathematics, science, and bilingual communication.</p>
-            </div>
+            <div class="flowchart-track">
+              <div class="flow-node mono-purple-deep">
+                <span class="flow-badge">2014 – 2015</span>
+                <h4>Kindergarten at RAJCPSC</h4>
+                <p class="narrative-copy">Started school life at Rajshahi Cantonment Public School and College (RAJCPSC), building early foundations.</p>
+              </div>
 
-            <div class="flow-node completed-muted">
-              <span class="flow-badge">2021 – 2023</span>
-              <h4>Junior High at RAJCPSC</h4>
-              <p>Progressed through junior secondary years at RAJCPSC, deepening interest in analytical problem-solving and science.</p>
-            </div>
+              <div class="flow-node mono-green-deep">
+                <span class="flow-badge">2016 – 2020</span>
+                <h4>Primary School at RAJCPSC</h4>
+                <p class="narrative-copy">Completed primary school at RAJCPSC, growing core skills in math, science, and languages.</p>
+              </div>
 
-            <div class="flow-node active-green">
-              <span class="flow-badge">2024 – 2026 • Completed</span>
-              <h4>High School at RAJCPSC</h4>
-              <p>Completed schooling at RAJCPSC—passing <strong>SSC with 95% marks &amp; Merit Scholarship</strong> and earning Divisional &amp; National Olympiad medals.</p>
-            </div>
+              <div class="flow-node mono-purple-deep">
+                <span class="flow-badge">2021 – 2023</span>
+                <h4>Junior High at RAJCPSC</h4>
+                <p class="narrative-copy">Continued junior high at RAJCPSC, expanding analytical reasoning and scientific curiosity.</p>
+              </div>
 
-            <div class="flow-node active-purple">
-              <span class="flow-badge">2026 – 2028 • Active</span>
-              <h4>College at RAJCPSC</h4>
-              <p>Admitted again to <strong>RAJCPSC in 2026</strong> for HSC English Version (Science Group), focusing on chemistry, biology, and molecular sciences.</p>
+              <div class="flow-node mono-milestone">
+                <span class="flow-badge">2024 – 2026 • Completed</span>
+                <h4>High School at RAJCPSC</h4>
+                <p class="narrative-copy">Finished high school at RAJCPSC with <strong>SSC 95%</strong>, Merit Scholarship, and Divisional &amp; National Olympiad medals.</p>
+              </div>
+
+              <div class="flow-node mono-active-college">
+                <span class="flow-badge">2026 – 2028 • College</span>
+                <h4>College at RAJCPSC</h4>
+                <p class="narrative-copy">Admitted again in <strong>2026 for college at RAJCPSC</strong> (HSC English Version — Science Group) toward biochemistry.</p>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- 2. Projects, Teaching & Communities -->
+        <!-- 2. Projects, Experience & Communities (Lift + Glow on Hover) -->
         <section class="showcase-panel">
-          <h3 class="panel-title">Projects, Experience &amp; Communities</h3>
-          <p class="panel-subtitle">Hands-on work across freelancing, mentorship, community surveying, and creative design.</p>
+          <h3 class="panel-title grad-hover-text">Projects, Experience &amp; Communities</h3>
+          <p class="narrative-copy" style="margin-bottom: 22px;">
+            Hands-on work across freelancing, teaching, community surveying, writing, and visual design.
+          </p>
 
           <div class="community-grid">
             <div class="community-card">
               <h4>Freelance Web &amp; Visual Work (2020–2023)</h4>
-              <p>Three years of online freelancing as a web designer, editor, and graphic designer—crafting websites, commissioned jerseys, logos, icons, banners, flyers, brochures, and artworks.</p>
+              <p class="narrative-copy">Three years of online freelancing as a web designer, editor, and graphic designer—crafting websites, jerseys, logos, icons, banners, flyers, brochures, and artworks.</p>
             </div>
             <div class="community-card">
               <h4>Teaching &amp; Mentorship (2022–2025)</h4>
-              <p>Guided primary and middle school students in Mathematics, Science, and English, turning challenging ideas into clear, structured concepts.</p>
+              <p class="narrative-copy">Guided primary and middle school students in Mathematics, Science, and English, turning challenging topics into clear concepts.</p>
             </div>
             <div class="community-card">
               <h4>Community &amp; Peer Spaces</h4>
-              <p>Active in community survey volunteering and collaborative study/design circles—sharing structured notes, visual assets, and peer support.</p>
+              <p class="narrative-copy">Active in community survey volunteering and collaborative study/design circles—sharing structured notes, creative assets, and peer support.</p>
             </div>
           </div>
         </section>
 
         <!-- 3. Cursor-Reactive Interests & Lifestyle -->
         <section class="showcase-panel">
-          <h3 class="panel-title">Interests &amp; Lifestyle</h3>
-          <p class="panel-subtitle">Move your cursor across each card to feel the interactive tilt and neon light follow your pointer.</p>
+          <h3 class="panel-title grad-hover-text">Interests &amp; Lifestyle</h3>
+          <p class="narrative-copy" style="margin-bottom: 22px;">
+            Move your cursor across each card to feel the interactive tilt and neon light follow your pointer.
+          </p>
 
           <div class="reactive-grid">
             <div class="reactive-card">
               <h4>Sports &amp; Strategy Games</h4>
-              <p>Cricket, Football, Table Tennis, Chess, Board Games, Card Games, Badminton, and Athletics—balancing physical energy with tactical thinking.</p>
+              <p class="narrative-copy">Cricket, football, table tennis, chess, board and card games, badminton, and athletics with marathon medals.</p>
             </div>
 
             <div class="reactive-card">
-              <h4>Stamp Collecting &amp; Curiosity</h4>
-              <p>Collecting postage stamps alongside exploring molecular biology, basic Python, web layouts, and digital design tools.</p>
+              <h4>Art, Exploration &amp; Food</h4>
+              <p class="narrative-copy">Photography, drawing, sketching, abstract art, cooking, trying new food everywhere, jogging across the city, traveling, and stamp collecting.</p>
             </div>
 
             <div class="reactive-card">
-              <h4>Music, Stories &amp; Languages</h4>
-              <p>Enjoying music and creative stories across five languages—Bangla (Native), English (Fluent), Hindi, Urdu, and Arabic (Scriptures).</p>
+              <h4>Music, Literature &amp; Languages</h4>
+              <p class="narrative-copy">Listening to music, singing, writing stories and poems, and speaking five languages—Bangla, English, Hindi, Urdu, and Arabic (Scriptures).</p>
             </div>
           </div>
         </section>
@@ -2099,7 +2786,7 @@
         <section class="connect-banner">
           <div>
             <h3>Connect With Me</h3>
-            <p>Want to say hello, collaborate on a creative or web project, discuss science and Olympiads, or team up on an idea? Reach out directly.</p>
+            <p class="narrative-copy">Want to say hello, collaborate on a creative or web project, discuss science and Olympiads, or team up on an idea? Reach out directly.</p>
           </div>
           <button class="primary-action-btn" onclick="navigateTo('reach-me')">Open Reach Me Page ↗</button>
         </section>
@@ -2109,419 +2796,782 @@
   </div>
 
   <!-- ========================================================================
-       SUBPAGE 01: WHO AM I? (WITH TOP-RIGHT PHOTO SLOT)
+       SUBPAGE 01: WHO AM I? (PURPLE-WHITE EMPHASIS + BIO COSMETICS + PHOTO)
        ======================================================================== -->
   <div id="page-who-am-i" class="page-view">
     <div class="subpage-container">
-      <div class="subpage-top-nav">
-        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      <!-- Thematic Bio/Profile/Identity Cosmetics -->
+      <div class="theme-cosmetic-layer" aria-hidden="true">
+        <svg class="cosmetic-icon" style="top: 90px; right: 240px; width: 52px; height: 52px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <svg class="cosmetic-icon green-tint" style="bottom: 110px; left: 26px; width: 58px; height: 58px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/>
+        </svg>
+        <svg class="cosmetic-icon" style="bottom: 90px; right: 34px; width: 50px; height: 50px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/>
+        </svg>
       </div>
 
-      <!-- Top-Right Photo Slot Directly Below Reach Me -->
-      <div class="subpage-header-split">
-        <div class="subpage-header">
-          <span class="subpage-kicker">01 • Personal Biography</span>
-          <h2 class="subpage-title">Who Am I?</h2>
-          <p class="subpage-lead">A curious, reflective mind from Rajshahi with a creative edge and an eye for detail.</p>
+      <div class="subpage-content-layer">
+        <div class="subpage-top-nav">
+          <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← <span>Back to Overview</span></button>
         </div>
 
-        <div class="portrait-frame" id="who-am-i-photo" title="M. Muhtadi Haque Sarker (MHS)">
-          <!-- REPLACE src WITH YOUR PHOTO PATH OR URL -->
-          <img src="muhtadi.jpg" alt="M. Muhtadi Haque Sarker portrait" />
-        </div>
-      </div>
+        <div class="subpage-header-split">
+          <div class="subpage-header">
+            <span class="subpage-kicker">01 • Personal Biography</span>
+            <h2 class="subpage-title who-title-emphasis">Who Am I?</h2>
+            <p class="narrative-copy" style="font-size: 1.06rem; max-width: 720px;">
+              Personal Background: A curious and reflective mind from Rajshahi with a creative edge and an eye for detail, shaped by years of learning, observing, and creating.
+            </p>
+          </div>
 
-      <div class="detail-grid">
-        <div class="detail-box">
-          <h3>Personal Profile</h3>
-          <ul>
-            <li><strong>Name:</strong> Muhtadi (MHS)</li>
-            <li><strong>Full Name:</strong> M. Muhtadi Haque Sarker</li>
-            <li><strong>Age:</strong> 19</li>
-            <li><strong>Gender:</strong> Male</li>
-            <li><strong>Height:</strong> 5'8"</li>
-            <li><strong>Institution:</strong> Rajshahi Cantonment Public School and College (RAJCPSC)</li>
-            <li><strong>Location:</strong> Rajshahi, Bangladesh</li>
-            <li><strong>Languages:</strong> Bangla (Native), English (Fluent), Hindi, Urdu, Arabic (Scriptures)</li>
-          </ul>
-        </div>
-        <div class="detail-box">
-          <h3>Personality &amp; Outlook</h3>
-          <p>Naturally curious, observant, and deeply analytical, I approach life with a balance of quiet introspection and structured creativity. Whether dissecting a biochemical mechanism, organizing complex study material, or crafting clean visual layouts, I value clarity, precision, and purposeful work. I enjoy bridging scientific discipline with artistic expression—always looking for patterns, asking deeper questions, and striving to grow through continuous learning and meaningful contributions.</p>
-          <div class="tag-cloud">
-            <span class="neon-pill">Bangla (Native)</span>
-            <span class="neon-pill green">English (Fluent)</span>
-            <span class="neon-pill">Hindi</span>
-            <span class="neon-pill green">Urdu</span>
-            <span class="neon-pill">Arabic (Scriptures)</span>
+          <div class="portrait-frame" id="who-am-i-photo" title="M. Muhtadi Haque Sarker (MHS)">
+            <!-- REPLACE src WITH YOUR PHOTO PATH OR URL (e.g. muhtadi.jpeg or images/muhtadi.jpg) -->
+            <img src="images/muhtadi.jpg" alt="M. Muhtadi Haque Sarker portrait" />
           </div>
         </div>
-      </div>
-      <div class="subpage-bottom-nav only-next">
-        <button class="seq-nav-btn next" onclick="navigateTo('what-do-i-study')">Next: 02 What Do I Study? →</button>
+
+        <div class="detail-grid">
+          <div class="detail-box">
+            <h3>Personal Profile</h3>
+            <ul>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Name:</strong> Muhtadi (MHS)</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Full Name:</strong> M. Muhtadi Haque Sarker</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Age:</strong> 19</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Gender:</strong> Male</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Height:</strong> 5'8"</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Institution:</strong> Rajshahi Cantonment Public School and College (RAJCPSC)</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Location:</strong> Rajshahi, Bangladesh</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Languages:</strong> Bangla (Native), English (Fluent), Hindi, Urdu, Arabic (Scriptures)</span></li>
+            </ul>
+          </div>
+
+          <div class="detail-box">
+            <h3>Personality &amp; Outlook</h3>
+            <p class="narrative-copy">
+              Naturally curious, observant, and deeply analytical, I approach life with a balance of quiet introspection and structured creativity. Whether dissecting a biochemical mechanism, organizing complex study material, or crafting clean visual layouts, I value clarity, precision, and purposeful work. I enjoy bridging scientific discipline with artistic expression—always looking for patterns, asking deeper questions, and striving to grow through continuous learning and meaningful contributions.
+            </p>
+            <div class="tag-cloud">
+              <span class="neon-pill"><span>Bangla (Native)</span></span>
+              <span class="neon-pill green"><span>English (Fluent)</span></span>
+              <span class="neon-pill"><span>Hindi</span></span>
+              <span class="neon-pill green"><span>Urdu</span></span>
+              <span class="neon-pill"><span>Arabic (Scriptures)</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpage-bottom-nav only-next">
+          <button class="seq-nav-btn next" onclick="navigateTo('what-do-i-study')"><span>Next: 02 What Do I Study?</span> →</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       SUBPAGE 02: WHAT DO I STUDY?
+       SUBPAGE 02: WHAT DO I STUDY? (BOOKS/SCIENCE COSMETICS + 2-COLUMN SPLIT)
        ======================================================================== -->
   <div id="page-what-do-i-study" class="page-view">
     <div class="subpage-container">
-      <div class="subpage-top-nav">
-        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      <!-- Thematic Book & Science Cosmetics -->
+      <div class="theme-cosmetic-layer" aria-hidden="true">
+        <svg class="cosmetic-icon green-tint" style="top: 85px; right: 42px; width: 56px; height: 56px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <svg class="cosmetic-icon" style="bottom: 95px; right: 46px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/>
+        </svg>
       </div>
-      <div class="subpage-header">
-        <span class="subpage-kicker">02 • Academics &amp; Science</span>
-        <h2 class="subpage-title">What Do I Study?</h2>
-        <p class="subpage-lead">Science, with a passion for life at the molecular level.</p>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-box">
-          <h3>RAJCPSC Timeline &amp; Academic Track</h3>
-          <ul>
-            <li><strong>Kindergarten (2014–2015):</strong> Rajshahi Cantonment Public School and College (RAJCPSC)</li>
-            <li><strong>Primary School (2016–2020):</strong> RAJCPSC</li>
-            <li><strong>Junior High (2021–2023):</strong> RAJCPSC</li>
-            <li><strong>High School (2024–2026):</strong> RAJCPSC — Passed SSC with 95% marks and Merit Scholarship</li>
-            <li><strong>College (2026–2028):</strong> Admitted again to RAJCPSC in 2026 — HSC English Version (Science Group)</li>
-          </ul>
+
+      <div class="subpage-content-layer">
+        <div class="subpage-top-nav">
+          <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← <span>Back to Overview</span></button>
         </div>
-        <div class="detail-box">
-          <h3>Scientific Curiosity</h3>
-          <p>Drawn to understanding living systems from the inside out—connecting cellular structure, chemical pathways, molecular interactions, and real-world scientific inquiry.</p>
-          <div class="tag-cloud">
-            <span class="neon-pill green">RAJCPSC (2014–2028)</span>
-            <span class="neon-pill">HSC Science (English Version)</span>
-            <span class="neon-pill green">SSC 95% &amp; Merit Scholarship</span>
-            <span class="neon-pill">Biochemistry &amp; Molecular Biology</span>
+
+        <div class="subpage-header">
+          <span class="subpage-kicker">02 • Academics, Science &amp; Knowledge</span>
+          <h2 class="subpage-title">What Do I Study?</h2>
+          <p class="narrative-copy" style="font-size: 1.06rem; max-width: 760px;">
+            Science, with a passion for life at the molecular level—grounded in RAJCPSC and paired with broader subjects and skills I enjoy exploring.
+          </p>
+        </div>
+
+        <div class="two-col-split">
+          <!-- Left Column: RAJCPSC Track & Scientific Focus stacked -->
+          <div class="stack-col">
+            <div class="detail-box">
+              <h3>RAJCPSC Timeline &amp; Academic Track</h3>
+              <ul>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Kindergarten (2014–2015):</strong> Rajshahi Cantonment Public School and College (RAJCPSC)</span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Primary School (2016–2020):</strong> RAJCPSC</span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Junior High (2021–2023):</strong> RAJCPSC</span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>High School (2024–2026):</strong> RAJCPSC — Passed SSC with 95% marks and Merit Scholarship</span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>College (2026–2028):</strong> Admitted again to RAJCPSC in 2026 — HSC English Version (Science Group)</span></li>
+              </ul>
+            </div>
+
+            <div class="detail-box">
+              <h3>Academic Focus &amp; Curiosity</h3>
+              <p class="narrative-copy">
+                Focused on chemistry, biology, physics, and mathematics at the HSC Science level, with deep interest in molecular pathways, cellular mechanisms, and biochemical research.
+              </p>
+              <div class="tag-cloud">
+                <span class="neon-pill green"><span>RAJCPSC (2014–2028)</span></span>
+                <span class="neon-pill"><span>HSC Science (EV)</span></span>
+                <span class="neon-pill green"><span>Biochemistry Focus</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Things Enjoyed & Knowledge Areas -->
+          <div class="detail-box">
+            <h3>What I Enjoy Studying &amp; Know About</h3>
+            <p class="narrative-copy" style="margin-bottom: 14px;">
+              Beyond standard coursework, I actively explore and enjoy subjects across science, literature, and digital craft:
+            </p>
+            <ul>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Chemistry &amp; Molecular Life:</strong> Reaction logic, chemical structures, and how molecules drive living systems</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Biology &amp; Research Notes:</strong> Cellular processes and self-authored biology/chemistry research papers and theses</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Astronomy &amp; Mathematics:</strong> Olympiad-level problem solving, quantitative reasoning, and celestial mechanics</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Creative Writing &amp; Literature:</strong> Crafting poems, short stories, and full-length romance/fantasy &amp; sci-fi books</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Visual &amp; Web Craft:</strong> Graphic design, brand visuals, jerseys, HTML/CSS structure, and foundational Python</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Languages, Geography &amp; Culture:</strong> Five languages, regional travel, stamps, and culinary exploration</span></li>
+            </ul>
           </div>
         </div>
-      </div>
-      <div class="subpage-bottom-nav">
-        <button class="seq-nav-btn prev" onclick="navigateTo('who-am-i')">← Previous: 01 Who Am I?</button>
-        <button class="seq-nav-btn next" onclick="navigateTo('what-have-i-achieved')">Next: 03 What Have I Achieved? →</button>
+
+        <div class="subpage-bottom-nav">
+          <button class="seq-nav-btn prev" onclick="navigateTo('who-am-i')">← <span>Previous: 01 Who Am I?</span></button>
+          <button class="seq-nav-btn next" onclick="navigateTo('what-have-i-achieved')"><span>Next: 03 What Have I Achieved?</span> →</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       SUBPAGE 03: WHAT HAVE I ACHIEVED?
+       SUBPAGE 03: WHAT HAVE I ACHIEVED? (TROPHIES/MEDALS COSMETICS + PURPLE ARROWS)
        ======================================================================== -->
   <div id="page-what-have-i-achieved" class="page-view">
     <div class="subpage-container">
-      <div class="subpage-top-nav">
-        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      <!-- Thematic Trophy, Medal & Award Cosmetics -->
+      <div class="theme-cosmetic-layer" aria-hidden="true">
+        <svg class="cosmetic-icon" style="top: 86px; right: 44px; width: 58px; height: 58px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M6 7H3v2a3 3 0 0 0 3 3"/><path d="M18 7h3v2a3 3 0 0 1-3 3"/><path d="M12 16v4M8 20h8"/>
+        </svg>
+        <svg class="cosmetic-icon green-tint" style="bottom: 92px; right: 52px; width: 52px; height: 52px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="14" r="6"/><path d="M9 3l3 5 3-5"/>
+        </svg>
       </div>
-      <div class="subpage-header">
-        <span class="subpage-kicker">03 • Olympiad Awards &amp; Recognitions</span>
-        <h2 class="subpage-title">What Have I Achieved?</h2>
-        <p class="subpage-lead">Medals, competitions, and recognition across Divisional and National Olympiads.</p>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-box">
-          <h3>2026 &amp; 2025 Olympiad Honors</h3>
-          <ul>
-            <li><strong>2026:</strong> Divisional Gold Medalist in Chemistry Olympiad (Secondary)</li>
-            <li><strong>2026:</strong> Divisional 2nd Runner-up in Astronomy Olympiad (Higher Secondary)</li>
-            <li><strong>2025:</strong> National Bronze Medalist in Chemistry Olympiad</li>
-            <li><strong>2025:</strong> National-level 2nd Runner-up in Mathematics Olympiad (Secondary)</li>
-          </ul>
+
+      <div class="subpage-content-layer">
+        <div class="subpage-top-nav">
+          <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← <span>Back to Overview</span></button>
         </div>
-        <div class="detail-box">
-          <h3>2024 &amp; Academic Recognition</h3>
-          <ul>
-            <li><strong>2024:</strong> Divisional Gold Medalist in Astronomy Olympiad (Secondary)</li>
-            <li><strong>SSC Merit Scholarship:</strong> Achieved 95% marks in Secondary School Certificate examinations at RAJCPSC</li>
-          </ul>
+
+        <div class="subpage-header">
+          <span class="subpage-kicker">03 • Olympiad Awards &amp; Recognitions</span>
+          <h2 class="subpage-title">What Have I Achieved?</h2>
+          <p class="narrative-copy" style="font-size: 1.06rem; max-width: 760px;">
+            Medals, competitions, and academic recognition across Divisional and National Olympiads.
+          </p>
         </div>
-      </div>
-      <div class="subpage-bottom-nav">
-        <button class="seq-nav-btn prev" onclick="navigateTo('what-do-i-study')">← Previous: 02 What Do I Study?</button>
-        <button class="seq-nav-btn next" onclick="navigateTo('what-have-i-done')">Next: 04 What Have I Done? →</button>
+
+        <div class="detail-grid">
+          <div class="detail-box">
+            <h3>2026 &amp; 2025 Olympiad Honors</h3>
+            <ul>
+              <li class="interactive-point"><span class="point-marker">▲</span><span class="point-body"><strong>2026:</strong> Divisional Gold Medalist in Chemistry Olympiad (Secondary)</span></li>
+              <li class="interactive-point"><span class="point-marker">▲</span><span class="point-body"><strong>2026:</strong> Divisional 2nd Runner-up in Astronomy Olympiad (Higher Secondary)</span></li>
+              <li class="interactive-point"><span class="point-marker">▲</span><span class="point-body"><strong>2025:</strong> National Bronze Medalist in Chemistry Olympiad</span></li>
+              <li class="interactive-point"><span class="point-marker">▲</span><span class="point-body"><strong>2025:</strong> National-level 2nd Runner-up in Mathematics Olympiad (Secondary)</span></li>
+            </ul>
+          </div>
+
+          <div class="detail-box">
+            <h3>2024 &amp; Academic Recognition</h3>
+            <ul>
+              <li class="interactive-point"><span class="point-marker">▲</span><span class="point-body"><strong>2024:</strong> Divisional Gold Medalist in Astronomy Olympiad (Secondary)</span></li>
+              <li class="interactive-point"><span class="point-marker">▲</span><span class="point-body"><strong>SSC Merit Scholarship:</strong> Achieved 95% marks in Secondary School Certificate examinations at RAJCPSC</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="subpage-bottom-nav">
+          <button class="seq-nav-btn prev" onclick="navigateTo('what-do-i-study')">← <span>Previous: 02 What Do I Study?</span></button>
+          <button class="seq-nav-btn next" onclick="navigateTo('what-have-i-done')"><span>Next: 04 What Have I Done?</span> →</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       SUBPAGE 04: WHAT HAVE I DONE?
+       SUBPAGE 04: WHAT HAVE I DONE? (PROJECT/GRAPH/CODE/SURVEY COSMETICS + RECT BOXES)
        ======================================================================== -->
   <div id="page-what-have-i-done" class="page-view">
     <div class="subpage-container">
-      <div class="subpage-top-nav">
-        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      <!-- Thematic Projects, Graphs, Code & Survey Cosmetics -->
+      <div class="theme-cosmetic-layer" aria-hidden="true">
+        <svg class="cosmetic-icon green-tint" style="top: 86px; right: 40px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/>
+        </svg>
+        <svg class="cosmetic-icon" style="bottom: 92px; right: 44px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </svg>
       </div>
-      <div class="subpage-header">
-        <span class="subpage-kicker">04 • Teaching, Freelancing &amp; Volunteering</span>
-        <h2 class="subpage-title">What Have I Done?</h2>
-        <p class="subpage-lead">Teaching, designing, and serving my community.</p>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-box">
-          <h3>Teaching Experience — 2022–2025</h3>
-          <p>Taught <strong>Mathematics, Science, and English</strong> to primary and middle school students, helping them build understanding and confidence in their studies.</p>
+
+      <div class="subpage-content-layer">
+        <div class="subpage-top-nav">
+          <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← <span>Back to Overview</span></button>
         </div>
-        <div class="detail-box">
-          <h3>Online Freelancer — 2020–2023</h3>
-          <p>Worked as an online freelancer for 3 years (2020–2023) as a <strong>web designer, editor, and graphics designer</strong>—building websites and crafting commissioned visual assets for clients.</p>
+
+        <div class="subpage-header">
+          <span class="subpage-kicker">04 • Teaching, Freelancing &amp; Volunteering</span>
+          <h2 class="subpage-title">What Have I Done?</h2>
+          <p class="narrative-copy" style="font-size: 1.06rem; max-width: 760px;">
+            Teaching, designing, and serving my community—presented in sequential blocks with dedicated visual icons.
+          </p>
         </div>
-        <div class="detail-box">
-          <h3>Community Survey Volunteer</h3>
-          <p>Volunteered in local surveying activities for a local government initiative, supporting data collection and community engagement.</p>
+
+        <div class="done-showcase-stack">
+          <!-- Box 1: Teaching Experience -->
+          <div class="done-rect-box">
+            <div class="done-rect-left">
+              <h3 class="done-box-title">Teaching Experience (2022–2025)</h3>
+              <p class="narrative-copy">
+                Taught <strong>Mathematics, Science, and English</strong> to primary and middle school students, helping them build strong fundamentals, clarity, and confidence in their studies.
+              </p>
+            </div>
+            <div class="done-rect-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Box 2: Online Freelancer -->
+          <div class="done-rect-box">
+            <div class="done-rect-left">
+              <h3 class="done-box-title">Online Freelancer (2020–2023)</h3>
+              <p class="narrative-copy">
+                Worked as an online freelancer for 3 years (2020–2023) as a <strong>web designer, editor, and graphics designer</strong>—building websites and crafting commissioned visual assets for clients.
+              </p>
+            </div>
+            <div class="done-rect-icon" style="color: var(--neon-purple-bright);" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+                <path d="M9 10l2-2 2 2 3-3"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Box 3: Community Survey Volunteer -->
+          <div class="done-rect-box">
+            <div class="done-rect-left">
+              <h3 class="done-box-title">Community Survey Volunteer</h3>
+              <p class="narrative-copy">
+                Volunteered in local surveying activities for a local government initiative, supporting structured data collection and community engagement.
+              </p>
+            </div>
+            <div class="done-rect-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="subpage-bottom-nav">
-        <button class="seq-nav-btn prev" onclick="navigateTo('what-have-i-achieved')">← Previous: 03 What Have I Achieved?</button>
-        <button class="seq-nav-btn next" onclick="navigateTo('what-can-i-do')">Next: 05 What Can I Do? →</button>
+
+        <div class="subpage-bottom-nav">
+          <button class="seq-nav-btn prev" onclick="navigateTo('what-have-i-achieved')">← <span>Previous: 03 What Have I Achieved?</span></button>
+          <button class="seq-nav-btn next" onclick="navigateTo('what-can-i-do')"><span>Next: 05 What Can I Do?</span> →</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       SUBPAGE 05: WHAT CAN I DO?
+       SUBPAGE 05: WHAT CAN I DO? (2x2 GRID + MATCHING PLATFORM FAMILIES)
        ======================================================================== -->
   <div id="page-what-can-i-do" class="page-view">
     <div class="subpage-container">
-      <div class="subpage-top-nav">
-        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      <!-- Thematic Code, Design & Tool Cosmetics -->
+      <div class="theme-cosmetic-layer" aria-hidden="true">
+        <svg class="cosmetic-icon" style="top: 86px; right: 42px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+        </svg>
+        <svg class="cosmetic-icon green-tint" style="bottom: 92px; right: 44px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/>
+        </svg>
       </div>
-      <div class="subpage-header">
-        <span class="subpage-kicker">05 • Skills &amp; Tools</span>
-        <h2 class="subpage-title">What Can I Do?</h2>
-        <p class="subpage-lead">From code to creativity—organized across technical, creative, productivity, and communication skills.</p>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-box">
-          <h3>Technical Skills</h3>
-          <ul>
-            <li><strong>HTML</strong><span class="skill-desc">Structuring the core layout and content of websites</span></li>
-            <li><strong>CSS</strong><span class="skill-desc">Styling websites with colors, layouts, and responsive design</span></li>
-            <li><strong>Python (Basic)</strong><span class="skill-desc">Writing foundational scripts, logic, and problem-solving programs</span></li>
-            <li><strong>GitHub</strong><span class="skill-desc">Storing, managing, and collaborating on code repositories</span></li>
-          </ul>
+
+      <div class="subpage-content-layer">
+        <div class="subpage-top-nav">
+          <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← <span>Back to Overview</span></button>
         </div>
-        <div class="detail-box">
-          <h3>Creative Skills</h3>
-          <ul>
-            <li><strong>Adobe Photoshop</strong><span class="skill-desc">Photo editing and image manipulation</span></li>
-            <li><strong>Adobe Illustrator</strong><span class="skill-desc">Creating vector graphics and illustrations</span></li>
-            <li><strong>Canva</strong><span class="skill-desc">Designing social media posts, banners, and quick visuals</span></li>
-            <li><strong>Logo design</strong><span class="skill-desc">Creating memorable brand marks and icons</span></li>
-            <li><strong>Banner and flyer design</strong><span class="skill-desc">Designing promotional graphics for events or campaigns</span></li>
-            <li><strong>Photo and video editing</strong><span class="skill-desc">Enhancing and cutting photos and short videos</span></li>
-          </ul>
+
+        <div class="subpage-header">
+          <span class="subpage-kicker">05 • Skills &amp; Grouped Toolsets</span>
+          <h2 class="subpage-title">What Can I Do?</h2>
+          <p class="narrative-copy" style="font-size: 1.06rem; max-width: 760px;">
+            Organized in a 2×2 layout with matching platform families clustered together—Adobe, Microsoft, Google, and Web/Code tools.
+          </p>
         </div>
-        <div class="detail-box">
-          <h3>Digital &amp; Productivity Skills</h3>
-          <ul>
-            <li><strong>Microsoft Word</strong><span class="skill-desc">Creating and formatting documents</span></li>
-            <li><strong>Google Docs</strong><span class="skill-desc">Collaborative writing and cloud document editing</span></li>
-            <li><strong>Microsoft Excel</strong><span class="skill-desc">Organizing data, formulas, and spreadsheets</span></li>
-            <li><strong>Google Sheets</strong><span class="skill-desc">Online spreadsheets and collaborative data tables</span></li>
-            <li><strong>Microsoft PowerPoint</strong><span class="skill-desc">Creating presentations and slide decks</span></li>
-            <li><strong>Google Drive</strong><span class="skill-desc">Cloud file storage and sharing</span></li>
-            <li><strong>Google Sites</strong><span class="skill-desc">Building, hosting, and managing simple websites</span></li>
-          </ul>
+
+        <div class="grid-2x2">
+          <!-- Quadrant 1: Web, Code & Repository Family -->
+          <div class="detail-box">
+            <h3>Technical &amp; Web Stack</h3>
+            <div class="family-cluster">
+              <span class="family-label">Web Markup &amp; Styling</span>
+              <ul>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>HTML</strong><span class="skill-desc">Structuring core website content, semantics, and layout</span></span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>CSS</strong><span class="skill-desc">Styling responsive layouts, gradients, and visual polish</span></span></li>
+              </ul>
+            </div>
+            <div class="family-cluster">
+              <span class="family-label">Programming &amp; Version Control</span>
+              <ul>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Python (Basic)</strong><span class="skill-desc">Foundational scripting, logic, and problem-solving</span></span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>GitHub</strong><span class="skill-desc">Managing code repositories and project workflows</span></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Quadrant 2: Adobe & Visual Design Family -->
+          <div class="detail-box">
+            <h3>Creative &amp; Visual Design</h3>
+            <div class="family-cluster">
+              <span class="family-label">Adobe Suite</span>
+              <ul>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Adobe Photoshop</strong><span class="skill-desc">Photo manipulation, compositing, and visual editing</span></span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Adobe Illustrator</strong><span class="skill-desc">Scalable vector graphics, logos, icons, and jerseys</span></span></li>
+              </ul>
+            </div>
+            <div class="family-cluster">
+              <span class="family-label">Design &amp; Media Craft</span>
+              <ul>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Canva</strong><span class="skill-desc">Banners, social graphics, flyers, and quick layouts</span></span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Logo, Banner, Flyer &amp; Photo/Video Editing</strong><span class="skill-desc">Brand marks, promotional assets, and media cuts</span></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Quadrant 3: Microsoft & Google Productivity Families -->
+          <div class="detail-box">
+            <h3>Office &amp; Cloud Suites</h3>
+            <div class="family-cluster">
+              <span class="family-label">Microsoft Office Family</span>
+              <ul>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Microsoft Word</strong><span class="skill-desc">Formatted reports, papers, and structured documents</span></span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Microsoft Excel &amp; PowerPoint</strong><span class="skill-desc">Spreadsheets, data tables, and slide presentations</span></span></li>
+              </ul>
+            </div>
+            <div class="family-cluster">
+              <span class="family-label">Google Workspace Family</span>
+              <ul>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Google Docs, Sheets &amp; Drive</strong><span class="skill-desc">Collaborative writing, tables, and cloud storage</span></span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Google Sites</strong><span class="skill-desc">Building and publishing clean web spaces</span></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Quadrant 4: Communication, Teaching & Writing -->
+          <div class="detail-box">
+            <h3>Communication &amp; Collaboration</h3>
+            <div class="family-cluster">
+              <span class="family-label">Instruction &amp; Client Work</span>
+              <ul>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Teaching &amp; Explaining Concepts</strong><span class="skill-desc">Breaking down science, math, and English clearly</span></span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Client Communication &amp; Zoom / WhatsApp</strong><span class="skill-desc">Remote sessions, briefs, and collaborative feedback</span></span></li>
+              </ul>
+            </div>
+            <div class="family-cluster">
+              <span class="family-label">Narrative Craft</span>
+              <ul>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Creative Writing</strong><span class="skill-desc">Poems, stories, books, and descriptive copy</span></span></li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div class="detail-box">
-          <h3>Communication &amp; Collaboration</h3>
-          <ul>
-            <li><strong>Teaching and explaining concepts</strong><span class="skill-desc">Breaking down ideas clearly for others</span></li>
-            <li><strong>Online classes and meetings with Zoom and WhatsApp</strong><span class="skill-desc">Communicating and collaborating remotely</span></li>
-            <li><strong>Creative writing</strong><span class="skill-desc">Writing engaging stories, essays, and captions</span></li>
-            <li><strong>Client communication</strong><span class="skill-desc">Understanding client needs, updates, and feedback</span></li>
-          </ul>
+
+        <div class="subpage-bottom-nav">
+          <button class="seq-nav-btn prev" onclick="navigateTo('what-have-i-done')">← <span>Previous: 04 What Have I Done?</span></button>
+          <button class="seq-nav-btn next" onclick="navigateTo('what-have-i-created')"><span>Next: 06 What Have I Created?</span> →</button>
         </div>
-      </div>
-      <div class="subpage-bottom-nav">
-        <button class="seq-nav-btn prev" onclick="navigateTo('what-have-i-done')">← Previous: 04 What Have I Done?</button>
-        <button class="seq-nav-btn next" onclick="navigateTo('what-have-i-created')">Next: 06 What Have I Created? →</button>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       SUBPAGE 06: WHAT HAVE I CREATED?
+       SUBPAGE 06: WHAT HAVE I CREATED? (DISTINCT BLOCKS + LITERATURE + WORKS)
        ======================================================================== -->
   <div id="page-what-have-i-created" class="page-view">
     <div class="subpage-container">
-      <div class="subpage-top-nav">
-        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      <!-- Thematic Palette & Manuscript Cosmetics -->
+      <div class="theme-cosmetic-layer" aria-hidden="true">
+        <svg class="cosmetic-icon" style="top: 86px; right: 42px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+        </svg>
+        <svg class="cosmetic-icon green-tint" style="bottom: 92px; right: 44px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        </svg>
       </div>
-      <div class="subpage-header">
-        <span class="subpage-kicker">06 • Websites, Graphics &amp; Design Work</span>
-        <h2 class="subpage-title">What Have I Created?</h2>
-        <p class="subpage-lead">Commissioned jersey designs, brand visuals, print materials, and custom websites.</p>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-box">
-          <h3>Commissioned Jerseys &amp; Visual Design</h3>
-          <ul>
-            <li><strong>Commissioned Jersey Designs:</strong> Custom sportswear kits featuring tailored color palettes, geometric patterns, and clean typography</li>
-            <li><strong>Brand &amp; Digital Assets:</strong> Banners, flyers, logos, icons, brochures, and artworks created for clients and projects</li>
-          </ul>
+
+      <div class="subpage-content-layer">
+        <div class="subpage-top-nav">
+          <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← <span>Back to Overview</span></button>
         </div>
-        <div class="detail-box">
-          <h3>Websites &amp; Digital Builds</h3>
-          <p>Custom web pages and sites built with HTML, CSS, and Google Sites—blending clean structure, responsive layouts, and visual polish.</p>
-          <div class="tag-cloud">
-            <span class="neon-pill green">Jersey Designs</span>
-            <span class="neon-pill">Banners &amp; Flyers</span>
-            <span class="neon-pill green">Logos &amp; Icons</span>
-            <span class="neon-pill">Brochures</span>
-            <span class="neon-pill green">Artworks</span>
+
+        <div class="subpage-header">
+          <span class="subpage-kicker">06 • Creations, Literature &amp; Visual Output</span>
+          <h2 class="subpage-title">What Have I Created?</h2>
+          <p class="narrative-copy" style="font-size: 1.06rem; max-width: 760px;">
+            Commissioned work, websites, licenses, professional works, original literature, research drafts, and visual design pieces.
+          </p>
+        </div>
+
+        <div class="created-sections">
+          <!-- 1. Commissioned Work (Distinct Feature Banner + List & Showcase Sub-box) -->
+          <div class="created-feature-banner">
+            <h3 style="font-family: var(--font-title); font-size: 1.32rem; color: var(--neon-green);">Commissioned Work</h3>
+            <div class="created-banner-split">
+              <ul>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body">Tailored client commissions across custom jerseys, brand logos, promotional banners, flyers, and brochures</span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body">Designed 3 sets of icons for establishments with consistent visual identity</span></li>
+                <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body">Delivered web layouts and visual edits tailored to specific audience needs</span></li>
+              </ul>
+              <div class="created-showcase-subbox">
+                <div class="family-label">Visual &amp; Design Output (Commissioned &amp; Uncommissioned)</div>
+                <div class="output-tally-grid">
+                  <div class="tally-chip"><span class="tally-num">250+</span><span class="tally-label">Logos</span></div>
+                  <div class="tally-chip"><span class="tally-num">50</span><span class="tally-label">Banners</span></div>
+                  <div class="tally-chip"><span class="tally-num">30</span><span class="tally-label">Flyers</span></div>
+                  <div class="tally-chip"><span class="tally-num">18</span><span class="tally-label">Jerseys</span></div>
+                  <div class="tally-chip"><span class="tally-num">3 Sets</span><span class="tally-label">Establishment Icons</span></div>
+                  <div class="tally-chip"><span class="tally-num">95</span><span class="tally-label">Digital Artworks</span></div>
+                </div>
+                <p class="narrative-copy" style="margin-top: 10px; font-size: 0.88rem;">Plus a handful of brochures crafted for events, information, and promotions.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Websites & Digital Builds + 3. Licenses + 4. Professional Works -->
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h3>Websites &amp; Digital Builds</h3>
+              <p class="narrative-copy">
+                Built custom websites and digital pages using HTML, CSS, and Google Sites—combining responsive structure, clear navigation, and custom graphics.
+              </p>
+            </div>
+
+            <div class="detail-box">
+              <h3>Licenses</h3>
+              <p class="narrative-copy">
+                Structured usage permissions and clear asset licensing across personal, academic, and client-commissioned creative and digital deliverables.
+              </p>
+            </div>
+
+            <div class="detail-box">
+              <h3>Professional Works</h3>
+              <p class="narrative-copy">
+                Freelance web and graphic design deliverables (2020–2023), structured teaching resources (2022–2025), and community survey contributions.
+              </p>
+            </div>
+          </div>
+
+          <!-- 5. Creative Works & Literature (Books, Poems, Stories, Research & Theses) -->
+          <div class="detail-box">
+            <h3>Creative Works &amp; Literature (Mostly Unpublished)</h3>
+            <p class="narrative-copy">
+              Written over <strong>300 poems</strong> and around <strong>100 stories</strong>, authored <strong>four books</strong> (ranging from <strong>130 to 410 pages</strong> each), and compiled a handful of <strong>unpublished research papers and theses in chemistry and biology</strong>.
+            </p>
+
+            <div class="books-shelf">
+              <div class="book-card">
+                <strong>Unforeseen (2023)</strong>
+                <span class="book-meta">"Not seen...or...not bothered to?"</span>
+                <span class="book-meta">Romance / Fantasy • 135 pages • 34411 words</span>
+              </div>
+              <div class="book-card">
+                <strong>Apathy (2024)</strong>
+                <span class="book-meta">"Heart and emotions only make us restless."</span>
+                <span class="book-meta">Romance / Fantasy • 186 pages • 40649 words</span>
+              </div>
+              <div class="book-card">
+                <strong>Shadowess (2024)</strong>
+                <span class="book-meta">"The stories meant for you might not be yours."</span>
+                <span class="book-meta">Romance / Fantasy • 307 pages • 67983 words</span>
+              </div>
+              <div class="book-card">
+                <strong>The Kenta Valley (2025)</strong>
+                <span class="book-meta">"The adventure I'd wanna do" - without any losses."</span>
+                <span class="book-meta">Sci-Fi / Adventure / Horror / Supernatural • 415 pages • 513725 words</span>
+              </div>
+            </div>
+
+            <div class="tag-cloud" style="margin-top: 16px;">
+              <span class="neon-pill green"><span>300+ Poems</span></span>
+              <span class="neon-pill"><span>~100 Stories</span></span>
+              <span class="neon-pill green"><span>4 Books (130-410 Pages Each)</span></span>
+              <span class="neon-pill"><span>Chemistry &amp; Biology Papers / Theses</span></span>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="subpage-bottom-nav">
-        <button class="seq-nav-btn prev" onclick="navigateTo('what-can-i-do')">← Previous: 05 What Can I Do?</button>
-        <button class="seq-nav-btn next" onclick="navigateTo('what-do-i-enjoy')">Next: 07 What Do I Enjoy? →</button>
+
+        <div class="subpage-bottom-nav">
+          <button class="seq-nav-btn prev" onclick="navigateTo('what-can-i-do')">← <span>Previous: 05 What Can I Do?</span></button>
+          <button class="seq-nav-btn next" onclick="navigateTo('what-do-i-enjoy')"><span>Next: 07 What Do I Enjoy?</span> →</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       SUBPAGE 07: WHAT DO I ENJOY?
+       SUBPAGE 07: WHAT DO I ENJOY? (DETAILED SPORTS TIMELINE & HOBBIES)
        ======================================================================== -->
   <div id="page-what-do-i-enjoy" class="page-view">
     <div class="subpage-container">
-      <div class="subpage-top-nav">
-        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      <!-- Thematic Music, Sports & Hobby Cosmetics -->
+      <div class="theme-cosmetic-layer" aria-hidden="true">
+        <svg class="cosmetic-icon green-tint" style="top: 86px; right: 42px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+        </svg>
+        <svg class="cosmetic-icon" style="bottom: 92px; right: 44px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M3 12h18"/>
+        </svg>
       </div>
-      <div class="subpage-header">
-        <span class="subpage-kicker">07 • Sports, Games &amp; Hobbies</span>
-        <h2 class="subpage-title">What Do I Enjoy?</h2>
-        <p class="subpage-lead">Sports, games, stamp collecting, music, and stories that keep curiosity and energy alive.</p>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-box">
-          <h3>Sports &amp; Games</h3>
-          <div class="tag-cloud">
-            <span class="neon-pill green">Cricket</span>
-            <span class="neon-pill">Football</span>
-            <span class="neon-pill green">Table Tennis</span>
-            <span class="neon-pill">Chess</span>
-            <span class="neon-pill green">Board Games</span>
-            <span class="neon-pill">Card Games</span>
-            <span class="neon-pill green">Badminton</span>
-            <span class="neon-pill">Athletics</span>
+
+      <div class="subpage-content-layer">
+        <div class="subpage-top-nav">
+          <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← <span>Back to Overview</span></button>
+        </div>
+
+        <div class="subpage-header">
+          <span class="subpage-kicker">07 • Sports, Games &amp; Hobbies</span>
+          <h2 class="subpage-title">What Do I Enjoy?</h2>
+          <p class="narrative-copy" style="font-size: 1.06rem; max-width: 760px;">
+            Detailed stories behind the sports, games, marathons, creative pursuits, travel, food, and hobbies I enjoy.
+          </p>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-box">
+            <h3>Sports &amp; Games Journey</h3>
+            <ul>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Cricket:</strong> Played every day at school during primary school; in junior high played occasionally, and played 5–6 days a week in my locality during the pandemic.</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Football:</strong> Became relevant since high school, mainly from Class 8 (the end year of junior high school).</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Table Tennis:</strong> Became relevant in Class 10.</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Chess:</strong> A lifelong chess lover—first started playing in Class 4 and went mainstream on Chess.com in Class 8.</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Board Games &amp; Card Games:</strong> Leisure games enjoyed with friends and family.</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Badminton:</strong> Focusing mainly on badminton from Class 9 (2024).</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Athletics:</strong> Prominent in school and other events from 2024, earning <strong>2 marathon medals</strong>.</span></li>
+            </ul>
+          </div>
+
+          <div class="detail-box">
+            <h3>Hobbies, Art, Travel &amp; Food</h3>
+            <ul>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Visual Art &amp; Photography:</strong> Photography, artwork, drawing, sketching, and abstract art.</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Cooking &amp; Foodie Adventures:</strong> Cooking and being a foodie who loves trying new foods and flavors everywhere.</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Exploring &amp; Jogging:</strong> Exploring unknown places, jogging around the whole city, and traveling nearby districts and cities.</span></li>
+              <li class="interactive-point"><span class="point-marker">▹</span><span class="point-body"><strong>Music, Singing &amp; Stamps:</strong> Listening to music, singing, and collecting stamps.</span></li>
+            </ul>
           </div>
         </div>
-        <div class="detail-box">
-          <h3>Hobbies, Music &amp; Stories</h3>
-          <ul>
-            <li><strong>Stamp Collecting:</strong> Collecting and organizing postage stamps from different eras and places</li>
-            <li><strong>Music &amp; Stories:</strong> Listening to music, creative writing, and exploring engaging stories</li>
-          </ul>
+
+        <div class="subpage-bottom-nav">
+          <button class="seq-nav-btn prev" onclick="navigateTo('what-have-i-created')">← <span>Previous: 06 What Have I Created?</span></button>
+          <button class="seq-nav-btn next" onclick="navigateTo('where-am-i-headed')"><span>Next: 08 Where Am I Headed?</span> →</button>
         </div>
-      </div>
-      <div class="subpage-bottom-nav">
-        <button class="seq-nav-btn prev" onclick="navigateTo('what-have-i-created')">← Previous: 06 What Have I Created?</button>
-        <button class="seq-nav-btn next" onclick="navigateTo('where-am-i-headed')">Next: 08 Where Am I Headed? →</button>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       SUBPAGE 08: WHERE AM I HEADED?
+       SUBPAGE 08: WHERE AM I HEADED? (LARGER EXPANDED RESEARCH & FUTURE VIEW)
        ======================================================================== -->
   <div id="page-where-am-i-headed" class="page-view">
     <div class="subpage-container">
-      <div class="subpage-top-nav">
-        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      <!-- Thematic DNA & Rocket/Research Cosmetics -->
+      <div class="theme-cosmetic-layer" aria-hidden="true">
+        <svg class="cosmetic-icon" style="top: 86px; right: 42px; width: 58px; height: 58px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+          <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+        </svg>
+        <svg class="cosmetic-icon green-tint" style="bottom: 92px; right: 44px; width: 56px; height: 56px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M2 15c6.67-6 13.33 0 20-6"/><path d="M2 9c6.67 6 13.33 0 20 6"/><path d="M8 7v10M16 7v10"/>
+        </svg>
       </div>
-      <div class="subpage-header">
-        <span class="subpage-kicker">08 • Biochemical Subjects, Research &amp; Teaching Goal</span>
-        <h2 class="subpage-title">Where Am I Headed?</h2>
-        <p class="subpage-lead">Toward studying biochemical subjects and becoming a biochemical scientist, researcher, and teacher.</p>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-box">
-          <h3>Biochemical Scientist &amp; Researcher</h3>
-          <p>Studying biochemical subjects at the university level to explore molecular pathways, cellular biochemistry, and scientific discovery—working toward a career as a biochemical scientist and researcher.</p>
+
+      <div class="subpage-content-layer">
+        <div class="subpage-top-nav">
+          <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← <span>Back to Overview</span></button>
         </div>
-        <div class="detail-box">
-          <h3>Educator &amp; Teacher</h3>
-          <p>Combining scientific research with teaching—guiding students and sharing the clarity and wonder of biochemical sciences in the classroom.</p>
+
+        <div class="subpage-header">
+          <span class="subpage-kicker">08 • Global Research, Biochemical Science &amp; Teaching</span>
+          <h2 class="subpage-title">Where Am I Headed?</h2>
+          <p class="narrative-copy" style="font-size: 1.1rem; max-width: 820px;">
+            Moving abroad to pursue my dream of becoming a biochemical researcher, scientist, and educator—with active preparation underway right now.
+          </p>
         </div>
-      </div>
-      <div class="subpage-bottom-nav">
-        <button class="seq-nav-btn prev" onclick="navigateTo('what-do-i-enjoy')">← Previous: 07 What Do I Enjoy?</button>
-        <button class="seq-nav-btn next" onclick="navigateTo('reach-me')">Next: Reach Me →</button>
+
+        <div class="headed-grand-panel">
+          <h3>Leaving the Country to Pursue Research &amp; Discovery</h3>
+          <p class="narrative-copy" style="font-size: 1.05rem;">
+            I want to leave the country to pursue my dream of becoming a researcher and everything else I aspire to be—including working as a biochemical scientist, researcher, and teacher. I am working on it as we speak: my academics, personal growth, emotional stability, and every practical foundation needed for the journey are all actively underway, and by the grace of the Almighty, I will achieve my dream and live it.
+          </p>
+
+          <div class="headed-pillars-grid">
+            <div class="headed-pillar-card">
+              <h4>Academic &amp; Research Readiness</h4>
+              <p class="narrative-copy">
+                Building deep foundations in chemistry, biology, and biochemical sciences through RAJCPSC studies, Olympiads, and research notes.
+              </p>
+            </div>
+            <div class="headed-pillar-card">
+              <h4>Personal &amp; Emotional Growth</h4>
+              <p class="narrative-copy">
+                Cultivating resilience, discipline, emotional stability, and clarity of purpose to thrive in demanding scientific and academic environments abroad.
+              </p>
+            </div>
+            <div class="headed-pillar-card">
+              <h4>Researcher &amp; Teacher Vision</h4>
+              <p class="narrative-copy">
+                Advancing biochemical inquiry while sharing knowledge and mentorship as a dedicated teacher and scientist.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpage-bottom-nav">
+          <button class="seq-nav-btn prev" onclick="navigateTo('what-do-i-enjoy')">← <span>Previous: 07 What Do I Enjoy?</span></button>
+          <button class="seq-nav-btn next" onclick="navigateTo('reach-me')"><span>Next: Reach Me</span> →</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       STANDALONE PAGE: REACH ME
+       STANDALONE PAGE: REACH ME (CONTACT COSMETICS + VERTICAL SOCIAL LIST)
        ======================================================================== -->
   <div id="page-reach-me" class="page-view">
     <div class="subpage-container">
-      <div class="subpage-top-nav">
-        <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← Back to Overview</button>
+      <!-- Thematic Direct-Connection & Contact Cosmetics -->
+      <div class="theme-cosmetic-layer" aria-hidden="true">
+        <svg class="cosmetic-icon green-tint" style="top: 86px; right: 42px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+        <svg class="cosmetic-icon" style="bottom: 92px; right: 44px; width: 54px; height: 54px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
       </div>
-      <div class="subpage-header">
-        <span class="subpage-kicker">Direct Connection</span>
-        <h2 class="subpage-title">Reach Me</h2>
-        <p class="subpage-lead">Get in touch for collaborations, commissions, academic questions, or general inquiries.</p>
-      </div>
-      <div class="detail-grid">
-        <div class="detail-box">
-          <h3>Contact &amp; Social Apps</h3>
-          <ul>
-            <li><strong>Email:</strong> <a href="mailto:muhtadiano@gmail.com">muhtadiano@gmail.com</a></li>
-            <li><strong>Phone:</strong> <a href="tel:+8801330710376">+880 1330 710376</a></li>
-            <li><strong>Location:</strong> Rajshahi, Bangladesh</li>
-          </ul>
-          <div class="social-row" style="margin-top: 20px;">
-            <a class="app-icon-btn ig" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer" title="Instagram (@_mxhtadi_)" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="5"/>
-                <circle cx="12" cy="12" r="4"/>
-                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
-              </svg>
-            </a>
 
-            <a class="app-icon-btn fb" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer" title="Facebook (/muhtadiiiiii)" aria-label="Facebook">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3z"/>
-              </svg>
-            </a>
+      <div class="subpage-content-layer">
+        <div class="subpage-top-nav">
+          <button class="back-btn" style="margin-bottom:0;" onclick="navigateTo('home')">← <span>Back to Overview</span></button>
+        </div>
 
-            <a class="app-icon-btn mail" href="mailto:muhtadiano@gmail.com" title="Email (muhtadiano@gmail.com)" aria-label="Email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="5" width="18" height="14" rx="2"/>
-                <path d="M3 7l9 6 9-6"/>
-              </svg>
-            </a>
+        <div class="subpage-header">
+          <span class="subpage-kicker">Direct Connection</span>
+          <h2 class="subpage-title">Reach Me</h2>
+          <p class="narrative-copy" style="font-size: 1.06rem; max-width: 760px;">
+            Get in touch for collaborations, commissions, academic questions, or general inquiries.
+          </p>
+        </div>
 
-            <a class="wa-number-pill" href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
-              <span class="wa-app-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
-                </svg>
-              </span>
-              <span>+880 1330 710376</span>
-            </a>
+        <div class="detail-grid">
+          <div class="detail-box">
+            <h3>Direct Channels (Vertical Directory)</h3>
+            <p class="narrative-copy" style="margin-bottom: 8px; font-size: 0.92rem;">
+              Choose a channel below based on what you want to send:
+            </p>
+
+            <div class="vertical-social-list">
+              <a class="vertical-social-row" href="mailto:muhtadiano@gmail.com">
+                <span class="vertical-row-left">
+                  <span class="app-icon-btn mail" style="width:38px;height:38px;border-radius:11px;pointer-events:none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="vertical-row-title">Email • muhtadiano@gmail.com</span>
+                    <span class="vertical-row-sub">Best for detailed notes, proposals &amp; academic inquiries</span>
+                  </span>
+                </span>
+                <span class="vertical-row-cta">Mail ↗</span>
+              </a>
+
+              <a class="vertical-social-row" href="https://wa.me/8801330710376" target="_blank" rel="noopener noreferrer">
+                <span class="vertical-row-left">
+                  <span class="wa-app-badge" style="width:38px;height:38px;border-radius:11px;">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="vertical-row-title">WhatsApp • +880 1330 710376</span>
+                    <span class="vertical-row-sub">Fastest direct chat &amp; quick updates</span>
+                  </span>
+                </span>
+                <span class="vertical-row-cta">Chat ↗</span>
+              </a>
+
+              <a class="vertical-social-row" href="https://www.instagram.com/_mxhtadi_/" target="_blank" rel="noopener noreferrer">
+                <span class="vertical-row-left">
+                  <span class="app-icon-btn ig" style="width:38px;height:38px;border-radius:11px;pointer-events:none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="vertical-row-title">Instagram • @_mxhtadi_</span>
+                    <span class="vertical-row-sub">Visual moments, design updates &amp; DMs</span>
+                  </span>
+                </span>
+                <span class="vertical-row-cta">Open ↗</span>
+              </a>
+
+              <a class="vertical-social-row" href="https://www.facebook.com/muhtadiiiiii/" target="_blank" rel="noopener noreferrer">
+                <span class="vertical-row-left">
+                  <span class="app-icon-btn fb" style="width:38px;height:38px;border-radius:11px;pointer-events:none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3z"/>
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="vertical-row-title">Facebook • /muhtadiiiiii</span>
+                    <span class="vertical-row-sub">Community posts, events &amp; messages</span>
+                  </span>
+                </span>
+                <span class="vertical-row-cta">Open ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <h3>Send a Message</h3>
+            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+              <input type="text" class="contact-input" placeholder="Your Name" required />
+              <input type="email" class="contact-input" placeholder="Your Email" required />
+              <textarea rows="4" class="contact-input" placeholder="Write your message here..." required></textarea>
+              <button type="submit" class="submit-btn">Send Message ↗</button>
+            </form>
+            <p id="form-feedback" style="margin-top: 12px; color: var(--neon-green); display: none;">
+              ✓ Message prepared! You can also email muhtadiano@gmail.com or message on WhatsApp (+880 1330 710376).
+            </p>
           </div>
         </div>
 
-        <div class="detail-box">
-          <h3>Send a Message</h3>
-          <form class="contact-form" onsubmit="handleContactSubmit(event)">
-            <input type="text" class="contact-input" placeholder="Your Name" required />
-            <input type="email" class="contact-input" placeholder="Your Email" required />
-            <textarea rows="4" class="contact-input" placeholder="Write your message here..." required></textarea>
-            <button type="submit" class="submit-btn">Send Message ↗</button>
-          </form>
-          <p id="form-feedback" style="margin-top: 12px; color: var(--neon-green); display: none;">
-            ✓ Message prepared! You can also email muhtadiano@gmail.com or message on WhatsApp (+880 1330 710376).
-          </p>
+        <div class="subpage-bottom-nav">
+          <button class="seq-nav-btn prev" onclick="navigateTo('where-am-i-headed')">← <span>Previous: 08 Where Am I Headed?</span></button>
+          <button class="seq-nav-btn next" onclick="navigateTo('who-am-i')"><span>Start Over: 01 Who Am I?</span> →</button>
         </div>
-      </div>
-      <div class="subpage-bottom-nav">
-        <button class="seq-nav-btn prev" onclick="navigateTo('where-am-i-headed')">← Previous: 08 Where Am I Headed?</button>
-        <button class="seq-nav-btn next" onclick="navigateTo('who-am-i')">Start Over: 01 Who Am I? →</button>
       </div>
     </div>
   </div>
@@ -2552,9 +3602,9 @@
 
     const visitorModes = [
       'Status: Authentic Profile • MHS-01',
-      'Verified: RAJCPSC Alumni & College ’26',
+      'Verified: RAJCPSC School ’14–’26 & College ’26',
       'Verified: National Olympiad Medalist',
-      'Verified: Open for Projects & Research'
+      'Verified: Writer, Designer & Future Researcher'
     ];
     let visitorIndex = 0;
 
